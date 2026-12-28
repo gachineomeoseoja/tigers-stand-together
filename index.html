@@ -1971,6 +1971,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
     + '.next-story .ns-body{margin:8px auto 0;max-width:560px;line-height:1.75;font-size:16px;color:#243447}'
     + '.next-story .ns-close{display:block;width:100%;min-height:56px;margin-top:16px;padding:12px 20px;border:2px solid #f2782c;border-radius:999px;background:#fff4e6;color:#9a4a12;font:inherit;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 -4px 18px rgba(31,84,120,.22);position:sticky;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30}'
     + '.next-story .ns-close-top{position:static;width:auto;margin:10px auto 0;box-shadow:none}'
+    + '.next-story .ns-footer{position:static}'
     + '.counsel-card a{min-height:48px;scroll-margin-bottom:120px}'
     + '.counsel-card [data-help-step] a{display:inline-flex;align-items:center;padding:4px 6px}'
     + '.next-story button,.next-story a{scroll-margin-bottom:120px}'
@@ -2041,19 +2042,21 @@ window.__tigerCounselHTML = function(lang, continent, mode){
                of unfolding inside it. Everything around the
                panel is hidden until Back restores it. */
             root.dataset.ngoScene = "1";
+            var hideSceneEl = function(ch){
+              ch.dataset.ngoHidden = ch.hidden ? "was" : "1";
+              ch.dataset.ngoDisplay = ch.style.getPropertyValue("display");
+              ch.dataset.ngoDisplayPriority =
+                ch.style.getPropertyPriority("display");
+              ch.hidden = true;
+              ch.style.setProperty("display","none","important");
+            };
             Array.prototype.forEach.call(root.children,function(ch){
-              if(ch !== panel && ch.tagName !== "STYLE"){
-                ch.dataset.ngoHidden = ch.hidden ? "was" : "1";
-                ch.hidden = true;
-              }
+              if(ch !== panel && ch.tagName !== "STYLE") hideSceneEl(ch);
             });
             var sceneBox = root.parentElement;
             if(sceneBox){
               Array.prototype.forEach.call(sceneBox.children,function(ch){
-                if(ch !== root && ch.tagName !== "STYLE"){
-                  ch.dataset.ngoHidden = ch.hidden ? "was" : "1";
-                  ch.hidden = true;
-                }
+                if(ch !== root && ch.tagName !== "STYLE") hideSceneEl(ch);
               });
             }
             try{ window.scrollTo(0,0); }catch(err){}
@@ -2078,17 +2081,21 @@ window.__tigerCounselHTML = function(lang, continent, mode){
         panel.hidden = true;
         if(root.dataset.ngoScene){
           delete root.dataset.ngoScene;
-          root.querySelectorAll("[data-ngo-hidden]").forEach(function(ch){
+          var restoreSceneEl = function(ch){
             if(ch.dataset.ngoHidden === "1") ch.hidden = false;
+            if(ch.dataset.ngoDisplay)
+              ch.style.setProperty("display",ch.dataset.ngoDisplay,
+                ch.dataset.ngoDisplayPriority || "");
+            else ch.style.removeProperty("display");
             delete ch.dataset.ngoHidden;
-          });
+            delete ch.dataset.ngoDisplay;
+            delete ch.dataset.ngoDisplayPriority;
+          };
+          root.querySelectorAll("[data-ngo-hidden]").forEach(restoreSceneEl);
           var sceneBox2 = root.parentElement;
           if(sceneBox2){
             Array.prototype.forEach.call(sceneBox2.children,function(ch){
-              if(ch.dataset && ch.dataset.ngoHidden){
-                if(ch.dataset.ngoHidden === "1") ch.hidden = false;
-                delete ch.dataset.ngoHidden;
-              }
+              if(ch.dataset && ch.dataset.ngoHidden) restoreSceneEl(ch);
             });
           }
           try{ window.scrollTo(0,0); }catch(err){}
@@ -2240,7 +2247,8 @@ window.__tigerCounselHTML = function(lang, continent, mode){
     var intro = kind === "help" && HELP_INTRO ? HELP_INTRO : st;
     return '<div class="next-story" data-help-panel="'+kind+'" hidden>'
       + '<h3 class="ns-title" tabindex="-1" data-story-title>'+title+'</h3>'
-      + '<button type="button" class="ns-close ns-close-top" data-help-close>'+st.close+'</button>'
+      + '<button type="button" class="ns-close ns-close-top" data-help-close>'
+      + (kind === "help" ? "Back" : st.close) + '</button>'
       + (kind === "help"
           ? '<div class="ns-ngo"><canvas class="ngo-island-canvas" width="1200" height="720" role="img" aria-label="'
             + ({ko:"둥근 초록 섬 네 모서리에서 지도를 보고, 글을 쓰고, 편지를 보내는 호랑이 친구들",
@@ -2263,9 +2271,10 @@ window.__tigerCounselHTML = function(lang, continent, mode){
       + '<div data-help-step style="margin-top:14px">'
       + '<p style="margin:0;line-height:1.7">'+labelsObj.hint+'</p>'
       + (kind === "help" ? '' : continentGrid(labelsObj,kind)) + '</div>'
-      + '<button type="button" class="ns-close" data-help-close>'+st.close+'</button>'
+      + '<button type="button" class="ns-close ns-footer" data-help-close>'
+      + (kind === "help" ? "Back" : st.close) + '</button>'
       + (kind === "help"
-          ? '<a class="ns-close" href="#hub" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box">'
+          ? '<a class="ns-close ns-footer" href="#hub" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box">'
             + ({ko:"다른 게임도 해볼까요?",ja:"ほかのゲームもやってみる？",en:"Shall we try another game?"}[lang]
               || "Shall we try another game?") + '</a>'
           : '')
