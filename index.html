@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-29k NGO choice Next scene opens continent search -->
-<meta name="build" content="2026-12-29k">
+<!-- build 2026-12-29l NGO choice Next scene opens continent search -->
+<meta name="build" content="2026-12-29l">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -534,8 +534,8 @@ html[data-style="matte"] .style-bar button[aria-pressed="true"]{background:#1f8a
 .find-island .find-grid{position:absolute;inset:0;margin:0;pointer-events:none}
 .find-island .find-grid button{position:absolute;transform:translate(-50%,-50%);width:auto;max-width:36%;min-height:44px;border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 2px 7px rgba(31,84,120,.35);padding:7px 14px;font-size:15px;line-height:1.15;pointer-events:auto}
 .find-island .find-grid button[data-find-continent="europe"]{left:50%;top:20%}
-.find-island .find-grid button[data-find-continent="americas"]{left:36%;top:42%}
-.find-island .find-grid button[data-find-continent="asia"]{left:64%;top:42%}
+.find-island .find-grid button[data-find-continent="americas"]{left:38%;top:52%}
+.find-island .find-grid button[data-find-continent="asia"]{left:62%;top:52%}
 .find-island .find-grid button[data-find-continent="africa"]{left:50%;top:72%}
 .find-island .find-grid button:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
 @media(max-width:480px){
@@ -987,7 +987,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29k</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29l</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -6993,7 +6993,7 @@ var combo = state.lang + "-" + state.voice;
 var key = "ep1-early-" + combo;
 if(preloadedEpisodeAssets[key]) return;
 preloadedEpisodeAssets[key] = true;
-var sizes = {"ja-female":[7158,16400,7138],"ja-male":[8379,17235,7422],"en-female":[9642,16306,7996],"en-male":[9962,16854,7858],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[9960,16970,8132],"ko-male":[10562,16434,7473],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
+var sizes = {"ja-female":[10560,25246,10614],"ja-male":[12127,26281,10821],"en-female":[14289,25278,11796],"en-male":[14664,25574,11416],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[14750,26049,11855],"ko-male":[15696,24758,10829],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
 var size = sizes && sizes[combo];
 if(size && window.fetch){
 var file = episodeNarrationSrc(id);
@@ -11602,7 +11602,7 @@ function playRecordedSequenceNow(kinds,opts,onDone){
   opts=opts||{};
   if(!hasNarration()) return;
   if(leavingPage||!soundOn||!kinds||!kinds.length) return;
-  if(narrationGain) narrationGain.gain.value=narrationGainValue();
+  if(narrationGain){ try{ narrationGain.gain.cancelScheduledValues(audioCtx?audioCtx.currentTime:0); }catch(e){} narrationGain.gain.value=narrationGainValue(); }
   stopSpeech(opts.keepFanfare);
   var seq=speechSeq;
   function playNext(idx){
@@ -11828,6 +11828,7 @@ function bindListen(){
   var btn=document.getElementById("listenBtn");
   if(!btn) return;
   btn.addEventListener("click",function(){
+    leavingPage=false;
     if(!soundOn){ soundOn=true; applyChrome(); }
     playClick();
     narrateCurrent({delay:320,welcome:state.stage===-1});
