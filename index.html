@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-29g NGO choice Next scene opens continent search -->
-<meta name="build" content="2026-12-29g">
+<!-- build 2026-12-29h NGO choice Next scene opens continent search -->
+<meta name="build" content="2026-12-29h">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -987,7 +987,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29g</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29h</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -7377,6 +7377,13 @@ for(let [a,b,r] of [[0,-82,59],[-29,-73,35],[27,-81,38],[-4,-114,44]]){
 dot(a,b,r,'#168e64');dot(a,b-8,r*.94,'#33b967');dot(a-5,b-15,r*.79,'#68cf58');oval(a-14,b-35,15,7,'#ade95f',null,0,-.45)}
 for(let [a,b] of [[-36,-79],[22,-108],[11,-57]]){dot(a,b,10,'#ff8837');dot(a-2,b-3,6,'#ffbf38');oval(a+5,b-11,7,3,'#167657',null,0,-.5)}
 })}
+function paintBackground(){
+/* Repaintable: if the offscreen background canvas is reset
+   (GPU pressure while recording, context loss), restore its
+   size, transform and the whole island picture. */
+if(bg.width!==W||bg.height!==Math.round(W*.6)){bg.width=W;bg.height=Math.round(W*.6)}
+seed=(ngoVariant||rainbowVariant)?613:langVariant?917:345;
+c=bg.getContext('2d');c.setTransform(SCL,0,0,SCL,0,0);c.lineCap=c.lineJoin='round';
 if(ground==='tiger'){
 /* Yesterday's hub land: pink sky, a wide oval tiger-face
    ground in warm peach, two round ears with pale inner
@@ -7433,7 +7440,9 @@ path('M274 84Q381 190 489 161',null,'#99644a',3);
 for(let j=0;j<7;j++){let u=.09+j*.137;local(274+215*u,84+212*u-135*u*u,1,()=>{path('M-11 2H13L1 27Q0 29 -1 27Z','rgba(90,60,30,.18)');path('M-12 0H12L1 25Q0 27 -1 25Z',(langVariant?[mint,gold,cream,pink]:[pink,cream,gold,mint])[j%4]);path('M-8 2H1L-3 16Z','rgba(255,255,255,.38)')},Math.atan((212-270*u)/215))}
 },0,1);
 }
-c=screenCanvas.getContext('2d');c.scale(SCL,SCL);c.lineJoin=c.lineCap='round';
+c=screenCanvas.getContext('2d');c.setTransform(SCL,0,0,SCL,0,0);c.lineJoin=c.lineCap='round';
+}
+paintBackground();
 // Two laps. Each row lists a friend's meeting points at two-second intervals.
 const allRoutes=[
 [[245,350],[310,295],[325,330],[260,385],[205,326],[267,265]],
@@ -8077,7 +8086,24 @@ if(g){star(nx-58,ny-118,13*g,gold);star(nx+58,ny-118,13*g,gold)}
 }
 }
 }
+let bgCheckAt=0;
+function ensureCanvas(now){
+/* If either canvas was reset, redo size, background and
+   transform, then the caller redraws the whole frame. */
+let broken=screenCanvas.width!==W||screenCanvas.height!==Math.round(W*.6)||bg.width!==W||bg.height!==Math.round(W*.6);
+if(!broken&&now&&now-bgCheckAt>2000){
+bgCheckAt=now;
+try{let px=bg.getContext('2d').getImageData(Math.round(W/2),Math.round(W*.6*380/720),1,1).data;
+if(px[3]<10||(px[2]>200&&px[0]<180))broken=true;}catch(e){broken=true}
+}
+if(broken){
+if(screenCanvas.width!==W||screenCanvas.height!==Math.round(W*.6)){screenCanvas.width=W;screenCanvas.height=Math.round(W*.6)}
+paintBackground();
+c=screenCanvas.getContext('2d');c.setTransform(SCL,0,0,SCL,0,0);c.lineJoin=c.lineCap='round';
+}
+}
 function draw(t){
+ensureCanvas(performance.now());
 c.drawImage(bg,0,0,1200,720);
 if(rainbowVariant){
 rainbowArc(t);
@@ -8135,6 +8161,13 @@ try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(
 let time=((screenCanvas.__islandTime||0)%duration+duration)%duration;
 screenCanvas.__islandTime=time;
 draw(time);
+[screenCanvas,bg].forEach(function(cv){
+cv.addEventListener('contextlost',function(e){e.preventDefault()});
+cv.addEventListener('contextrestored',function(){
+if(screenCanvas.__islandToken!==myToken)return;
+bgCheckAt=0;draw(time);});
+});
+
 if(!reduced){
 let last=null,onscreen=true;
 try{new IntersectionObserver(es=>{onscreen=es[0].isIntersecting}).observe(screenCanvas)}catch(e){}
