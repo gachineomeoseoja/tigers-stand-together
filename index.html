@@ -20544,5 +20544,85 @@ document.head.appendChild(l);
 };
 if(window.__tigerEpisodesReady) window.__tigerEpisodesReady();
 </script>
+
+<script>
+/* GitHub build additions (2026-12-28): rainbow v3 ending for
+   The Day Our Wind Changes, the reviewed closing line, and
+   Claude's movement clips on the Tigers Stand Together /
+   Let's go on an adventure start screens. No screen shake,
+   no whole-body bobbing; reduced-motion stops autoplay. */
+(function(){
+var currentId=null;
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest(".game-choice"):null;
+  if(b&&b.dataset&&b.dataset.id)currentId=b.dataset.id;
+},true);
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function videoHTML(src,poster,label,loop){
+  return '<video class="gh-move-video" src="'+src+'" poster="'+poster+'" '+(reduced?"controls":"autoplay")+(loop&&!reduced?" loop":"")+' muted playsinline webkit-playsinline disablepictureinpicture preload="auto" role="img" aria-label="'+label+'" style="display:block;width:100%;height:auto;aspect-ratio:32/15;object-fit:cover;background:#e8f7fb;border-radius:inherit"></video>';
+}
+function tick(){
+  var host=document.getElementById("episodeHost");
+  if(!host||!host.shadowRoot)return;
+  var root=host.shadowRoot;
+  var wrap=root.querySelector(".episode-root");
+  if(!wrap)return;
+  var ep=wrap.getAttribute("data-episode");
+  var lang=wrap.getAttribute("data-lang");
+  if(!wrap.dataset.ghStyle){
+    wrap.dataset.ghStyle="1";
+    var st=document.createElement("style");
+    st.textContent=".gh-move-fig{margin:14px auto;max-width:880px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow,0 6px 16px rgba(31,84,120,.16));border:4px solid var(--card,#fff)}"
+      +"@keyframes ghSnowPush{from{transform:scale(1.01)}to{transform:scale(1.07) translateY(-1%)}}"
+      +".gh-snow-live{animation:ghSnowPush 9s ease-in-out infinite alternate;transform-origin:50% 60%}"
+      +"@media (prefers-reduced-motion: reduce){.gh-snow-live{animation:none}}";
+    wrap.appendChild(st);
+  }
+  /* Reviewed closing line (English) on both diary endings. */
+  if(lang==="en"){
+    var fl=root.querySelector(".final-line");
+    if(fl&&!fl.dataset.ghLine){
+      fl.dataset.ghLine="1";
+      fl.textContent="We can always help each other. Together, we can all shine in our own colours.";
+    }
+  }
+  /* Rainbow v3 replaces the school-playground ending picture
+     in The Day Our Wind Changes (ep2): rain stops, the
+     rainbow appears, faces brighten. Plays once, holds. */
+  if(ep==="ep2"){
+    var end=root.querySelector(".ending-img");
+    if(end&&!end.dataset.ghRainbow){
+      end.dataset.ghRainbow="1";
+      end.innerHTML=videoHTML("assets/rainbow-v3.mp4","assets/rainbow-v3-poster.webp","Seven tiger friends under a rainbow after the rain",false);
+    }
+  }
+  /* Snow-clearing cuts: gentle push-in only. */
+  var imgs=root.querySelectorAll(".scene-img img");
+  for(var i=0;i<imgs.length;i++){
+    var src=imgs[i].getAttribute("src")||"";
+    if(/snow_gpt_0[34]/.test(src)&&!imgs[i].classList.contains("gh-snow-live"))
+      imgs[i].classList.add("gh-snow-live");
+  }
+  /* Movement clips on the ep1 start screens: heart passing,
+     high five and standing together; role tools, baseball
+     wave cheer and the community-centre welcome. */
+  if(ep==="ep1"){
+    var heading=root.querySelector(".start-heading");
+    var sceneWrap=root.querySelector("#sceneWrap,.scene-wrap");
+    if(heading&&sceneWrap&&!root.querySelector(".gh-move-fig")){
+      var adv=currentId==="ep4";
+      var fig=document.createElement("figure");
+      fig.className="gh-move-fig";
+      fig.innerHTML=adv
+        ?videoHTML("assets/adventure-move-20261228.mp4","assets/adventure-move-20261228-poster.webp","Friends passing role tools, cheering at baseball, and being welcomed at the community centre",true)
+        :videoHTML("assets/tigers-together-move-20261228.mp4","assets/tigers-together-move-20261228-poster.webp","Friends passing a heart, giving high fives, and standing together",true);
+      sceneWrap.parentNode.insertBefore(fig,sceneWrap.nextSibling);
+    }
+  }
+}
+setInterval(tick,400);
+tick();
+})();
+</script>
 </body>
 </html>
