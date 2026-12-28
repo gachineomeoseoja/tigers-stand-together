@@ -6,7 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-29c audio baked 1.12, classes continents, adventure baseball center NGO -->
+<!-- build 2026-12-29d unified voice en/ko/ja, adventure baseball center NGO, NGO next scene -->
+<meta name="build" content="2026-12-29d">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -187,6 +188,14 @@ if(!voice) voice = refVoice || cookieVoice || "male";
 }
 var unit = returning ? "home" : "welcome";
 window.__hubReturning = returning;
+/* Playback speed by language, never by filename: the
+   English/Korean/Japanese recordings carry the 1.12x
+   speed baked into the file and play at 1x; the other
+   narrated languages keep their recordings and play
+   at 1.12x so the heard speed matches. */
+window.__tigerRateFor = function(l){
+return (l === "en" || l === "ko" || l === "ja") ? 1 : 1.12;
+};
 window.__hubOpeningUnit = unit;
 window.__hubLang = lang;
 window.__hubVoice = voice;
@@ -201,7 +210,8 @@ if(returning && langs.indexOf(lang) > 24) return;
 var el = new Audio();
 el.preload = "auto";
 /* Same 1x voice speed as everywhere else, from the first clip. */
-try{ el.defaultPlaybackRate = /20261229c/.test(el.src||"")?1:1.12; el.playbackRate = el.defaultPlaybackRate; }catch(e){}
+try{ el.dataset.tigerRate = String(returning ? window.__tigerRateFor(lang) : 1);
+el.defaultPlaybackRate = parseFloat(el.dataset.tigerRate); el.playbackRate = el.defaultPlaybackRate; }catch(e){}
 try{ el.fetchPriority = "high"; }catch(e){}
 try{ document.documentElement.appendChild(el); }catch(e){}
 if(!returning){
@@ -216,7 +226,7 @@ if(!returning){
    autoplay is refused there is no play button: the welcome
    is quietly skipped (see skipBlockedWelcome). */
 window.__hubOpeningSrc = "assets/audio/welcome-" + voice +
-"-20261229c.mp3";
+"-20261229d.mp3";
 window.__hubOpeningAudio = el;
 window.__hubOpeningAbort = null;
 window.__hubOpeningFetch = null;
@@ -256,7 +266,7 @@ return;
    home clip right after welcome), and only its bytes download
    here. The "#unit" suffix is the clip's name inside the bundle
    and the body script's cache key for it. */
-var hubOpeningLengths = {"home":{"ja-female":11205,"yue-female":4075,"yue-male":4413,"ja-male":11385,"zh-female":11745,"en-female":14265,"en-male":15165,"zh-male":13005,"ko-female":13905,"ko-male":13005,"es-male":13185,"vi-female":9405,"es-female":14805,"th-female":8505,"vi-male":13185,"th-male":13005,"id-female":13545,"id-male":12645,"ar-female":15165,"bn-female":14805,"ar-male":13185,"bn-male":13905,"nl-male":12105,"nl-female":13905,"fr-female":11565,"fr-male":9405,"de-female":13725,"de-male":14265,"he-male":12645,"he-female":13905,"hi-male":14805,"hi-female":19665,"it-male":13905,"it-female":15345,"ms-male":15885,"ms-female":17325,"mr-male":16425,"mr-female":16425,"pl-female":15165,"pl-male":15885,"pt-male":15165,"pt-female":13185,"tl-female":14985,"tl-male":17505,"ta-male":16425,"ta-female":17325,"te-male":17325,"te-female":17865,"tr-female":11565,"tr-male":13725},"welcome":{"female":14805,"male":15345}};
+var hubOpeningLengths = {"home":{"ja-female":33327,"yue-female":4075,"yue-male":4413,"ja-male":34863,"zh-female":11745,"en-female":30639,"en-male":31983,"zh-male":13005,"ko-female":34479,"ko-male":34095,"es-male":13185,"vi-female":9405,"es-female":14805,"th-female":8505,"vi-male":13185,"th-male":13005,"id-female":13545,"id-male":12645,"ar-female":15165,"bn-female":14805,"ar-male":13185,"bn-male":13905,"nl-male":12105,"nl-female":13905,"fr-female":11565,"fr-male":9405,"de-female":13725,"de-male":14265,"he-male":12645,"he-female":13905,"hi-male":14805,"hi-female":19665,"it-male":13905,"it-female":15345,"ms-male":15885,"ms-female":17325,"mr-male":16425,"mr-female":16425,"pl-female":15165,"pl-male":15885,"pt-male":15165,"pt-female":13185,"tl-female":14985,"tl-male":17505,"ta-male":16425,"ta-female":17325,"te-male":17325,"te-female":17865,"tr-female":11565,"tr-male":13725},"welcome":{"female":23919,"male":23727}};
 var openingOffset = 0, openingLength = 0;
 if(returning){
 openingLength = hubOpeningLengths.home[lang + "-" + voice] || 0;
@@ -265,7 +275,7 @@ if(lang === "en") openingOffset = hubOpeningLengths.welcome[voice] || 0;
 openingLength = hubOpeningLengths.welcome[voice] || 0;
 }
 window.__hubOpeningSrc = "assets/audio/" +
-(returning ? lang : "en") + "-" + voice + ((lang === "en" || lang === "ko" || lang === "ja") ? "-hub-20261229c.mp3#" : "-hub-20261228b.mp3#") + unit;
+(returning ? lang : "en") + "-" + voice + ((lang === "en" || lang === "ko" || lang === "ja") ? "-hub-20261229d.mp3#" : "-hub-20261228b.mp3#") + unit;
 window.__hubOpeningAudio = el;
 try{
 var openingAbort = null, openingOpts = {priority: "high",
@@ -977,6 +987,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29d</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -2005,6 +2016,8 @@ window.__tigerCounselHTML = function(lang, continent, mode){
       if(!root) return;
       var open = root.querySelector("[data-help-panel]:not([hidden])");
       if(!open) return;
+      var closeBtn = open.querySelector("[data-help-close]");
+      if(closeBtn){ closeBtn.click(); return; }
       open.hidden = true;
       var tg = root.querySelector('[data-help-toggle="'
         + open.dataset.helpPanel + '"]');
@@ -2043,6 +2056,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
                panel is hidden until Back restores it. */
             root.dataset.ngoScene = "1";
             var hideSceneEl = function(ch){
+              if(ch.dataset.ngoHidden) return;
               ch.dataset.ngoHidden = ch.hidden ? "was" : "1";
               ch.dataset.ngoDisplay = ch.style.getPropertyValue("display");
               ch.dataset.ngoDisplayPriority =
@@ -2050,14 +2064,25 @@ window.__tigerCounselHTML = function(lang, continent, mode){
               ch.hidden = true;
               ch.style.setProperty("display","none","important");
             };
+            /* Next scene, not an unfold: hide everything
+               around the panel at every level -- the story
+               picture, the choices, the banners and the hub
+               chrome -- until only the NGO list screen is
+               left. Back (data-help-close) restores it all. */
             Array.prototype.forEach.call(root.children,function(ch){
               if(ch !== panel && ch.tagName !== "STYLE") hideSceneEl(ch);
             });
-            var sceneBox = root.parentElement;
-            if(sceneBox){
-              Array.prototype.forEach.call(sceneBox.children,function(ch){
-                if(ch !== root && ch.tagName !== "STYLE") hideSceneEl(ch);
-              });
+            var sceneNode = root;
+            while(sceneNode.parentElement
+                  && sceneNode.parentElement.tagName !== "HTML"){
+              var sceneParent = sceneNode.parentElement;
+              Array.prototype.forEach.call(sceneParent.children,
+                function(ch){
+                  if(ch !== sceneNode && ch.tagName !== "STYLE"
+                     && ch.tagName !== "SCRIPT") hideSceneEl(ch);
+                });
+              sceneNode = sceneParent;
+              if(sceneNode.tagName === "BODY") break;
             }
             try{ window.scrollTo(0,0); }catch(err){}
           }
@@ -2091,13 +2116,12 @@ window.__tigerCounselHTML = function(lang, continent, mode){
             delete ch.dataset.ngoDisplay;
             delete ch.dataset.ngoDisplayPriority;
           };
+          var sceneScope = root.getRootNode
+            ? root.getRootNode() : document;
+          if(sceneScope.querySelectorAll)
+            sceneScope.querySelectorAll("[data-ngo-hidden]")
+              .forEach(restoreSceneEl);
           root.querySelectorAll("[data-ngo-hidden]").forEach(restoreSceneEl);
-          var sceneBox2 = root.parentElement;
-          if(sceneBox2){
-            Array.prototype.forEach.call(sceneBox2.children,function(ch){
-              if(ch.dataset && ch.dataset.ngoHidden) restoreSceneEl(ch);
-            });
-          }
           try{ window.scrollTo(0,0); }catch(err){}
         }
         var tg = root.querySelector('[data-help-toggle="'
@@ -2188,6 +2212,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
         stepMorph(backCCap); return; }
       var cBtn = el.closest("[data-help-country]");
       if(cBtn){
+        var countryCap = captureStep(cBtn);
         var c = null;
         (panel.dataset.helpPanel==="help" ? H.ngoCountries
           : H.countries).forEach(function(x){
@@ -3379,14 +3404,19 @@ aria:"止めてあるオンラインのおすすめ動画の前で{me}と{friend
 };
 function kaiEpText(){ return window.__tigerKaiEpText[state.lang] || window.__tigerKaiEpText.en; }
 function speakKaiCard(){
-if(!state.sound || !hasNarration() || !window.__tigerSpeakText) return;
+if(!state.sound || !hasNarration()) return;
+if(state.lang === "en" || state.lang === "ko" || state.lang === "ja"){
+playUnit("epkai", null);
+return;
+}
+if(!window.__tigerSpeakText) return;
 var x = kaiEpText();
 window.__tigerSpeakText(x.title + ". " + x.desc, state.lang, state.voice);
 }
 function placeName(id){ var d=t(); return id==="epkai"?kaiEpText().place:(id==="ep1"||id==="ep4")?d.ep1Place:id==="ep3"?(d.ep3Place||""):d.ep2Place; }
 window.__tigerTogetherTitle = {"ko": "함께 서는 호랑이들", "en": "Tigers Stand Together", "ja": "一緒に立つ虎たち", "zh": "站在一起的老虎们", "yue": "團結一齊嘅老虎", "es": "Tigres que se apoyan", "vi": "Những chú hổ đoàn kết", "th": "เสือที่ยืนเคียงข้างกัน", "id": "Harimau yang Saling Mendukung", "ar": "النمور الذين يقفون معًا", "bn": "একসঙ্গে দাঁড়ানো বাঘেরা", "nl": "Tijgers die samen staan", "fr": "Les tigres qui se soutiennent", "de": "Tiger, die zusammenstehen", "he": "הנמרים העומדים יחד", "hi": "साथ खड़े बाघ", "it": "Le tigri che si sostengono", "ms": "Harimau yang Saling Menyokong", "mr": "एकत्र उभे असलेले वाघ", "pl": "Tygrysy, które trzymają się razem", "pt": "Os tigres que se apoiam", "tl": "Mga Tigreng Magkakasamang Tumitindig", "ta": "ஒன்றாக நிற்கும் புலிகள்", "te": "కలిసి నిలబడే పులులు", "tr": "Birlikte Duran Kaplanlar"};
 window.__tigerAdventureTitle = {"ko": "모험을 떠나보자", "en": "Let's go on an adventure", "ja": "冒険に出かけよう", "zh": "一起去冒险吧", "yue": "一齊去冒險啦", "es": "¡Vamos de aventura!", "vi": "Cùng đi phiêu lưu nhé", "th": "ไปผจญภัยกันเถอะ", "id": "Ayo berpetualang", "ar": "هيا ننطلق في مغامرة", "bn": "অভিযানে চলো", "nl": "Laten we op avontuur gaan", "fr": "Partons à l'aventure", "de": "Lass uns ein Abenteuer erleben", "he": "בואו נצא להרפתקה", "hi": "रोमांच पर चलें", "it": "Partiamo per un'avventura", "ms": "Jom mengembara", "mr": "साहसाला जाऊया", "pl": "Wyruszmy na przygodę", "pt": "Vamos viver uma aventura", "tl": "Tara, mag-adventure", "ta": "சாகசப் பயணம் போகலாம்", "te": "సాహస యాత్రకు వెళదాం", "tr": "Maceraya çıkalım"};
-window.__tigerAdventureDesc = {"ko": "야구장에서 다 같이 응원하거나, 주민센터에 일본어 강좌를 들으러 가거나, NGO에 함께 도움을 청하는 이야기를 골라 보세요.", "en": "Choose a story: cheer together at the baseball stadium, go to the community center for a Japanese class, or ask an NGO for help together.", "ja": "友だちと一緒に雪を片づけるお話か、野球場でみんなで応援するお話か、住民センターへ日本語講座を受けに行くお話か、NGOに一緒に助けを求めるお話を選んでね。"};
+window.__tigerAdventureDesc = {"ko": "야구장에서 다 같이 응원하거나, 주민센터에 일본어 강좌를 들으러 가거나, NGO에 함께 도움을 청하는 이야기를 골라 보세요.", "en": "Choose a story: cheer together at the baseball stadium, go to the community center for a Japanese class, or ask an NGO for help together.", "ja": "野球場でみんなで応援するお話か、住民センターへ日本語講座を受けに行くお話か、NGOに一緒に助けを求めるお話を選んでね。"};
 function episodeTitle(id){
 var d=t();
 if(id==="ep1") return window.__tigerTogetherTitle[state.lang] || d.ep1Title;
@@ -3426,19 +3456,20 @@ if(state.lang === "ja") el.innerHTML =
 else el.textContent = d.title;
 }
 function audioSrc(unit){
-/* The adventure banner has no clip of its own yet; it speaks
-   the ep1 introduction (the make-a-game / baseball /
-   community-center wording) until the titles are re-recorded. */
-if(unit === "ep4") unit = "ep1";
+/* The adventure banner has its own clip in English, Korean
+   and Japanese; the other narrated languages borrow the
+   ep1 introduction until theirs are re-recorded. */
+if(unit === "ep4" && state.lang !== "en" && state.lang !== "ko"
+   && state.lang !== "ja") unit = "ep1";
 return audioSrcFor(state.lang, state.voice, unit);
 }
-var HUB_CLIP_UNITS = ["welcome","home","lang","intro","ep1","ep2","ep3"];
+var HUB_CLIP_UNITS = ["welcome","home","lang","intro","ep1","ep2","ep3","ep4","epkai"];
 /* Byte length of each clip inside its bundle, in HUB_CLIP_UNITS
    order (welcome exists only in English). Offsets are the
    running sum. The clips are the 2026-12-28 re-recordings
    (40 kbps since 2026-12-28, loudness-matched; the smaller guide bundles keep the hub under the public share link sync size), except Cantonese, which is
    still the earlier joined take. */
-var HUB_CLIP_LENGTHS = {"ja-female":[0,24525,8973,50445,93933,96813,111213],"yue-female":[0,4075,1144,5122,13494,15392,17446],"yue-male":[0,4413,1378,5356,14326,15860,18018],"ja-male":[0,24813,11277,51021,101421,94797,116685],"zh-female":[0,11745,3825,25425,43965,44145,47025],"en-female":[32301,30861,8685,58221,93357,107469,115821],"en-male":[33453,32877,8397,60525,96237,99981,108333],"zh-male":[0,13005,3465,23265,43605,44865,44325],"ko-female":[0,29997,9837,61965,90765,98829,103725],"ko-male":[0,28269,9261,55917,82701,82701,98829],"es-male":[0,13185,3825,25605,50085,47025,50445],"vi-female":[0,9405,3645,22185,34785,35865,38385],"es-female":[0,14805,4725,29025,50625,51165,53685],"th-female":[0,8505,3105,20745,39465,33705,40905],"vi-male":[0,13185,3465,27765,47385,47565,56025],"th-male":[0,13005,3285,25605,57105,50625,59805],"id-female":[0,13545,8865,28305,49005,48825,54585],"id-male":[0,12645,9045,26685,49545,51345,57645],"ar-female":[0,15165,6525,37125,55845,47025,63405],"bn-female":[0,14805,4185,25425,48105,53145,64845],"ar-male":[0,13185,7245,34965,58005,46125,62865],"bn-male":[0,13905,4365,27945,50265,54585,64125],"nl-male":[0,12105,4725,27045,39825,51165,56385],"nl-female":[0,13905,7065,27765,43425,53505,58905],"fr-female":[0,11565,3105,24705,45405,50985,56385],"fr-male":[0,9405,3105,21105,42525,43965,52965],"de-female":[0,13725,3285,30285,45405,53505,59445],"de-male":[0,14265,3105,28125,45045,53145,59085],"he-male":[0,12645,3825,26145,42525,50265,57645],"he-female":[0,13905,8505,25605,42345,45765,57465],"hi-male":[0,14805,2745,35325,45045,45945,62505],"hi-female":[0,19665,3105,42525,52245,53685,76545],"it-male":[0,13905,5085,29925,47925,56205,58005],"it-female":[0,15345,4545,29025,45585,55305,58185],"ms-male":[0,15885,7245,28665,43965,43785,52245],"ms-female":[0,17325,7065,31905,46485,48465,58545],"mr-male":[0,16425,4005,37125,45945,50265,58365],"mr-female":[0,16425,4005,34605,46305,49365,62865],"pl-female":[0,15165,3825,31725,44145,46125,52605],"pl-male":[0,15885,3465,32085,50445,49905,58905],"pt-male":[0,15165,4005,32265,46125,52605,59985],"pt-female":[0,13185,4185,27945,41985,46485,52065],"tl-female":[0,14985,3825,27945,46125,51345,60345],"tl-male":[0,17505,4185,35505,56565,61245,78525],"ta-male":[0,16425,2925,32805,52605,47025,58365],"ta-female":[0,17325,2925,33525,52965,49185,65925],"te-male":[0,17325,3105,32625,49365,47565,62145],"te-female":[0,17865,3105,32805,49185,47385,64485],"tr-female":[0,11565,3465,24345,50445,49005,52245],"tr-male":[0,13725,3825,23625,49365,49185,55125]};
+var HUB_CLIP_LENGTHS = {"ja-female":[0,33327,9135,43695,66159,71727,72303,79215,91311],"yue-female":[0,4075,1144,5122,13494,15392,17446,0,0],"yue-male":[0,4413,1378,5356,14326,15860,18018,0,0],"ja-male":[0,34863,7215,43695,63471,78063,78639,84975,96495],"zh-female":[0,11745,3825,25425,43965,44145,47025,0,0],"en-female":[23919,30639,6447,38895,62319,73647,69423,84591,82287],"en-male":[23727,31983,7215,38703,60399,76911,68271,83247,81135],"zh-male":[0,13005,3465,23265,43605,44865,44325,0,0],"ko-female":[0,34479,7599,44079,60591,72687,68847,81711,93807],"ko-male":[0,34095,7599,41775,58671,69615,57903,80559,90351],"es-male":[0,13185,3825,25605,50085,47025,50445,0,0],"vi-female":[0,9405,3645,22185,34785,35865,38385,0,0],"es-female":[0,14805,4725,29025,50625,51165,53685,0,0],"th-female":[0,8505,3105,20745,39465,33705,40905,0,0],"vi-male":[0,13185,3465,27765,47385,47565,56025,0,0],"th-male":[0,13005,3285,25605,57105,50625,59805,0,0],"id-female":[0,13545,8865,28305,49005,48825,54585,0,0],"id-male":[0,12645,9045,26685,49545,51345,57645,0,0],"ar-female":[0,15165,6525,37125,55845,47025,63405,0,0],"bn-female":[0,14805,4185,25425,48105,53145,64845,0,0],"ar-male":[0,13185,7245,34965,58005,46125,62865,0,0],"bn-male":[0,13905,4365,27945,50265,54585,64125,0,0],"nl-male":[0,12105,4725,27045,39825,51165,56385,0,0],"nl-female":[0,13905,7065,27765,43425,53505,58905,0,0],"fr-female":[0,11565,3105,24705,45405,50985,56385,0,0],"fr-male":[0,9405,3105,21105,42525,43965,52965,0,0],"de-female":[0,13725,3285,30285,45405,53505,59445,0,0],"de-male":[0,14265,3105,28125,45045,53145,59085,0,0],"he-male":[0,12645,3825,26145,42525,50265,57645,0,0],"he-female":[0,13905,8505,25605,42345,45765,57465,0,0],"hi-male":[0,14805,2745,35325,45045,45945,62505,0,0],"hi-female":[0,19665,3105,42525,52245,53685,76545,0,0],"it-male":[0,13905,5085,29925,47925,56205,58005,0,0],"it-female":[0,15345,4545,29025,45585,55305,58185,0,0],"ms-male":[0,15885,7245,28665,43965,43785,52245,0,0],"ms-female":[0,17325,7065,31905,46485,48465,58545,0,0],"mr-male":[0,16425,4005,37125,45945,50265,58365,0,0],"mr-female":[0,16425,4005,34605,46305,49365,62865,0,0],"pl-female":[0,15165,3825,31725,44145,46125,52605,0,0],"pl-male":[0,15885,3465,32085,50445,49905,58905,0,0],"pt-male":[0,15165,4005,32265,46125,52605,59985,0,0],"pt-female":[0,13185,4185,27945,41985,46485,52065,0,0],"tl-female":[0,14985,3825,27945,46125,51345,60345,0,0],"tl-male":[0,17505,4185,35505,56565,61245,78525,0,0],"ta-male":[0,16425,2925,32805,52605,47025,58365,0,0],"ta-female":[0,17325,2925,33525,52965,49185,65925,0,0],"te-male":[0,17325,3105,32625,49365,47565,62145,0,0],"te-female":[0,17865,3105,32805,49185,47385,64485,0,0],"tr-female":[0,11565,3465,24345,50445,49005,52245,0,0],"tr-male":[0,13725,3825,23625,49365,49185,55125,0,0]};
 function hubClipRange(lang, voice, unit){
 var lengths = HUB_CLIP_LENGTHS[lang + "-" + voice];
 if(!lengths) return null;
@@ -3468,10 +3499,10 @@ function audioSrcFor(lang, voice, unit){
 /* The welcome streams from its own small file (see the head
    script) so the first word starts with the screen. */
 if(unit === "welcome")
-return "assets/audio/welcome-" + voice + "-20261229c.mp3";
+return "assets/audio/welcome-" + voice + "-20261229d.mp3";
 if(unit === "style")
 return "assets/audio/style-all-20261222.mp3#style-" + lang + "-" + voice;
-return "assets/audio/" + lang + "-" + voice + ((lang === "en" || lang === "ko" || lang === "ja") ? "-hub-20261229c.mp3#" : "-hub-20261228b.mp3#") + unit;
+return "assets/audio/" + lang + "-" + voice + ((lang === "en" || lang === "ko" || lang === "ja") ? "-hub-20261229d.mp3#" : "-hub-20261228b.mp3#") + unit;
 }
 function parseClipSrc(src){
 var sm = /^assets\/audio\/style-all-20261222\.mp3#style-([a-z]{2,3})-(female|male)$/
@@ -3481,7 +3512,7 @@ var srange = styleClipRange(sm[1], sm[2]);
 if(!srange) return null;
 return {file: src.split("#")[0], offset: srange[0], length: srange[1]};
 }
-var m = /^assets\/audio\/([a-z]{2,3})-(female|male)-hub-20261229[bc]\.mp3#([a-z0-9]+)$/
+var m = /^assets\/audio\/([a-z]{2,3})-(female|male)-hub-[0-9]{8}[a-z]?\.mp3#([a-z0-9]+)$/
 .exec(src || "");
 if(!m) return null;
 var range = hubClipRange(m[1], m[2], m[3]);
@@ -3550,8 +3581,15 @@ abortedRequeue[fetchingSrc] = true;
 try{ fetchAbort.abort(); }catch(e){}
 }
 function preloadAudioFile(src, front){
-/* Never even fetch Episode 2's old hub clip (see playUnit). */
-if(/#ep3$/.test(src || "")) return Promise.resolve(null);
+/* Episode 2's hub clip is re-recorded in English, Korean
+   and Japanese; in the other languages it still speaks the
+   removed wording, so never even fetch it there. */
+if(/#ep3$/.test(src || "")
+   && !/assets\/audio\/(en|ko|ja)-/.test(src || ""))
+  return Promise.resolve(null);
+if(/#epkai$/.test(src || "")
+   && !/assets\/audio\/(en|ko|ja)-/.test(src || ""))
+  return Promise.resolve(null);
 /* Never fetch a recording for a text-only language: there is
    none, and another language's voice must not play instead. */
 var _lm = /assets\/audio\/([a-z]{2,3})-/.exec(src || "");
@@ -3717,20 +3755,16 @@ if(state.lastAudio === openingUnit) skipBlockedWelcome(err);
 }
 /* play() runs synchronously inside the tap (async play loses tap permission in KakaoTalk). */
 function playUnit(unit, onended){
-/* Episode 2's hub introduction clip still speaks the removed
-   bus-stop place name, in a voice that is not this episode's
-   own. It is never played -- not on the card, not on Listen
-   again, not after a language or voice change -- until it is
-   re-recorded without that wording. The card itself is read
-   on screen, and Play goes straight to the episode. */
-if(unit === "ep3"){ stopNarration(true); if(onended) onended(); return null; }
-/* The ep1 hub clip still speaks the old adventure title and
-   the make-a-game / baseball / community-center wording.
-   That wording now belongs to the Let's go on an adventure
-   banner (ep4, mapped to this clip in audioSrc), so the
-   Tigers Stand Together card stays silent until its
-   introduction is re-recorded. */
-if(unit === "ep1"){ stopNarration(true); if(onended) onended(); return null; }
+/* The ep1/ep3 hub introductions are re-recorded with the
+   current wording in English, Korean and Japanese and play
+   there. In the other narrated languages the old clips
+   still speak removed wording, so those cards stay silent
+   until they are re-recorded; Play goes straight to the
+   episode. */
+var trioLang = state.lang === "en" || state.lang === "ko"
+  || state.lang === "ja";
+if((unit === "ep3" || unit === "ep1") && !trioLang){
+  stopNarration(true); if(onended) onended(); return null; }
 if(!state.sound) return null;
 if(unit === "style"){
 /* For now the style announcement never speaks: the hub
@@ -3795,7 +3829,10 @@ if(holdSeq === audioSeq) releasePreloadHold();
 }
 try{
 el.preservesPitch = true; el.webkitPreservesPitch = true;
-el.defaultPlaybackRate = /20261229c/.test(el.src||"")?1:1.12; el.playbackRate = el.defaultPlaybackRate;
+el.dataset.tigerRate = String(unit === "welcome" ? 1
+  : window.__tigerRateFor(state.lang));
+el.defaultPlaybackRate = parseFloat(el.dataset.tigerRate);
+el.playbackRate = el.defaultPlaybackRate;
 }catch(e){}
 attachWatchdog(el);
 if(playSrc){
@@ -5124,10 +5161,17 @@ elements: [], contexts: [],
 register: function(el){
 if(!el || this.elements.indexOf(el) >= 0) return el;
 this.elements.push(el);
-try{ el.defaultPlaybackRate = /20261229c/.test(el.src||"")?1:1.12; el.playbackRate = el.defaultPlaybackRate; }catch(e){}
 var self = this;
+var applyRate = function(){
+try{
+var r = parseFloat(el.dataset && el.dataset.tigerRate);
+if(!(r > 0)) r = window.__tigerRateFor(state.lang);
+el.defaultPlaybackRate = r; el.playbackRate = r;
+}catch(e){}
+};
+applyRate();
 el.addEventListener("play", function(){
-try{ el.defaultPlaybackRate = /20261229c/.test(el.src||"")?1:1.12; el.playbackRate = el.defaultPlaybackRate; }catch(e){}
+applyRate();
 /* One voice at a time, no exceptions: the hub player stays
    silent while an episode is open, and whichever element
    starts, every other element is paused in the same moment
@@ -5141,7 +5185,9 @@ if(other !== el && !other.paused){ try{ other.pause(); }catch(e){} }
 });
 });
 el.addEventListener("ratechange", function(){
-var wantRate=/20261229c/.test(el.src||"")?1:1.12; if(el.playbackRate !== wantRate){ try{ el.playbackRate = wantRate; }catch(e){} }
+var wantRate = parseFloat(el.dataset && el.dataset.tigerRate);
+if(!(wantRate > 0)) wantRate = window.__tigerRateFor(state.lang);
+if(el.playbackRate !== wantRate){ try{ el.playbackRate = wantRate; }catch(e){} }
 });
 return el;
 },
@@ -5153,7 +5199,7 @@ stopElement: function(el){
 if(!el) return;
 try{ el.pause(); }catch(e){}
 try{ el.removeAttribute("src"); el.load(); }catch(e){}
-try{ el.volume = 1; el.defaultPlaybackRate = /20261229c/.test(el.src||"")?1:1.12; el.playbackRate = el.defaultPlaybackRate; }catch(e){}
+try{ el.volume = 1; }catch(e){}
 },
 stopAll: function(){
 if(window.__tigerStopSpeak) window.__tigerStopSpeak();
@@ -5166,6 +5212,7 @@ this.contexts = [];
 }
 };
 audioManager.register(player);
+window.__tigerAudioRegister = function(el){ return audioManager.register(el); };
 window.__tigerAudioStopAll = function(){ audioManager.stopAll(); };
 window.__tigerAudioStopOthers = function(keep){
 if(window.__tigerStopSpeak) window.__tigerStopSpeak();
@@ -5178,11 +5225,74 @@ if(el !== keep) audioManager.stopElement(el);
    kept silent on purpose). The words on screen are read in
    the chosen language instead, so those screens are never
    silent; text-only languages never call this. */
+
+/* Recorded short prompts and common scenes for English,
+   Korean and Japanese, joined into one bundle per combo
+   (extra-<lang>-<voice>-20261229d.mp3), fetched by byte
+   range like the hub clips. These languages never fall
+   back to a device voice. */
+var EXTRA_CLIP_KEYS = ["pick-different","pick-again","pick-friend","retry-ep1","retry-ep2","retry-ep3","common-gaze-scene","common-gaze-1","common-gaze-2","common-gaze-3","common-transfer-scene","common-transfer-1","common-transfer-2","common-transfer-3","kai-scene","kai-1","kai-2","kai-3"];
+var EXTRA_CLIP_LENGTHS = {"en-female":[19503,21615,13743,18927,20463,20079,322287,146799,103599,114543,297135,124719,108783,103023,435567,285807,298287,303279],"en-male":[20079,21807,14319,16623,17775,17199,290607,140847,104367,116655,306543,113775,104367,108591,420975,271599,299823,286383],"ko-female":[18927,19887,19503,15471,16815,15087,262383,120303,106863,109743,231855,118575,89583,98799,401967,270639,273711,271791],"ko-male":[17775,20079,17199,15471,16047,19119,248559,117999,95535,104751,234159,112431,78639,93999,382959,243759,271023,274671],"ja-female":[16623,19311,17391,16623,16623,16623,279279,137775,105327,116079,255855,113007,81135,107823,409839,246639,281199,255279],"ja-male":[19503,20271,18159,16431,18159,19311,292335,159279,108207,118383,260271,118767,93039,113391,429615,260463,286383,261231]};
+var extraPlayer = null, extraBlobCache = {};
+window.__tigerPlayExtra = function(key, lang, gender){
+try{
+if(lang !== "en" && lang !== "ko" && lang !== "ja") return false;
+var at = EXTRA_CLIP_KEYS.indexOf(key);
+var combo = lang + "-" + (gender === "male" || gender === "m" ? "male" : "female");
+var lengths = EXTRA_CLIP_LENGTHS[combo];
+if(at < 0 || !lengths || !lengths[at]) return false;
+var offset = 0;
+for(var i = 0; i < at; i++) offset += lengths[i];
+if(!extraPlayer){
+extraPlayer = document.createElement("audio");
+extraPlayer.preload = "auto";
+extraPlayer.dataset.tigerRate = "1";
+document.body.appendChild(extraPlayer);
+if(window.__tigerAudioRegister) window.__tigerAudioRegister(extraPlayer);
+}
+var el = extraPlayer;
+el.dataset.tigerRate = "1";
+el.defaultPlaybackRate = 1; el.playbackRate = 1;
+try{ el.pause(); }catch(e){}
+var cacheKey = combo + "#" + key;
+var play = function(url){
+try{
+el.src = url; el.currentTime = 0; el.volume = 1;
+el.defaultPlaybackRate = 1; el.playbackRate = 1;
+var p = el.play();
+if(p && p.catch) p.catch(function(){});
+}catch(e){}
+};
+if(extraBlobCache[cacheKey]){ play(extraBlobCache[cacheKey]); return true; }
+fetch("assets/audio/extra-" + combo + "-20261229d.mp3",
+  {headers: {Range: "bytes=" + offset + "-" + (offset + lengths[at] - 1)}})
+.then(function(r){ if(!r.ok) throw new Error("http " + r.status);
+  return r.arrayBuffer(); })
+.then(function(buf){
+if(buf.byteLength > lengths[at]) buf = buf.slice(offset, offset + lengths[at]);
+var url = URL.createObjectURL(new Blob([buf], {type: "audio/mpeg"}));
+extraBlobCache[cacheKey] = url;
+play(url);
+}).catch(function(){});
+return true;
+}catch(e){ return false; }
+};
+window.__tigerStopExtra = function(){
+try{ if(extraPlayer) extraPlayer.pause(); }catch(e){}
+};
+var EXTRA_TEXT_KEYS = {"en":{"Shall we choose a different tiger?":"pick-different","Shall we choose the tigers again?":"pick-again","Now choose your friend.":"pick-friend","Shall we try another choice?":"retry-ep3"},"ko":{"다른 호랑이를 골라 볼까요?":"pick-different","호랑이들을 다시 골라 볼까요?":"pick-again","이제 친구를 골라 주세요.":"pick-friend","다른 선택도 해볼까요?":"retry-ep3"},"ja":{"べつのトラをえらんでみようか？":"pick-different","トラをもう一度えらんでみようか？":"pick-again","つぎは友だちをえらんでね。":"pick-friend","ほかの選択もしてみる？":"retry-ep1","別の選択もしてみますか？":"retry-ep3"}};
 window.__tigerStopSpeak = function(){
 try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+if(window.__tigerStopExtra) window.__tigerStopExtra();
 };
 window.__tigerSpeakText = function(text, lang, gender){
 try{
+if(lang === "en" || lang === "ko" || lang === "ja"){
+var extraKey = (EXTRA_TEXT_KEYS[lang] || {})[String(text || "").trim()];
+if(extraKey && window.__tigerPlayExtra(extraKey, lang, gender))
+  return true;
+return false;
+}
 var synth = window.speechSynthesis;
     document.querySelectorAll("audio").forEach(function(a){try{a.pause();}catch(e){}});
 if(!synth || !window.SpeechSynthesisUtterance || !text) return false;
@@ -5239,6 +5349,9 @@ return true;
 }catch(e){ return false; }
 };
 window.__tigerSpeakPanel = function(root, lang, gender){
+/* English, Korean and Japanese screens all have recorded
+   narration now; a device voice never reads them. */
+if(lang === "en" || lang === "ko" || lang === "ja") return false;
 if(!root || !root.querySelectorAll) return false;
 var feedback = root.querySelector(".feedback");
 var hasFeedback = !!(feedback &&
@@ -6803,7 +6916,7 @@ player.getAttribute("src") === audioSrc(openingUnit));
 if(markupOpeningUsable) state.lastAudio = openingUnit;
 if(!markupOpeningUsable){
 try{
-if(/-hub-20261229[bc]\.mp3(#|$)/.test(player.getAttribute("src") || "")){
+if(/-hub-[0-9]{8}[a-z]?\.mp3(#|$)/.test(player.getAttribute("src") || "")){
 player.removeAttribute("src"); player.load();
 }
 }catch(e){}
@@ -6832,7 +6945,7 @@ function episodeNarrationSrc(id){
    combo put the hub over the public share link's file count
    and the sync button stayed disabled. */
 return "assets/audio/episodes-" + state.lang + "-" +
-state.voice +(((state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229c.opus":"-20261228.opus"); }
+state.voice +(((state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229d.opus":"-20261228.opus"); }
 var EP_LANG_CODES = "ace,af,an,ar,as,ay,az,ba,be,bg,bho,bn,br,bs,ca,ceb,ckb,cs,cy,da,de,el,en,eo,es,et,eu,fa,fi,fr,ga,gl,gn,gu,ha,he,hi,hr,ht,hu,hy,id,ig,is,it,ja,jv,ka,kk,kmr,ko,kok,ky,la,lb,lmo,ln,lt,lv,mai,mg,mi,mk,ml,mn,mr,ms,mt,my,ne,nl,no,oc,om,pa,pag,pam,pl,prs,ps,pt,qu,ro,ru,sa,scn,sk,sl,sq,sr,st,su,sv,sw,ta,te,tg,th,tk,tl,tn,tr,ts,tt,uk,ur,uz,vi,wo,xh,yi,yue,zh,zu".split(",");
 function episodeLangChunkSrc(id){
 if(id === "epkai") id = "ep3";
@@ -6845,7 +6958,7 @@ if(id === "ep1") return "assets/ep1/assets/lang/chunk-" + n +
 return "assets/" + id + "/assets/lang-chunk-" + n +
 (id === "ep2" ? "-yuki-20261220.js" : "-20261218c.js");
 }
-var EP_CLIP0 = {"ep2":{"ja-female":[2596861,123849],"ja-male":[2586610,118737],"en-female":[2521235,108908],"en-male":[2401898,107791],"zh-female":[1722972,76634],"zh-male":[1704829,75113],"yue-female":[1662416,76778],"yue-male":[1630074,83406],"ko-female":[2398733,104765],"ko-male":[2346600,104512],"es-female":[1861737,83996],"es-male":[1835719,84587],"vi-female":[1674133,68455],"vi-male":[1651224,70639],"th-female":[1693770,71037],"th-male":[1700442,69364],"id-female":[1868686,95907],"id-male":[1862574,95167],"ar-female":[1912298,95212],"ar-male":[1883434,93544],"bn-female":[1812919,81587],"bn-male":[1814250,78707],"nl-female":[1777968,83243],"nl-male":[1771663,85050],"fr-female":[1840921,74933],"fr-male":[1839043,75814],"de-female":[1886136,84355],"de-male":[1893298,84723],"he-female":[1709201,74879],"he-male":[1706845,79334],"hi-female":[1918487,81972],"hi-male":[1872629,79263],"it-female":[1936079,87077],"it-male":[1927314,87240],"ms-female":[1979612,87055],"ms-male":[1985469,87654],"mr-female":[1847464,82126],"mr-male":[1911779,80797],"pl-female":[1778850,85257],"pl-male":[1771982,82564],"pt-female":[1948413,88145],"pt-male":[1933994,85626],"tl-female":[2198731,99797],"tl-male":[2221034,100020],"ta-female":[2029798,90233],"ta-male":[2014085,92931],"te-female":[1992860,83089],"te-male":[1986824,84020],"tr-female":[1764082,80206],"tr-male":[1770970,79558]},"ep3":{"ja-female":[4585134,115201],"ja-male":[4537630,123641],"en-female":[4400660,120356],"en-male":[4270430,116212],"zh-female":[2953827,48868],"zh-male":[2924772,45216],"yue-female":[3033398,52161],"yue-male":[3004484,49033],"ko-female":[4185637,104884],"ko-male":[4117999,105307],"es-female":[3269244,55157],"es-male":[3242304,51208],"vi-female":[2857183,45988],"vi-male":[2865725,44992],"th-female":[2896925,44776],"th-male":[2936549,46178],"id-female":[3311381,58956],"id-male":[3302097,59805],"ar-female":[3500152,67652],"ar-male":[3449457,63960],"bn-female":[3194561,58625],"bn-male":[3169745,56385],"nl-female":[3110287,52663],"nl-male":[3103180,50919],"fr-female":[3194344,53435],"fr-male":[3174097,52433],"de-female":[3265751,53439],"de-male":[3280783,52784],"he-female":[3026859,53144],"he-male":[3026906,56012],"hi-female":[3419353,57643],"hi-male":[3316743,56166],"it-female":[3359431,58324],"it-male":[3352268,55221],"ms-female":[3399602,56586],"ms-male":[3425670,57624],"mr-female":[3262853,61393],"mr-male":[3310965,60244],"pl-female":[3115786,51800],"pl-male":[3118606,51318],"pt-female":[3351275,55268],"pt-male":[3355374,55034],"tl-female":[3829591,66838],"tl-male":[3875297,63340],"ta-female":[3555193,57779],"ta-male":[3525151,59311],"te-female":[3511357,61771],"te-male":[3479848,59979],"tr-female":[3117340,54929],"tr-male":[3111747,56952]}};
+var EP_CLIP0 = {"ep2":{"ja-female":[3330598,46169],"ja-male":[3547909,45531],"en-female":[3596669,43286],"en-male":[3574423,40965],"zh-female":[1722972,76634],"zh-male":[1704829,75113],"yue-female":[1662416,76778],"yue-male":[1630074,83406],"ko-female":[3464135,43705],"ko-male":[3301351,43860],"es-female":[1861737,83996],"es-male":[1835719,84587],"vi-female":[1674133,68455],"vi-male":[1651224,70639],"th-female":[1693770,71037],"th-male":[1700442,69364],"id-female":[1868686,95907],"id-male":[1862574,95167],"ar-female":[1912298,95212],"ar-male":[1883434,93544],"bn-female":[1812919,81587],"bn-male":[1814250,78707],"nl-female":[1777968,83243],"nl-male":[1771663,85050],"fr-female":[1840921,74933],"fr-male":[1839043,75814],"de-female":[1886136,84355],"de-male":[1893298,84723],"he-female":[1709201,74879],"he-male":[1706845,79334],"hi-female":[1918487,81972],"hi-male":[1872629,79263],"it-female":[1936079,87077],"it-male":[1927314,87240],"ms-female":[1979612,87055],"ms-male":[1985469,87654],"mr-female":[1847464,82126],"mr-male":[1911779,80797],"pl-female":[1778850,85257],"pl-male":[1771982,82564],"pt-female":[1948413,88145],"pt-male":[1933994,85626],"tl-female":[2198731,99797],"tl-male":[2221034,100020],"ta-female":[2029798,90233],"ta-male":[2014085,92931],"te-female":[1992860,83089],"te-male":[1986824,84020],"tr-female":[1764082,80206],"tr-male":[1770970,79558]},"ep3":{"ja-female":[6709943,48352],"ja-male":[7145376,55137],"en-female":[7322204,47972],"en-male":[7257978,50625],"zh-female":[2953827,48868],"zh-male":[2924772,45216],"yue-female":[3033398,52161],"yue-male":[3004484,49033],"ko-female":[6942291,48539],"ko-male":[6633496,45025],"es-female":[3269244,55157],"es-male":[3242304,51208],"vi-female":[2857183,45988],"vi-male":[2865725,44992],"th-female":[2896925,44776],"th-male":[2936549,46178],"id-female":[3311381,58956],"id-male":[3302097,59805],"ar-female":[3500152,67652],"ar-male":[3449457,63960],"bn-female":[3194561,58625],"bn-male":[3169745,56385],"nl-female":[3110287,52663],"nl-male":[3103180,50919],"fr-female":[3194344,53435],"fr-male":[3174097,52433],"de-female":[3265751,53439],"de-male":[3280783,52784],"he-female":[3026859,53144],"he-male":[3026906,56012],"hi-female":[3419353,57643],"hi-male":[3316743,56166],"it-female":[3359431,58324],"it-male":[3352268,55221],"ms-female":[3399602,56586],"ms-male":[3425670,57624],"mr-female":[3262853,61393],"mr-male":[3310965,60244],"pl-female":[3115786,51800],"pl-male":[3118606,51318],"pt-female":[3351275,55268],"pt-male":[3355374,55034],"tl-female":[3829591,66838],"tl-male":[3875297,63340],"ta-female":[3555193,57779],"ta-male":[3525151,59311],"te-female":[3511357,61771],"te-male":[3479848,59979],"tr-female":[3117340,54929],"tr-male":[3111747,56952]}};
 function preloadEpisodeAssets(id, priority, withAudio){
 if(id === "ep4") id = "ep1";
 try{
@@ -6882,7 +6995,7 @@ var combo = state.lang + "-" + state.voice;
 var key = "ep1-early-" + combo;
 if(preloadedEpisodeAssets[key]) return;
 preloadedEpisodeAssets[key] = true;
-var sizes = {"ja-female":[6103,9776,3600],"ja-male":[5861,9416,3692],"en-female":[7135,7306,4093],"en-male":[6237,8247,4539],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[7007,7886,3947],"ko-male":[7461,8652,3593],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
+var sizes = {"ja-female":[7158,16400,7138],"ja-male":[8379,17235,7422],"en-female":[9642,16306,7996],"en-male":[9962,16854,7858],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[9960,16970,8132],"ko-male":[10562,16434,7473],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
 var size = sizes && sizes[combo];
 if(size && window.fetch){
 var file = episodeNarrationSrc(id);
@@ -9645,12 +9758,12 @@ var document=env.document, window=env.window, location=env.location, history=env
     var hand=window.__tigerHandoff||{};
     var lang=hand.lang||"en", voice=hand.voice||"female";
 
-    var sizes={"ja-female":[6103,9776,3600],"ja-male":[5861,9416,3692],"en-female":[7135,7306,4093],"en-male":[6237,8247,4539],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[7007,7886,3947],"ko-male":[7461,8652,3593],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
+    var sizes={"ja-female":[7158,16400,7138],"ja-male":[8379,17235,7422],"en-female":[9642,16306,7996],"en-male":[9962,16854,7858],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[9960,16970,8132],"ko-male":[10562,16434,7473],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
     window.__tigerEp1EarlySizes=sizes;
     var combo=lang+"-"+voice, size=sizes[combo];
     if(!size||!window.fetch) return;
     
-    var file="assets/audio/episodes-"+combo+(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229c.opus":"-20261228.opus");
+    var file="assets/audio/episodes-"+combo+(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229d.opus":"-20261228.opus");
     function range(offset,length){
       return fetch(file,{priority:"high",headers:{
         Range:"bytes="+offset+"-"+(offset+length-1)}})
@@ -11192,10 +11305,10 @@ var pendingNarration=null;
 
 var currentRecorded=["game-title","title","start"], endingRecorded=[];
 
-var NARRATION_KINDS=["intro","title","start","pick-player","pick-ruru","pick-hina","pick-yuki","pick-kuro","pick-layla","stage1","stage2","stage3","stage4","choice1-1","choice1-2","choice1-3","choice2-1","choice2-2","choice2-3","choice3-1","choice3-2","choice3-3","choice4-1","choice4-2","choice4-3","stage5","stage6","stage7","stage8","choice5-1","choice5-2","choice5-3","choice6-1","choice6-2","choice6-3","choice7-1","choice7-2","choice7-3","choice8-1","choice8-2","choice8-3","card1-1","card1-2","card1-3","card2-1","card2-2","card2-3","card3-1","card3-2","card3-3","card4-1","card4-2","card4-3","card5-1","card5-2","card5-3","card6-1","card6-2","card6-3","card7-1","card7-2","card7-3","card8-1","card8-2","card8-3","ending-expl-brave","ending-expl-heart","ending-expl-together","ending-today","ending-story","ending","lang-announce"];
-var NARRATION_GROUPS=[0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,0];
+var NARRATION_KINDS=["intro","title","start","pick-player","pick-ruru","pick-hina","pick-yuki","pick-kuro","pick-layla","stage1","stage2","stage3","stage4","choice1-1","choice1-2","choice1-3","choice2-1","choice2-2","choice2-3","choice3-1","choice3-2","choice3-3","choice4-1","choice4-2","choice4-3","stage5","stage6","stage7","stage8","choice5-1","choice5-2","choice5-3","choice6-1","choice6-2","choice6-3","choice7-1","choice7-2","choice7-3","choice8-1","choice8-2","choice8-3","card1-1","card1-2","card1-3","card2-1","card2-2","card2-3","card3-1","card3-2","card3-3","card4-1","card4-2","card4-3","card5-1","card5-2","card5-3","card6-1","card6-2","card6-3","card7-1","card7-2","card7-3","card8-1","card8-2","card8-3","ending-expl-brave","ending-expl-heart","ending-expl-together","ending-today","ending-story","ending","lang-announce","pick-saku","adv-title","adv-start","extra-baseball-0-scene","extra-baseball-0-1","extra-baseball-0-2","extra-baseball-0-3","extra-baseball-1-scene","extra-baseball-1-1","extra-baseball-1-2","extra-baseball-1-3","extra-center-scene","extra-center-1","extra-center-2","extra-center-3","extra-center-end","extra-ngo-scene","extra-ngo-1","extra-ngo-2","extra-ngo-3","extra-ngo-end"];
+var NARRATION_GROUPS=[0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4];
 
-var NARRATION_BUNDLE_LENGTHS={"ja-female":[[8518,13987,100460,2409,2847,2703,2585,2992,3088,4279],[63820,57166,67467,44736,55770,50470,50320,38997,49481,87635,44370,49433,62117,80040,58667,51759],[51638,70671,105639,86154,60771,58339,53770,64770,52013,59059,49621,47785,64232,68994,69801,58401],[6473,8709,9525,7907,10328,9694,7402,11017,8026,9289,8393,8587,7938,7528,8678,7892,7905,11838,7878,9851,9340,9976,13402,11836],[32673,37226,36486,8534,141177,38255]],"ja-male":[[8062,13465,99081,2676,3082,2720,3027,2779,3174,4581],[60656,60797,64191,44898,53182,49854,49640,37977,48799,86847,43158,50117,58108,85551,55419,55219],[51600,74926,104495,82372,61369,57752,50909,60150,52755,59208,49323,46585,64756,71889,69619,61544],[6475,9159,9977,8002,11487,10263,7789,10590,8010,8602,8424,7967,8095,6975,9091,8179,7636,10635,8074,9331,9318,9378,13033,11738],[32548,37429,36968,9973,141934,37661]],"en-female":[[9884,10395,114943,4481,3344,2818,2947,5746,3311,3458],[57382,57421,58903,43787,54230,48490,46163,37648,51263,84682,41354,45341,58471,77053,55940,52296],[50947,68777,100168,85277,51017,54416,66998,48335,47173,51589,48448,44586,56480,81088,72611,61517],[5614,9312,9372,8076,9976,9207,7457,8837,8218,8877,7570,6781,8302,6244,8995,7648,7227,10017,7237,7767,8939,8910,13433,10460],[31453,34325,36192,7280,145268,35074]],"en-male":[[9070,12272,107141,21094,2593,2266,2656,20816,2710,2355],[68291,69688,66292,49867,46355,34245,30264,30407,37964,65503,34657,39363,50678,65447,34438,44972],[60525,79824,113987,100836,57176,56353,59733,37775,39030,35085,34419,33186,42985,62899,54932,50643],[6062,8605,9852,8666,10205,9257,7224,8847,7214,9518,8994,8054,9278,6007,9710,8064,7620,9980,7922,8569,8795,9301,14502,12206],[36889,39358,39362,8471,158337,27464]],"zh-female":[[7027,9363,74133,2399,2411,2453,3012,2319,2647,4651],[43693,40954,39208,31863,38628,33815,33175,28135,34251,63358,32158,27705,41224,54534,36299,33028],[29737,46213,63949,57779,39639,36728,20378,38059,37114,38852,31845,29728,40969,50237,48072,46494],[5911,6565,7716,5571,7498,7755,5815,7294,6714,6472,5735,6143,6464,5016,6227,5871,6331,6184,5522,6262,6510,6421,9145,7678],[19665,26260,21692,5962,84492,24594]],"zh-male":[[7253,9287,73029,2347,2628,2405,2951,2397,2589,2981],[40829,37810,40740,29854,38166,32818,32463,26133,34735,59380,30315,30615,41289,54905,35878,32741],[32549,44554,64318,52777,42688,38222,33260,39678,35742,38210,30523,28655,40144,51166,47184,46328],[5473,6520,7422,5552,7309,6967,4333,5783,5241,7100,6111,5938,6145,4668,5947,6124,5671,6448,5346,6009,6300,5126,7802,7599],[19225,22572,20238,5094,87812,25117]],"yue-female":[[6745,8504,80984,1420,1633,1507,1547,1446,1742,4229],[40800,36685,42488,28215,37092,30934,30420,29602,34321,56308,26875,35318,44317,52190,33382,36045],[30559,42552,72592,50531,33576,39585,36054,37465,33294,34469,32542,30626,37689,46741,43709,43616],[4500,5468,5000,4075,6409,5228,3672,6390,4108,6569,4580,4646,5790,4732,5723,5010,4455,6393,5469,5172,5840,5554,7399,6235],[20650,22964,23222,6045,89102,16534]],"yue-male":[[6155,8526,79321,1393,1690,1584,1425,1657,1813,4167],[40200,37060,39447,28545,36760,31488,30936,25239,33165,57806,27479,30435,39704,50614,35330,33836],[30076,43835,72394,43064,33546,36294,35325,37392,33510,36170,31415,32139,37068,50239,43815,42913],[4016,5412,5459,4844,6124,5242,3859,6030,4097,6295,4757,4984,4855,4438,5301,4544,4949,5822,4075,4838,5207,5128,7358,6780],[18627,21961,23377,6008,89169,17363]],"ko-female":[[9848,11160,91835,2762,3306,2687,2851,2934,3126,5377],[58048,54038,58561,44120,57545,44985,47483,37961,46281,89752,45751,42990,53697,73233,52910,46168],[48099,64639,89267,75712,56080,57469,54163,50475,48549,52994,42838,41406,60328,64607,62421,57090],[7690,9032,10269,7075,10240,9477,7630,10391,8055,9488,8524,7720,7884,6684,8175,7171,8075,10679,7282,9127,10085,9950,11428,10871],[32147,33474,35138,8949,126146,28551]],"ko-male":[[10428,12280,88814,2842,2916,2626,3047,2830,3561,5103],[59122,51155,56814,44556,49796,41310,46970,40226,47332,85147,45090,43166,58861,70391,49732,42920],[47677,61038,90271,73008,55313,57716,53887,48764,47595,50504,44269,39842,58892,67039,61154,55626],[7079,8891,9378,7250,9994,8876,7586,10393,8016,9167,8819,7337,8372,6439,8705,7125,8125,10003,7873,9056,8889,9145,11410,10693],[31542,33544,33183,8994,118836,26949]],"es-female":[[6113,8580,83721,14462,1691,1238,1460,14459,1404,1933],[46276,40818,42863,31649,40165,36931,31764,29991,35523,56848,27171,33418,43315,61441,39181,39444],[33936,50153,75637,68524,39673,37680,35706,39468,33385,38654,35897,34302,42064,67283,53156,51510],[5136,6578,5772,6210,6259,6899,4709,6612,5744,6181,5945,5791,6186,4493,5303,5643,4970,6932,5305,6656,6359,6806,10340,8958],[21319,26569,25482,5243,101455,18527]],"es-male":[[5496,8929,76550,15060,1692,1151,1444,14782,1521,2223],[42593,39957,40119,31675,40006,37398,28799,27061,32963,60469,26633,33622,41414,60988,38434,38524],[33038,50870,75754,60369,39257,38378,36396,37609,35718,42628,35005,34602,42751,63248,56425,48644],[5095,6169,6276,5847,6355,7029,4683,6459,6202,5839,5637,5597,5719,4552,5755,5272,5265,6844,5313,6470,6356,8172,10139,9346],[21362,27496,26442,5546,102028,18018]],"vi-female":[[6176,7862,75308,12516,1651,1266,1440,10394,1387,1496],[37826,42617,43303,30236,40772,28158,32360,28259,37192,60503,30091,28110,41953,50955,33048,30859],[30195,44814,64892,51617,32433,36602,36925,33854,31245,38440,27864,26894,37103,53469,45129,40570],[4704,5872,6162,5045,6110,5171,4365,6770,5436,5946,5305,5052,5132,3989,5475,5305,4592,6345,4702,4595,4861,5423,9394,7643],[17524,21062,22405,5409,105680,17005]],"vi-male":[[5792,6658,76548,13384,1752,1313,1329,10318,1603,1792],[36600,41667,42286,28213,40146,27946,31810,27038,33848,63526,29018,26662,40545,52904,33089,32841],[29114,40768,64525,54950,33335,36866,35828,33356,29367,37422,28613,27756,34773,50656,45999,40711],[4316,4686,6284,4960,6177,5579,4237,7763,5072,6264,5033,4861,5078,3829,5217,4387,4606,6122,4502,4471,5035,5571,9125,7450],[17606,21254,22949,5834,100153,16495]],"th-female":[[6271,7847,75498,1309,1835,1415,1401,1448,1489,2297],[39616,44183,41778,30286,39568,29715,32778,28585,32613,58862,27958,31659,41834,56664,32318,35632],[30545,42844,65009,53964,31640,35095,33764,34379,30743,36891,33076,26813,37703,63148,45333,45299],[5010,5210,6119,5575,6587,7435,5114,6369,4711,8111,4514,4996,4843,4663,5736,6017,4687,6121,5465,5776,6132,5807,8367,9067],[22594,26743,24725,6580,99776,15103]],"th-male":[[6341,8202,75371,1222,1811,1979,1684,1390,1601,2447],[38407,45142,41091,33157,38254,29142,33014,28629,32674,62051,28253,33039,40601,51091,34182,35938],[31078,47260,62368,55016,31404,34926,33466,33583,31218,35247,30643,28441,35346,58633,47758,48066],[4967,5234,7534,5566,7530,7328,4656,6799,4962,8895,4384,4896,5100,4463,5934,5812,4825,6913,5281,5869,5877,6114,9713,8703],[22661,26221,25546,6384,100584,15957]],"id-female":[[6930,8434,80393,13355,1507,1355,1415,14063,1562,3524],[45128,45341,45883,35733,40159,32349,36072,27769,40032,60263,31751,31959,47510,58401,44367,38268],[34118,50911,77171,61465,38188,36933,39536,36732,35873,38134,35646,29390,40946,59179,54375,45812],[4832,5869,6758,6159,8128,6343,4582,6696,6504,7831,6234,5831,5307,4623,5763,6408,5238,6765,5909,5820,6050,6954,10128,8626],[21528,27547,26902,6135,101947,18533]],"id-male":[[7040,8819,77944,12729,1652,1255,1451,14085,1543,4248],[44305,45337,45710,32380,43220,33529,35276,29425,39059,61331,31655,32591,46105,57045,42201,35929],[34702,47536,73206,59969,38116,35951,39863,37418,35062,38621,35316,32039,42486,56009,52341,48474],[4884,5766,6696,6394,8545,6264,4468,7242,6231,8118,5975,6253,5433,4785,5826,6155,5341,6638,5402,6174,6666,7054,10157,9300],[22678,28162,28332,5881,105301,18834]],"ar-female":[[7786,8357,94844,1255,1371,1208,1386,1610,1405,2496],[43307,46050,51850,37068,44569,40417,32466,30318,40059,61525,32930,30688,45140,60996,43068,43029],[39924,51651,78799,62657,35595,35544,35189,38303,35649,43958,35458,36424,43810,57710,50764,51081],[5351,7753,6360,5400,8083,6458,5128,8161,6721,8820,6321,5982,5452,4838,6357,5619,5271,8522,5616,7566,6186,7007,9598,8354],[21769,28576,25981,6405,106034,19571]],"ar-male":[[8243,8150,91622,1212,1811,1290,1466,1542,1464,2654],[41637,41650,46439,36494,37360,38642,31743,26860,38702,59015,31646,30967,47348,58230,44471,43650],[39782,53780,79366,65271,37953,35825,33685,37496,33773,42793,36164,35309,41792,60385,51592,52430],[5368,5936,6992,5273,8215,6581,5338,7024,6159,8646,6698,6065,5820,5068,6535,5570,5609,8504,5700,7895,6202,6365,9440,8015],[21582,29538,26212,6443,104692,18807]],"bn-female":[[6759,10068,68954,2143,2577,2377,2378,2613,2283,2549],[44108,44141,44562,33341,43499,36581,35249,31803,39138,68672,37053,32594,41166,63601,39104,27984],[37603,32421,76642,55862,42846,41273,34602,36573,31533,46736,34216,30875,44470,57169,61283,49947],[5521,7953,8671,5938,7243,5436,7162,7157,6870,8317,6589,6573,6709,6015,6284,6091,6181,7565,5579,6790,7835,7421,11722,9657],[22744,22220,28650,7563,55841,19629]],"bn-male":[[7113,10049,73577,2343,2477,2250,2573,2644,2840,2614],[39380,41797,43994,32398,40101,38869,36416,30662,37245,64953,35804,30229,41737,62499,39483,28478],[36328,32137,78557,56175,43746,43629,34435,36129,33285,46367,33308,31931,43892,60079,63065,51166],[5145,7912,8373,6078,7849,5070,7035,7449,6425,8534,7127,6915,7865,5394,5938,6095,6054,8632,5514,6735,8193,6687,11588,9540],[23438,24958,27480,7769,55123,21466]],"nl-female":[[6591,8932,81443,2319,2436,2182,2440,2783,2493,3555],[47354,41840,41944,31001,41194,36595,32505,26372,37023,54991,29673,31571,42146,60798,38652,38468],[32093,35892,76066,58506,40595,38778,34777,34827,32617,36783,32019,32497,41455,62025,53900,48918],[5205,6360,7923,6346,7636,6879,5756,7163,6374,5866,6231,6186,5661,4767,5769,7890,5262,8012,5913,6067,7218,6329,12347,9823],[20645,22841,26093,7073,73502,20297]],"nl-male":[[6616,9868,82413,2367,2492,2166,2382,2465,3105,3519],[43345,39591,40694,29666,41169,35698,32044,25296,38264,52763,27448,29408,42653,65649,38229,35347],[33139,35329,73839,61525,40807,39443,32054,34237,32477,39708,30181,32301,40758,64047,55873,48300],[5135,6707,8048,6964,7880,6860,5890,6971,6359,5715,6263,5641,5852,4672,5665,7759,5988,8356,5051,5908,7066,6424,14082,9522],[20873,22526,27018,7073,75285,20427]],"fr-female":[[6225,7097,79099,2133,2335,2190,2359,2434,2541,2364],[44115,42511,42778,31062,42483,35237,32127,30068,40594,60714,31646,29050,41456,60967,40466,41473],[35705,43457,80548,62574,38938,38569,36499,33977,35687,40774,34670,34618,41510,61762,54764,50599],[6043,7037,8076,6680,9131,6385,5727,7153,6246,6771,6643,6972,5813,5698,6365,6275,6262,8211,6301,7410,6482,8264,13761,9550],[20075,24664,27469,7089,78167,24220]],"fr-male":[[7147,7249,80299,2321,2646,2322,2482,2682,2578,2360],[41262,40343,40358,31265,40279,35866,35234,29160,38839,60433,28703,28953,41869,62945,38340,38797],[35195,40815,77274,65615,40672,41695,36989,33235,32939,41436,34710,35100,44500,64576,58252,51058],[5751,6666,8144,6644,8632,6594,5121,7078,6113,6372,6606,6496,5787,5746,6970,6541,6054,8292,6233,6981,6585,8450,14434,9423],[21778,24373,27842,6905,78587,23245]],"de-female":[[7122,8497,89773,2130,2413,2353,2364,2619,2423,2453],[41524,43318,43649,33458,46323,39540,34506,28409,36224,66481,31087,32965,40946,64403,41453,37368],[40860,31949,78670,69243,38252,43738,33557,41166,37014,43951,32779,36371,41556,63833,58641,50154],[6020,7097,7420,8041,8119,6703,6138,7349,7035,6816,6478,6993,6243,5891,6942,7678,5968,6951,6026,7221,8171,8001,11838,9161],[22091,25659,30691,7753,76341,18674]],"de-male":[[7081,9076,86809,2162,2619,2366,2495,2870,2503,2625],[39765,45342,43362,34209,46431,40319,33202,27281,38322,68511,31631,31405,40375,65725,39332,38409],[40134,33463,76349,66855,37953,41590,30752,43047,37379,45884,31957,38112,43316,63877,58971,47994],[5524,7393,7257,7868,9143,7285,5916,8406,6345,7140,6240,6313,6594,5625,6762,6810,5788,7220,6016,7636,8057,7935,11805,9089],[23219,27109,31996,7347,83198,18823]],"he-female":[[7324,9548,72158,2142,2562,2285,2528,2564,2308,2625],[35319,43712,43442,32305,40522,32346,30304,26932,38034,49199,28938,31587,39219,61817,38646,36785],[35490,34222,67084,60533,36600,41372,30705,37322,33814,38063,32408,33029,34485,55995,48866,44654],[5879,6725,7299,6414,8448,6120,5433,7455,6429,6572,6780,6744,6452,5349,6270,5808,6149,7438,6179,6980,6639,7953,11009,9205],[20537,24493,26151,5997,64056,17057]],"he-male":[[7719,9973,70299,2367,2519,2252,2628,2520,2553,4334],[36729,42451,43849,29732,40907,32911,29003,27972,33585,49583,29218,30385,39121,62061,37002,38143],[33626,33904,66580,58961,36443,41189,31843,35099,32920,38994,31537,31987,34772,58281,49311,44784],[5455,6769,7083,6134,8197,6080,5170,7773,6948,6560,6678,6564,6004,5225,6471,6005,6576,8505,6516,6615,6925,8534,11148,9760],[21776,24634,26663,6232,64303,19395]],"hi-female":[[6364,8663,81750,2256,2376,2410,2484,2448,2604,2333],[48413,45713,45512,33158,46650,39588,36137,33407,43310,68311,38074,32635,49610,64862,44297,32965],[43250,35687,81738,54571,39082,44853,39343,43093,39157,44811,32861,35751,48039,61899,57562,49609],[5228,7257,9312,6369,10360,6846,7552,9211,5767,8343,6348,6425,6628,4967,6020,7045,5535,7355,5863,6455,8016,6526,9854,8834],[23415,24164,26398,6794,72212,21368]],"hi-male":[[6281,8327,74218,2204,2526,2427,2520,2587,2440,2446],[44941,45245,44474,31817,46334,37397,36105,30389,44942,65708,34560,32141,46861,59569,44601,32722],[41729,34308,76506,55495,35549,43506,39559,40434,39921,43456,31407,35720,47679,62194,56722,50177],[4568,8108,8880,6445,10053,7670,7596,9010,5735,9118,7648,6511,6803,4747,5877,6642,5372,7810,5952,6700,7446,6589,9883,8400],[22213,24173,27446,6475,75987,20344]],"it-female":[[7436,9220,84492,2154,2694,2392,2550,2335,2501,2871],[44267,38445,46664,31150,46293,38671,35319,31498,38184,49887,31241,36396,46795,64003,42244,41107],[36672,42644,80648,70534,43069,42380,37463,37366,34035,38185,37272,37953,47005,67413,64783,52927],[6753,7662,8702,7167,7554,7803,6886,7882,8062,7541,6796,7483,7161,7236,7163,6844,7240,8149,6555,7972,8480,8030,14198,12193],[23791,27520,26323,6325,78923,24542]],"it-male":[[7757,9173,83548,2331,2665,2275,2602,2653,2424,2913],[39060,36416,46847,33702,45501,38829,35749,28632,38528,50434,29027,34302,46175,64686,43830,42147],[36239,41281,79355,64349,40545,42121,38830,40790,34507,37275,38831,35559,42462,65969,67645,56011],[6193,7459,8999,6789,8542,7860,6897,7838,7853,7507,6969,8244,7354,6363,7473,6954,6576,9454,6555,8445,8104,9550,15152,12281],[24469,29088,27870,6616,80181,24492]],"ms-female":[[7658,9933,93123,2175,2662,2469,2343,2434,2496,4351],[44964,46347,49692,36997,48848,34680,36544,30651,42482,56825,34717,34331,50110,62120,46304,41729],[42438,56029,80308,60945,40978,41848,47971,43357,36811,31295,37190,37882,47326,59845,59261,54349],[5988,7936,7874,7566,9261,6785,6130,7469,6700,8831,6124,7182,6873,6156,7137,7428,7254,7170,6601,7126,7819,7744,11093,9699],[25411,28850,27904,6672,77750,21395]],"ms-male":[[7219,10287,88958,2313,2733,2244,2715,3140,2562,4071],[47862,45322,48704,37349,46679,39023,35613,30305,44175,55538,32170,34727,46917,65822,42862,40139],[42048,59468,75679,64579,39107,42064,47560,43568,38930,32393,35050,40189,47608,63477,60017,55673],[6049,7402,7996,7735,9312,7118,6599,7185,6941,8650,6666,6783,6952,5879,6633,6905,6302,7438,6630,7179,7303,7494,11779,10210],[26484,30194,30218,7338,77170,21862]],"mr-female":[[7543,9415,80544,2179,2393,2262,2520,2516,2555,2631],[44113,37021,41565,31867,42526,34932,32291,33588,38181,67635,33823,29047,45421,63922,43721,43549],[41148,39391,78671,54156,35900,43132,44120,39539,37936,34466,34386,32608,51030,56038,63153,50909],[5628,6748,8079,6055,7964,6228,6245,7535,7219,9036,7221,6693,6272,5691,6901,6363,6533,7720,6195,6789,7747,6730,10316,8934],[22020,27141,26766,6452,52523,21739]],"mr-male":[[8611,9330,75713,2171,2526,2285,2658,2655,2635,2743],[41476,36681,41371,32254,36585,34723,43494,32309,36438,64271,31981,34749,44922,61842,40135,44246],[38658,39354,76892,53504,37029,44183,42500,37614,38618,33102,33848,33881,47927,55174,67260,50709],[5547,6644,7528,5728,7685,6205,6300,7243,6341,9488,7254,6489,6001,5148,7776,5950,6233,8073,6116,6558,7639,6603,10646,9022],[22017,28340,27601,6425,132346,22476]],"pl-female":[[7273,9181,67261,2223,2783,2219,2299,2507,2501,2544],[35614,38490,39952,32276,39755,39547,35968,28015,34091,51588,27756,33840,41090,57947,40968,38905],[36731,31348,72783,57133,30816,39807,34949,34154,33375,34569,34152,34541,44408,66169,58838,52789],[5435,7041,7651,6514,7817,6853,5675,8257,6414,7513,7048,6863,6493,5770,6346,6552,6549,8123,6235,8136,6912,8104,12081,8992],[22841,29530,31771,6915,72717,22269]],"pl-male":[[7803,8362,72769,2387,2737,2053,2397,2817,2910,2564],[32723,37643,41201,32236,39916,38962,34145,25820,33549,55076,26700,33610,39544,56684,40485,36786],[38936,30487,75115,57321,30832,38691,35607,33603,31441,33790,33594,35597,44002,67192,57304,49765],[5431,7194,7412,6303,7811,6607,5396,8241,6925,8277,6621,7059,6679,6441,6197,6562,6249,7860,6493,7086,6125,8392,12552,9383],[24143,29840,29880,6558,75581,20951]],"pt-female":[[6769,9232,87860,2382,2575,2204,2366,2755,2513,2791],[40625,44596,42967,29770,43277,38983,35928,31418,41414,68347,29475,37131,43324,63799,40724,40785],[37401,54397,83025,63178,41977,43479,39907,40911,36476,40741,35147,38316,43999,67515,59644,52653],[6082,8180,7093,7101,8869,7955,6312,7841,6820,7688,6689,6815,6670,5811,6876,6924,6299,8797,6785,7320,8630,8317,15022,10346],[23684,26709,29654,6661,76794,22185]],"pt-male":[[6530,9256,81915,2234,2569,2082,2620,2586,2576,2839],[40081,43994,42767,30486,44147,39302,35772,29913,41166,64143,28788,33465,41999,65840,39608,40544],[36649,53359,77899,63884,41178,44865,40751,39098,35313,41037,34910,38317,45790,65021,60092,55857],[5935,8170,7143,6991,9040,8107,6395,7867,6717,8301,6833,8138,6748,5636,6859,8071,6543,9170,6731,8386,8514,8188,14000,10493],[24113,30651,27838,6543,77984,22396]],"tl-female":[[10053,10487,92310,2327,2458,2140,2428,2579,2351,2577],[57118,49731,56161,38538,49623,42952,42278,32949,43299,72661,36788,39339,52766,77612,47010,48634],[47162,37100,87562,78414,47204,46614,36835,52675,40259,51417,35389,42673,52662,72070,68649,60594],[5929,8026,9252,7461,8404,7153,6574,7622,7166,8680,7919,8032,6789,6449,7540,7393,6855,8457,7876,7785,8613,9404,11095,10966],[27687,36019,39328,6751,91368,24571]],"tl-male":[[9959,11032,86954,2436,2725,2016,2483,2555,2840,2743],[54303,46742,57499,39357,49845,43224,41654,32516,41976,70986,38388,39577,53215,78364,47772,48859],[46788,39238,85417,80886,52090,48312,40646,50803,38741,48931,37033,42834,49257,78729,72566,61722],[6649,8338,9771,8487,8609,7255,6912,7711,8193,9230,8470,7977,7844,6501,8628,8487,7529,9749,7609,8297,8790,9216,12805,10510],[26561,34160,42684,6756,91823,24246]],"ta-female":[[6583,8578,79669,2137,2404,2295,2695,2877,2533,2312],[49727,44229,49469,39945,51982,40531,43100,29794,42084,74017,33573,37731,51383,110832,44377,36283],[43861,33363,89285,55226,42946,45752,44822,44142,38817,46591,39235,40138,45626,64633,61727,55316],[5412,8574,8251,6502,8060,6688,6822,8446,6471,8109,6511,7023,7821,4822,5813,6712,6159,8163,6659,7939,6341,7811,10710,9241],[25703,28480,27143,6327,55827,23676]],"ta-male":[[7292,8597,79485,2414,2601,2280,2463,2643,2898,2235],[48811,44478,49983,38730,52622,39883,42338,29312,39895,70223,32380,37428,49954,111117,44531,36075],[43147,35472,89524,52268,41459,45039,44906,44198,39765,45584,37265,39869,44970,63722,60788,52709],[5507,8664,7906,5842,8530,6447,6460,9102,6361,8544,6008,7413,7371,4758,6281,6480,6246,9202,6943,7859,7831,7789,10721,9518],[26152,28642,26960,6745,57367,23985]],"te-female":[[6002,9633,78327,2219,2536,2407,2405,2635,2518,2226],[48887,52650,48066,36072,45581,45823,41609,33051,44387,68756,37658,32564,52256,62292,49629,34280],[43046,54731,86792,60887,44322,46603,45279,40327,38945,44937,37298,36102,43187,59856,57365,56253],[6256,9843,8437,6353,8694,8179,6713,8860,6344,9376,6523,6747,8487,5405,6593,6670,6466,8444,6578,6550,8829,7663,10300,10094],[25754,27858,25183,8394,51918,24479]],"te-male":[[5938,9992,81560,2329,2622,2365,2679,2593,2617,2381],[46624,50262,47670,37305,48055,41908,41327,32986,42628,68370,34320,33020,54390,65264,49410,33782],[40739,58396,78678,62596,44026,45885,44474,41030,38256,46431,37064,37094,40721,60316,60797,53307],[6555,8519,8186,6135,8266,8268,6304,8596,7633,9241,6462,7850,7893,5318,6531,6380,6276,9479,6022,7628,8498,7526,10885,9506],[25833,29262,26438,7495,51861,24371]],"tr-female":[[6272,7771,73705,2390,2549,2233,2303,2544,2379,2392],[44365,41268,43918,34341,43048,32007,35314,26315,31369,48588,27690,31881,43264,63012,40858,32428],[41311,42051,73196,56385,34180,41321,33886,36611,30043,32734,32256,36584,41678,63577,54795,49352],[5269,6732,6994,6284,7456,6917,6194,7813,7334,7827,7630,7795,6680,5083,6113,6144,6470,8092,6257,7133,8679,8351,9255,9181],[21295,24787,26539,5387,64764,19888]],"tr-male":[[6435,7767,79461,2439,2728,2168,2389,2736,2582,2411],[43634,41817,44718,32924,42902,33586,33680,26102,30013,50119,27920,31169,42416,62314,41340,33516],[39752,39677,72316,54365,33632,36012,34441,36198,31844,35115,32316,36911,43440,64115,54697,50117],[5328,6496,7089,6320,7328,7115,5590,7493,7031,8187,7115,7351,6576,5190,6005,6065,6727,7933,6061,7050,8551,8361,9141,9285],[21813,25965,27219,5295,69878,21481]]};
+var NARRATION_BUNDLE_LENGTHS={"ja-female":[[7158,16400,91849,2463,2594,2635,3432,2834,3659,3723],[76734,76121,76747,54599,48215,43396,45828,39120,47047,68895,40386,45025,53404,73459,53869,50092],[59275,77197,106100,92306,52588,53729,50502,55505,46735,50908,43455,43279,60473,66678,65551,54700],[3288,5942,7276,4641,7969,7913,4393,7127,4814,6996,5968,4975,5270,4095,5817,5211,4958,8134,5359,6597,6535,6726,9263,8353],[39471,44148,43310,8456,131076,23285,3166,6181,117321,70513,31830,30727,46030,58745,15862,26568,27147,88559,32411,36899,46548,44537,71324,27402,25711,31983,37965]],"ja-male":[[8379,17235,93986,2623,2768,2682,2862,2723,3071,3677],[73800,81345,78245,55362,53811,46510,46993,39608,47764,83902,42112,51486,55583,79943,55717,52142],[63288,84542,110881,102709,59755,58998,53785,62543,48599,54984,48627,46025,64040,66806,69768,59301],[3410,6918,7491,4864,8985,7564,4067,8242,5173,6864,6483,5552,5500,3555,6003,5474,5801,8954,4902,6987,7284,7479,11339,8433],[38368,41608,43576,9958,141970,23743,3156,6674,129956,76920,33557,33832,49945,62417,15184,27259,27058,94372,36154,40301,50668,46783,82868,29164,27424,32798,38470]],"en-female":[[9642,16306,113542,5335,3250,2849,3608,3289,3264,3158],[74093,84917,70391,55163,58467,46461,46361,36800,57459,86033,43611,46127,61290,78599,54602,50473],[59441,83593,118278,102843,55409,58155,57926,51513,46273,54090,47943,48051,58902,81566,79079,63672],[4220,8285,7674,5835,9600,7301,3883,8347,6513,8037,6095,4940,5697,3412,7666,5258,5395,7926,5590,6009,7477,8516,10356,9028],[40370,48312,45425,8009,141723,21928,2862,8759,128968,76082,31455,35119,42557,70423,16931,29070,28070,95428,36463,44337,49821,47517,71070,26024,27271,28989,40806]],"en-male":[[9962,16854,111538,5901,3250,3007,3151,2943,3390,3203],[74626,86662,67148,56694,58729,47768,44858,40320,51793,84348,39937,41238,60237,77049,56330,52688],[59914,80666,119027,101657,52508,54793,56127,51012,46939,52820,47643,45263,59875,81533,74853,60858],[4139,8226,9692,5889,8803,6996,4563,7617,5890,7981,6944,5883,6002,3590,8760,6097,5285,8365,5285,6379,7523,7879,10994,10110],[42159,45113,45740,8973,145399,22937,3116,7852,127967,69520,30920,34111,44906,69396,17461,30016,26755,94272,41975,44518,49520,47891,71630,28993,29235,29506,38680]],"zh-female":[[7027,9363,74133,2399,2411,2453,3012,2319,2647,4651],[43693,40954,39208,31863,38628,33815,33175,28135,34251,63358,32158,27705,41224,54534,36299,33028],[29737,46213,63949,57779,39639,36728,20378,38059,37114,38852,31845,29728,40969,50237,48072,46494],[5911,6565,7716,5571,7498,7755,5815,7294,6714,6472,5735,6143,6464,5016,6227,5871,6331,6184,5522,6262,6510,6421,9145,7678],[19665,26260,21692,5962,84492,24594,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"zh-male":[[7253,9287,73029,2347,2628,2405,2951,2397,2589,2981],[40829,37810,40740,29854,38166,32818,32463,26133,34735,59380,30315,30615,41289,54905,35878,32741],[32549,44554,64318,52777,42688,38222,33260,39678,35742,38210,30523,28655,40144,51166,47184,46328],[5473,6520,7422,5552,7309,6967,4333,5783,5241,7100,6111,5938,6145,4668,5947,6124,5671,6448,5346,6009,6300,5126,7802,7599],[19225,22572,20238,5094,87812,25117,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"yue-female":[[6745,8504,80984,1420,1633,1507,1547,1446,1742,4229],[40800,36685,42488,28215,37092,30934,30420,29602,34321,56308,26875,35318,44317,52190,33382,36045],[30559,42552,72592,50531,33576,39585,36054,37465,33294,34469,32542,30626,37689,46741,43709,43616],[4500,5468,5000,4075,6409,5228,3672,6390,4108,6569,4580,4646,5790,4732,5723,5010,4455,6393,5469,5172,5840,5554,7399,6235],[20650,22964,23222,6045,89102,16534,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"yue-male":[[6155,8526,79321,1393,1690,1584,1425,1657,1813,4167],[40200,37060,39447,28545,36760,31488,30936,25239,33165,57806,27479,30435,39704,50614,35330,33836],[30076,43835,72394,43064,33546,36294,35325,37392,33510,36170,31415,32139,37068,50239,43815,42913],[4016,5412,5459,4844,6124,5242,3859,6030,4097,6295,4757,4984,4855,4438,5301,4544,4949,5822,4075,4838,5207,5128,7358,6780],[18627,21961,23377,6008,89169,17363,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ko-female":[[9960,16970,96276,2793,2976,2760,3536,2862,3338,3816],[75615,78736,73489,58434,55867,44842,49194,40234,48495,88566,45916,46715,55094,73188,52228,45635],[60038,76625,105250,88691,56982,59945,58555,52539,51208,51104,47418,44208,59272,65117,63914,56408],[4486,7257,8196,4325,7923,6676,4901,9523,5240,6644,6382,3857,6202,4115,5908,4849,5710,8823,4636,6707,7214,7128,9584,8985],[41980,45282,45153,9039,127620,19830,2944,6648,125123,77416,35116,37026,45360,64108,18046,26899,30357,88210,36348,43857,44508,48806,74813,31267,26566,32730,40871]],"ko-male":[[10562,16434,91776,2630,2650,2693,3121,2998,3462,4246],[72022,74276,67281,55780,50847,41884,45750,39132,44117,87660,42235,44171,53234,74494,48911,44942],[60027,75168,98612,89185,53324,57360,52539,51550,44532,49799,42459,39179,55686,64334,61779,53422],[4088,6623,7430,4431,8679,6928,5376,8695,4700,5819,5746,3803,5468,3459,5764,4654,6137,8060,4519,6813,5950,6779,9039,8418],[39864,41486,41662,7975,118632,18962,3002,5601,118180,76183,33963,35685,44241,64231,17617,25985,27223,90941,33495,42761,42527,48811,71453,27640,25699,31569,34849]],"es-female":[[6113,8580,83721,14462,1691,1238,1460,14459,1404,1933],[46276,40818,42863,31649,40165,36931,31764,29991,35523,56848,27171,33418,43315,61441,39181,39444],[33936,50153,75637,68524,39673,37680,35706,39468,33385,38654,35897,34302,42064,67283,53156,51510],[5136,6578,5772,6210,6259,6899,4709,6612,5744,6181,5945,5791,6186,4493,5303,5643,4970,6932,5305,6656,6359,6806,10340,8958],[21319,26569,25482,5243,101455,18527,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"es-male":[[5496,8929,76550,15060,1692,1151,1444,14782,1521,2223],[42593,39957,40119,31675,40006,37398,28799,27061,32963,60469,26633,33622,41414,60988,38434,38524],[33038,50870,75754,60369,39257,38378,36396,37609,35718,42628,35005,34602,42751,63248,56425,48644],[5095,6169,6276,5847,6355,7029,4683,6459,6202,5839,5637,5597,5719,4552,5755,5272,5265,6844,5313,6470,6356,8172,10139,9346],[21362,27496,26442,5546,102028,18018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"vi-female":[[6176,7862,75308,12516,1651,1266,1440,10394,1387,1496],[37826,42617,43303,30236,40772,28158,32360,28259,37192,60503,30091,28110,41953,50955,33048,30859],[30195,44814,64892,51617,32433,36602,36925,33854,31245,38440,27864,26894,37103,53469,45129,40570],[4704,5872,6162,5045,6110,5171,4365,6770,5436,5946,5305,5052,5132,3989,5475,5305,4592,6345,4702,4595,4861,5423,9394,7643],[17524,21062,22405,5409,105680,17005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"vi-male":[[5792,6658,76548,13384,1752,1313,1329,10318,1603,1792],[36600,41667,42286,28213,40146,27946,31810,27038,33848,63526,29018,26662,40545,52904,33089,32841],[29114,40768,64525,54950,33335,36866,35828,33356,29367,37422,28613,27756,34773,50656,45999,40711],[4316,4686,6284,4960,6177,5579,4237,7763,5072,6264,5033,4861,5078,3829,5217,4387,4606,6122,4502,4471,5035,5571,9125,7450],[17606,21254,22949,5834,100153,16495,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"th-female":[[6271,7847,75498,1309,1835,1415,1401,1448,1489,2297],[39616,44183,41778,30286,39568,29715,32778,28585,32613,58862,27958,31659,41834,56664,32318,35632],[30545,42844,65009,53964,31640,35095,33764,34379,30743,36891,33076,26813,37703,63148,45333,45299],[5010,5210,6119,5575,6587,7435,5114,6369,4711,8111,4514,4996,4843,4663,5736,6017,4687,6121,5465,5776,6132,5807,8367,9067],[22594,26743,24725,6580,99776,15103,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"th-male":[[6341,8202,75371,1222,1811,1979,1684,1390,1601,2447],[38407,45142,41091,33157,38254,29142,33014,28629,32674,62051,28253,33039,40601,51091,34182,35938],[31078,47260,62368,55016,31404,34926,33466,33583,31218,35247,30643,28441,35346,58633,47758,48066],[4967,5234,7534,5566,7530,7328,4656,6799,4962,8895,4384,4896,5100,4463,5934,5812,4825,6913,5281,5869,5877,6114,9713,8703],[22661,26221,25546,6384,100584,15957,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"id-female":[[6930,8434,80393,13355,1507,1355,1415,14063,1562,3524],[45128,45341,45883,35733,40159,32349,36072,27769,40032,60263,31751,31959,47510,58401,44367,38268],[34118,50911,77171,61465,38188,36933,39536,36732,35873,38134,35646,29390,40946,59179,54375,45812],[4832,5869,6758,6159,8128,6343,4582,6696,6504,7831,6234,5831,5307,4623,5763,6408,5238,6765,5909,5820,6050,6954,10128,8626],[21528,27547,26902,6135,101947,18533,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"id-male":[[7040,8819,77944,12729,1652,1255,1451,14085,1543,4248],[44305,45337,45710,32380,43220,33529,35276,29425,39059,61331,31655,32591,46105,57045,42201,35929],[34702,47536,73206,59969,38116,35951,39863,37418,35062,38621,35316,32039,42486,56009,52341,48474],[4884,5766,6696,6394,8545,6264,4468,7242,6231,8118,5975,6253,5433,4785,5826,6155,5341,6638,5402,6174,6666,7054,10157,9300],[22678,28162,28332,5881,105301,18834,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ar-female":[[7786,8357,94844,1255,1371,1208,1386,1610,1405,2496],[43307,46050,51850,37068,44569,40417,32466,30318,40059,61525,32930,30688,45140,60996,43068,43029],[39924,51651,78799,62657,35595,35544,35189,38303,35649,43958,35458,36424,43810,57710,50764,51081],[5351,7753,6360,5400,8083,6458,5128,8161,6721,8820,6321,5982,5452,4838,6357,5619,5271,8522,5616,7566,6186,7007,9598,8354],[21769,28576,25981,6405,106034,19571,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ar-male":[[8243,8150,91622,1212,1811,1290,1466,1542,1464,2654],[41637,41650,46439,36494,37360,38642,31743,26860,38702,59015,31646,30967,47348,58230,44471,43650],[39782,53780,79366,65271,37953,35825,33685,37496,33773,42793,36164,35309,41792,60385,51592,52430],[5368,5936,6992,5273,8215,6581,5338,7024,6159,8646,6698,6065,5820,5068,6535,5570,5609,8504,5700,7895,6202,6365,9440,8015],[21582,29538,26212,6443,104692,18807,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"bn-female":[[6759,10068,68954,2143,2577,2377,2378,2613,2283,2549],[44108,44141,44562,33341,43499,36581,35249,31803,39138,68672,37053,32594,41166,63601,39104,27984],[37603,32421,76642,55862,42846,41273,34602,36573,31533,46736,34216,30875,44470,57169,61283,49947],[5521,7953,8671,5938,7243,5436,7162,7157,6870,8317,6589,6573,6709,6015,6284,6091,6181,7565,5579,6790,7835,7421,11722,9657],[22744,22220,28650,7563,55841,19629,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"bn-male":[[7113,10049,73577,2343,2477,2250,2573,2644,2840,2614],[39380,41797,43994,32398,40101,38869,36416,30662,37245,64953,35804,30229,41737,62499,39483,28478],[36328,32137,78557,56175,43746,43629,34435,36129,33285,46367,33308,31931,43892,60079,63065,51166],[5145,7912,8373,6078,7849,5070,7035,7449,6425,8534,7127,6915,7865,5394,5938,6095,6054,8632,5514,6735,8193,6687,11588,9540],[23438,24958,27480,7769,55123,21466,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"nl-female":[[6591,8932,81443,2319,2436,2182,2440,2783,2493,3555],[47354,41840,41944,31001,41194,36595,32505,26372,37023,54991,29673,31571,42146,60798,38652,38468],[32093,35892,76066,58506,40595,38778,34777,34827,32617,36783,32019,32497,41455,62025,53900,48918],[5205,6360,7923,6346,7636,6879,5756,7163,6374,5866,6231,6186,5661,4767,5769,7890,5262,8012,5913,6067,7218,6329,12347,9823],[20645,22841,26093,7073,73502,20297,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"nl-male":[[6616,9868,82413,2367,2492,2166,2382,2465,3105,3519],[43345,39591,40694,29666,41169,35698,32044,25296,38264,52763,27448,29408,42653,65649,38229,35347],[33139,35329,73839,61525,40807,39443,32054,34237,32477,39708,30181,32301,40758,64047,55873,48300],[5135,6707,8048,6964,7880,6860,5890,6971,6359,5715,6263,5641,5852,4672,5665,7759,5988,8356,5051,5908,7066,6424,14082,9522],[20873,22526,27018,7073,75285,20427,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"fr-female":[[6225,7097,79099,2133,2335,2190,2359,2434,2541,2364],[44115,42511,42778,31062,42483,35237,32127,30068,40594,60714,31646,29050,41456,60967,40466,41473],[35705,43457,80548,62574,38938,38569,36499,33977,35687,40774,34670,34618,41510,61762,54764,50599],[6043,7037,8076,6680,9131,6385,5727,7153,6246,6771,6643,6972,5813,5698,6365,6275,6262,8211,6301,7410,6482,8264,13761,9550],[20075,24664,27469,7089,78167,24220,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"fr-male":[[7147,7249,80299,2321,2646,2322,2482,2682,2578,2360],[41262,40343,40358,31265,40279,35866,35234,29160,38839,60433,28703,28953,41869,62945,38340,38797],[35195,40815,77274,65615,40672,41695,36989,33235,32939,41436,34710,35100,44500,64576,58252,51058],[5751,6666,8144,6644,8632,6594,5121,7078,6113,6372,6606,6496,5787,5746,6970,6541,6054,8292,6233,6981,6585,8450,14434,9423],[21778,24373,27842,6905,78587,23245,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"de-female":[[7122,8497,89773,2130,2413,2353,2364,2619,2423,2453],[41524,43318,43649,33458,46323,39540,34506,28409,36224,66481,31087,32965,40946,64403,41453,37368],[40860,31949,78670,69243,38252,43738,33557,41166,37014,43951,32779,36371,41556,63833,58641,50154],[6020,7097,7420,8041,8119,6703,6138,7349,7035,6816,6478,6993,6243,5891,6942,7678,5968,6951,6026,7221,8171,8001,11838,9161],[22091,25659,30691,7753,76341,18674,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"de-male":[[7081,9076,86809,2162,2619,2366,2495,2870,2503,2625],[39765,45342,43362,34209,46431,40319,33202,27281,38322,68511,31631,31405,40375,65725,39332,38409],[40134,33463,76349,66855,37953,41590,30752,43047,37379,45884,31957,38112,43316,63877,58971,47994],[5524,7393,7257,7868,9143,7285,5916,8406,6345,7140,6240,6313,6594,5625,6762,6810,5788,7220,6016,7636,8057,7935,11805,9089],[23219,27109,31996,7347,83198,18823,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"he-female":[[7324,9548,72158,2142,2562,2285,2528,2564,2308,2625],[35319,43712,43442,32305,40522,32346,30304,26932,38034,49199,28938,31587,39219,61817,38646,36785],[35490,34222,67084,60533,36600,41372,30705,37322,33814,38063,32408,33029,34485,55995,48866,44654],[5879,6725,7299,6414,8448,6120,5433,7455,6429,6572,6780,6744,6452,5349,6270,5808,6149,7438,6179,6980,6639,7953,11009,9205],[20537,24493,26151,5997,64056,17057,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"he-male":[[7719,9973,70299,2367,2519,2252,2628,2520,2553,4334],[36729,42451,43849,29732,40907,32911,29003,27972,33585,49583,29218,30385,39121,62061,37002,38143],[33626,33904,66580,58961,36443,41189,31843,35099,32920,38994,31537,31987,34772,58281,49311,44784],[5455,6769,7083,6134,8197,6080,5170,7773,6948,6560,6678,6564,6004,5225,6471,6005,6576,8505,6516,6615,6925,8534,11148,9760],[21776,24634,26663,6232,64303,19395,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"hi-female":[[6364,8663,81750,2256,2376,2410,2484,2448,2604,2333],[48413,45713,45512,33158,46650,39588,36137,33407,43310,68311,38074,32635,49610,64862,44297,32965],[43250,35687,81738,54571,39082,44853,39343,43093,39157,44811,32861,35751,48039,61899,57562,49609],[5228,7257,9312,6369,10360,6846,7552,9211,5767,8343,6348,6425,6628,4967,6020,7045,5535,7355,5863,6455,8016,6526,9854,8834],[23415,24164,26398,6794,72212,21368,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"hi-male":[[6281,8327,74218,2204,2526,2427,2520,2587,2440,2446],[44941,45245,44474,31817,46334,37397,36105,30389,44942,65708,34560,32141,46861,59569,44601,32722],[41729,34308,76506,55495,35549,43506,39559,40434,39921,43456,31407,35720,47679,62194,56722,50177],[4568,8108,8880,6445,10053,7670,7596,9010,5735,9118,7648,6511,6803,4747,5877,6642,5372,7810,5952,6700,7446,6589,9883,8400],[22213,24173,27446,6475,75987,20344,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"it-female":[[7436,9220,84492,2154,2694,2392,2550,2335,2501,2871],[44267,38445,46664,31150,46293,38671,35319,31498,38184,49887,31241,36396,46795,64003,42244,41107],[36672,42644,80648,70534,43069,42380,37463,37366,34035,38185,37272,37953,47005,67413,64783,52927],[6753,7662,8702,7167,7554,7803,6886,7882,8062,7541,6796,7483,7161,7236,7163,6844,7240,8149,6555,7972,8480,8030,14198,12193],[23791,27520,26323,6325,78923,24542,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"it-male":[[7757,9173,83548,2331,2665,2275,2602,2653,2424,2913],[39060,36416,46847,33702,45501,38829,35749,28632,38528,50434,29027,34302,46175,64686,43830,42147],[36239,41281,79355,64349,40545,42121,38830,40790,34507,37275,38831,35559,42462,65969,67645,56011],[6193,7459,8999,6789,8542,7860,6897,7838,7853,7507,6969,8244,7354,6363,7473,6954,6576,9454,6555,8445,8104,9550,15152,12281],[24469,29088,27870,6616,80181,24492,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ms-female":[[7658,9933,93123,2175,2662,2469,2343,2434,2496,4351],[44964,46347,49692,36997,48848,34680,36544,30651,42482,56825,34717,34331,50110,62120,46304,41729],[42438,56029,80308,60945,40978,41848,47971,43357,36811,31295,37190,37882,47326,59845,59261,54349],[5988,7936,7874,7566,9261,6785,6130,7469,6700,8831,6124,7182,6873,6156,7137,7428,7254,7170,6601,7126,7819,7744,11093,9699],[25411,28850,27904,6672,77750,21395,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ms-male":[[7219,10287,88958,2313,2733,2244,2715,3140,2562,4071],[47862,45322,48704,37349,46679,39023,35613,30305,44175,55538,32170,34727,46917,65822,42862,40139],[42048,59468,75679,64579,39107,42064,47560,43568,38930,32393,35050,40189,47608,63477,60017,55673],[6049,7402,7996,7735,9312,7118,6599,7185,6941,8650,6666,6783,6952,5879,6633,6905,6302,7438,6630,7179,7303,7494,11779,10210],[26484,30194,30218,7338,77170,21862,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"mr-female":[[7543,9415,80544,2179,2393,2262,2520,2516,2555,2631],[44113,37021,41565,31867,42526,34932,32291,33588,38181,67635,33823,29047,45421,63922,43721,43549],[41148,39391,78671,54156,35900,43132,44120,39539,37936,34466,34386,32608,51030,56038,63153,50909],[5628,6748,8079,6055,7964,6228,6245,7535,7219,9036,7221,6693,6272,5691,6901,6363,6533,7720,6195,6789,7747,6730,10316,8934],[22020,27141,26766,6452,52523,21739,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"mr-male":[[8611,9330,75713,2171,2526,2285,2658,2655,2635,2743],[41476,36681,41371,32254,36585,34723,43494,32309,36438,64271,31981,34749,44922,61842,40135,44246],[38658,39354,76892,53504,37029,44183,42500,37614,38618,33102,33848,33881,47927,55174,67260,50709],[5547,6644,7528,5728,7685,6205,6300,7243,6341,9488,7254,6489,6001,5148,7776,5950,6233,8073,6116,6558,7639,6603,10646,9022],[22017,28340,27601,6425,132346,22476,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"pl-female":[[7273,9181,67261,2223,2783,2219,2299,2507,2501,2544],[35614,38490,39952,32276,39755,39547,35968,28015,34091,51588,27756,33840,41090,57947,40968,38905],[36731,31348,72783,57133,30816,39807,34949,34154,33375,34569,34152,34541,44408,66169,58838,52789],[5435,7041,7651,6514,7817,6853,5675,8257,6414,7513,7048,6863,6493,5770,6346,6552,6549,8123,6235,8136,6912,8104,12081,8992],[22841,29530,31771,6915,72717,22269,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"pl-male":[[7803,8362,72769,2387,2737,2053,2397,2817,2910,2564],[32723,37643,41201,32236,39916,38962,34145,25820,33549,55076,26700,33610,39544,56684,40485,36786],[38936,30487,75115,57321,30832,38691,35607,33603,31441,33790,33594,35597,44002,67192,57304,49765],[5431,7194,7412,6303,7811,6607,5396,8241,6925,8277,6621,7059,6679,6441,6197,6562,6249,7860,6493,7086,6125,8392,12552,9383],[24143,29840,29880,6558,75581,20951,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"pt-female":[[6769,9232,87860,2382,2575,2204,2366,2755,2513,2791],[40625,44596,42967,29770,43277,38983,35928,31418,41414,68347,29475,37131,43324,63799,40724,40785],[37401,54397,83025,63178,41977,43479,39907,40911,36476,40741,35147,38316,43999,67515,59644,52653],[6082,8180,7093,7101,8869,7955,6312,7841,6820,7688,6689,6815,6670,5811,6876,6924,6299,8797,6785,7320,8630,8317,15022,10346],[23684,26709,29654,6661,76794,22185,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"pt-male":[[6530,9256,81915,2234,2569,2082,2620,2586,2576,2839],[40081,43994,42767,30486,44147,39302,35772,29913,41166,64143,28788,33465,41999,65840,39608,40544],[36649,53359,77899,63884,41178,44865,40751,39098,35313,41037,34910,38317,45790,65021,60092,55857],[5935,8170,7143,6991,9040,8107,6395,7867,6717,8301,6833,8138,6748,5636,6859,8071,6543,9170,6731,8386,8514,8188,14000,10493],[24113,30651,27838,6543,77984,22396,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"tl-female":[[10053,10487,92310,2327,2458,2140,2428,2579,2351,2577],[57118,49731,56161,38538,49623,42952,42278,32949,43299,72661,36788,39339,52766,77612,47010,48634],[47162,37100,87562,78414,47204,46614,36835,52675,40259,51417,35389,42673,52662,72070,68649,60594],[5929,8026,9252,7461,8404,7153,6574,7622,7166,8680,7919,8032,6789,6449,7540,7393,6855,8457,7876,7785,8613,9404,11095,10966],[27687,36019,39328,6751,91368,24571,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"tl-male":[[9959,11032,86954,2436,2725,2016,2483,2555,2840,2743],[54303,46742,57499,39357,49845,43224,41654,32516,41976,70986,38388,39577,53215,78364,47772,48859],[46788,39238,85417,80886,52090,48312,40646,50803,38741,48931,37033,42834,49257,78729,72566,61722],[6649,8338,9771,8487,8609,7255,6912,7711,8193,9230,8470,7977,7844,6501,8628,8487,7529,9749,7609,8297,8790,9216,12805,10510],[26561,34160,42684,6756,91823,24246,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ta-female":[[6583,8578,79669,2137,2404,2295,2695,2877,2533,2312],[49727,44229,49469,39945,51982,40531,43100,29794,42084,74017,33573,37731,51383,110832,44377,36283],[43861,33363,89285,55226,42946,45752,44822,44142,38817,46591,39235,40138,45626,64633,61727,55316],[5412,8574,8251,6502,8060,6688,6822,8446,6471,8109,6511,7023,7821,4822,5813,6712,6159,8163,6659,7939,6341,7811,10710,9241],[25703,28480,27143,6327,55827,23676,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"ta-male":[[7292,8597,79485,2414,2601,2280,2463,2643,2898,2235],[48811,44478,49983,38730,52622,39883,42338,29312,39895,70223,32380,37428,49954,111117,44531,36075],[43147,35472,89524,52268,41459,45039,44906,44198,39765,45584,37265,39869,44970,63722,60788,52709],[5507,8664,7906,5842,8530,6447,6460,9102,6361,8544,6008,7413,7371,4758,6281,6480,6246,9202,6943,7859,7831,7789,10721,9518],[26152,28642,26960,6745,57367,23985,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"te-female":[[6002,9633,78327,2219,2536,2407,2405,2635,2518,2226],[48887,52650,48066,36072,45581,45823,41609,33051,44387,68756,37658,32564,52256,62292,49629,34280],[43046,54731,86792,60887,44322,46603,45279,40327,38945,44937,37298,36102,43187,59856,57365,56253],[6256,9843,8437,6353,8694,8179,6713,8860,6344,9376,6523,6747,8487,5405,6593,6670,6466,8444,6578,6550,8829,7663,10300,10094],[25754,27858,25183,8394,51918,24479,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"te-male":[[5938,9992,81560,2329,2622,2365,2679,2593,2617,2381],[46624,50262,47670,37305,48055,41908,41327,32986,42628,68370,34320,33020,54390,65264,49410,33782],[40739,58396,78678,62596,44026,45885,44474,41030,38256,46431,37064,37094,40721,60316,60797,53307],[6555,8519,8186,6135,8266,8268,6304,8596,7633,9241,6462,7850,7893,5318,6531,6380,6276,9479,6022,7628,8498,7526,10885,9506],[25833,29262,26438,7495,51861,24371,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"tr-female":[[6272,7771,73705,2390,2549,2233,2303,2544,2379,2392],[44365,41268,43918,34341,43048,32007,35314,26315,31369,48588,27690,31881,43264,63012,40858,32428],[41311,42051,73196,56385,34180,41321,33886,36611,30043,32734,32256,36584,41678,63577,54795,49352],[5269,6732,6994,6284,7456,6917,6194,7813,7334,7827,7630,7795,6680,5083,6113,6144,6470,8092,6257,7133,8679,8351,9255,9181],[21295,24787,26539,5387,64764,19888,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"tr-male":[[6435,7767,79461,2439,2728,2168,2389,2736,2582,2411],[43634,41817,44718,32924,42902,33586,33680,26102,30013,50119,27920,31169,42416,62314,41340,33516],[39752,39677,72316,54365,33632,36012,34441,36198,31844,35115,32316,36911,43440,64115,54697,50117],[5328,6496,7089,6320,7328,7115,5590,7493,7031,8187,7115,7351,6576,5190,6005,6065,6727,7933,6061,7050,8551,8361,9141,9285],[21813,25965,27219,5295,69878,21481,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]};
 var NARRATION_BUNDLES={};
 Object.keys(NARRATION_BUNDLE_LENGTHS).forEach(function(combo){
   NARRATION_BUNDLES[combo]=NARRATION_BUNDLE_LENGTHS[combo].map(function(lengths){
@@ -11208,7 +11321,7 @@ Object.keys(NARRATION_BUNDLE_LENGTHS).forEach(function(combo){
 });
 var NARRATION_GAIN_DB={"ko-female":2.25,"ko-male":0.03,"ja-female":0.63,"ja-male":0.3,"en-female":-0.11,"en-male":-0.0,"zh-female":0.06,"zh-male":-0.01,"yue-female":0.0,"yue-male":0.0,"es-female":0.0,"es-male":0.0,"vi-female":-0.41,"vi-male":0.0,"th-female":-0.63,"th-male":0.0,"id-female":2.01,"id-male":0.0,"ar-female":0.0,"ar-male":0.0};
 function narrationGainValue(){
-
+  if(lang==="en"||lang==="ko"||lang==="ja") return 1;
   var db=(NARRATION_GAIN_DB[lang+"-"+narrationGender]||0)+1;
   return Math.pow(10,db/20);
 }
@@ -11220,10 +11333,10 @@ var narrationClipIndex={};
     narrationClipIndex[kind]=[g,counts[g]++];
   });
 })();
-var GAME_TITLE_LENGTHS={"ja-female":5324,"ja-male":5557,"en-female":5989,"en-male":6773,"zh-female":5251,"zh-male":5301,"yue-female":5133,"yue-male":4185,"ko-female":5780,"ko-male":5301,"es-female":4468,"es-male":4241,"vi-female":3870,"vi-male":3641,"th-female":4712,"th-male":4568,"id-female":4804,"id-male":4646,"ar-female":5324,"ar-male":5438,"bn-female":5645,"bn-male":5115,"nl-female":5485,"nl-male":5008,"fr-female":5806,"fr-male":5807,"de-female":5092,"de-male":5579,"he-female":5388,"he-male":6100,"hi-female":4384,"hi-male":4284,"it-female":5985,"it-male":5212,"ms-female":6866,"ms-male":6204,"mr-female":5638,"mr-male":5300,"pl-female":6278,"pl-male":6577,"pt-female":4708,"pt-male":4251,"tl-female":7119,"tl-male":7224,"ta-female":4962,"ta-male":5098,"te-female":4471,"te-male":5400,"tr-female":5575,"tr-male":5697};
+var GAME_TITLE_LENGTHS={"ja-female":7138,"ja-male":7422,"en-female":7996,"en-male":7858,"zh-female":5251,"zh-male":5301,"yue-female":5133,"yue-male":4185,"ko-female":8132,"ko-male":7473,"es-female":4468,"es-male":4241,"vi-female":3870,"vi-male":3641,"th-female":4712,"th-male":4568,"id-female":4804,"id-male":4646,"ar-female":5324,"ar-male":5438,"bn-female":5645,"bn-male":5115,"nl-female":5485,"nl-male":5008,"fr-female":5806,"fr-male":5807,"de-female":5092,"de-male":5579,"he-female":5388,"he-male":6100,"hi-female":4384,"hi-male":4284,"it-female":5985,"it-male":5212,"ms-female":6866,"ms-male":6204,"mr-female":5638,"mr-male":5300,"pl-female":6278,"pl-male":6577,"pt-female":4708,"pt-male":4251,"tl-female":7119,"tl-male":7224,"ta-female":4962,"ta-male":5098,"te-female":4471,"te-male":5400,"tr-female":5575,"tr-male":5697};
 function narrationClip(kind){
   var combo=lang+"-"+narrationGender;
-  var file="assets/audio/episodes-"+combo+(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229c.opus":"-20261228.opus");
+  var file="assets/audio/episodes-"+combo+(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229d.opus":"-20261228.opus");
   var titleLength=GAME_TITLE_LENGTHS[combo]||0;
   if(kind==="game-title"){
     return {key:combo+"/game-title",file:file,
@@ -11505,7 +11618,7 @@ function playRecordedSequenceNow(kinds,opts,onDone){
         var source=ctx.createBufferSource();
         source.buffer=buffer;
 
-        source.playbackRate.value=1.12;
+        source.playbackRate.value=(lang==="en"||lang==="ko"||lang==="ja")?1:1.12;
         source.connect(narrationGain||ctx.destination);
         narrationSource=source;
         source.onended=function(){
@@ -11540,8 +11653,9 @@ function playRecordedSequenceNow(kinds,opts,onDone){
             later(finish,(audio.duration+1.5)*1000,seq);
         };
         audio.muted=false;
-        audio.defaultPlaybackRate=1.12;
-        audio.playbackRate=/20261229c/.test(audio.src||"")?1:1.12;
+        audio.dataset.tigerRate=String((lang==="en"||lang==="ko"||lang==="ja")?1:1.12);
+        audio.defaultPlaybackRate=parseFloat(audio.dataset.tigerRate);
+        audio.playbackRate=audio.defaultPlaybackRate;
         audio.volume=Math.min(1,narrationGainValue());
         if(narrationBlobUrl){
           try{ URL.revokeObjectURL(narrationBlobUrl); }catch(e){}
@@ -11572,9 +11686,29 @@ function playRecordedSequenceNow(kinds,opts,onDone){
 
 function narrateStart(opts){
   opts=opts||{};
-
-  currentRecorded=["game-title","title","start"];
+  if(adventureMode&&(lang==="en"||lang==="ko"||lang==="ja")){
+    currentRecorded=["adv-title","adv-start"];
+  }else{
+    currentRecorded=["game-title","title","start"];
+  }
   playRecordedSequence((opts.prefix||[]).concat(currentRecorded),opts);
+}
+function extraNarrationKind(){
+  if(!extraStory) return null;
+  var answered=extraStory.answers
+    &&extraStory.answers[extraStory.step]!=null
+    ?extraStory.answers[extraStory.step]:null;
+  if(extraStory.id==="baseball")
+    return answered!=null
+      ?"extra-baseball-"+extraStory.step+"-"+(answered+1)
+      :"extra-baseball-"+extraStory.step+"-scene";
+  if(extraStory.id==="center"||extraStory.id==="ngo"){
+    if(extraStory.step>=1) return "extra-"+extraStory.id+"-end";
+    return answered!=null
+      ?"extra-"+extraStory.id+"-"+(answered+1)
+      :"extra-"+extraStory.id+"-scene";
+  }
+  return null;
 }
 
 function narrateEnding(opts){
@@ -11588,10 +11722,19 @@ function narrateEnding(opts){
 function narrateCurrent(opts){
   opts=opts||{};
   if(extraStory){
-    /* The extra stories have no recordings yet: read the
-       words on screen in the chosen language (after the
-       language announcement clip, when there is one) so
-       these stories are never silent. */
+    /* English, Korean and Japanese extra stories have
+       recorded narration for every screen. The other
+       narrated languages read the words on screen in the
+       chosen language (after the language announcement
+       clip, when there is one) so these stories are never
+       silent. */
+    var extraKind=(lang==="en"||lang==="ko"||lang==="ja")
+      ?extraNarrationKind():null;
+    if(extraKind){
+      currentRecorded=[extraKind];
+      playRecordedSequence((opts.prefix||[]).concat(currentRecorded),opts);
+      return;
+    }
     var speakExtra=function(){
       if(soundOn&&hasNarration()&&window.__tigerSpeakPanel)
         window.__tigerSpeakPanel(panelEl,lang,narrationGender);
@@ -12578,18 +12721,6 @@ ko:{
   chooseHint2:"두 이야기 중 하나를 골라 보세요.",
   makeTitle:"다 같이 게임을 만들어요",
   makeDesc:"친구들이 어제 본 3D 마테 영상을 함께 만드는 과정이에요. 캐릭터를 고르고, 하고 싶은 일을 하나 골라요.",
-  snowTitle:"다 같이 눈을 치워요",
-  snowDesc:"눈이 많이 온 아침, 휠체어를 타지 않는 친구들이 삽과 빗자루로 길을 치우고, 루루와 싱은 응원하며 남은 눈을 알려 줘요.",
-  snowPlace:"학교 정문 앞",
-  snowStory:"눈이 많이 온 아침이에요. 정문 앞 길에 눈이 쌓여 미끄러워요. 휠체어를 타지 않는 친구들이 삽과 빗자루를 들고, 루루와 싱은 옆에서 응원하며 남은 눈이 어디 있는지 알려 주기로 했어요. 먼저 어떻게 할까요?",
-  snowQuestion:"먼저 어떻게 할까요?",
-  snowChoices:[["선생님께 정문이 미끄럽다고 알려요","먼저 알려 주면 선생님이 정문부터 살펴볼 수 있어요.","선생님께 정문이 미끄럽다고 알렸어요. 선생님이 고맙다고 하시며 정문부터 살펴보자고 하셨어요. 먼저 알려 주는 것도 작은 연대예요."],
-    ["삽과 빗자루를 나눠 들고 함께 치워요","휠체어를 타지 않는 친구들이 눈을 밀고 쓸어요. 루루와 싱은 응원하며 남은 눈을 알려 줘요.","친구들이 삽과 빗자루를 나눠 들고 눈을 치웠어요. 루루와 싱이 응원하며 남은 눈을 알려 줘서 길 가운데가 깨끗해졌어요. 각자 할 수 있는 일을 맡는 것도 연대예요."],
-    ["서두르지 않게 천천히 오자고 전해요","미끄러운 길에서는 서두르지 않는 게 안전해요.","서두르지 않게 천천히 오자고 전했어요. 친구들이 조심해서 천천히 올 수 있게 됐어요. 기다려 주는 것도 연대예요."]],
-  snowEndTitle:"길이 열렸어요",
-  snowEnd:"밀어낸 눈은 길 양옆에 쌓이고, 가운데 길에는 발자국과 바퀴 자국이 나란히 남았어요. 루루와 싱의 응원과 알려 주기, 친구들의 삽질이 모여 모두가 지나갈 수 있는 길이 됐어요.",
-  snowAria:"학교 정문 앞 눈길을 친구들이 함께 치우고, 루루와 싱이 응원하며 남은 눈을 알려 주는 그림",
-  otherSnow:"눈 치우기 이야기도 해볼까요?",
   baseballTitle:"다 같이 야구장에서 응원해요",
   baseballDesc:"1화에서 경기 날짜와 장소, 날씨, 휠체어 이용 가능한 좌석을 준비하고, 야구장에서 다 같이 응원해요.",
   mainTitle:"함께 서는 이야기",
@@ -12657,18 +12788,6 @@ en:{
   chooseHint2:"Pick one of the two stories.",
   makeTitle:"Let's make a game together",
   makeDesc:"The friends are making yesterday's 3D matte video together. Pick a character, then pick one thing to do.",
-  snowTitle:"Clearing the snow together",
-  snowDesc:"On a snowy morning, the friends who do not use wheelchairs clear the path with shovels and brooms, while Ruru and Xing cheer and point out the snow that is left.",
-  snowPlace:"In front of the school gate",
-  snowStory:"It is a morning with lots of snow. Snow has piled up on the path in front of the gate and it is slippery. The friends who do not use wheelchairs take shovels and brooms, and Ruru and Xing cheer beside them and point out where snow is left. What shall we do first?",
-  snowQuestion:"What shall we do first?",
-  snowChoices:[["Tell the teacher the gate is slippery","Telling early lets the teacher check the gate first.","We told the teacher the gate was slippery. The teacher thanked us and said they would check the gate first. Telling someone early is a small act of solidarity too."],
-    ["Share shovels and brooms and clear together","The friends who do not use wheelchairs push and sweep the snow. Ruru and Xing cheer and point out the snow that is left.","The friends shared shovels and brooms and cleared the snow. Ruru and Xing cheered and pointed out the snow that was left, so the middle of the path became clear. Each friend taking on what they can do is solidarity too."],
-    ["Tell everyone to come slowly, without rushing","On a slippery path, not rushing is safer.","We told everyone to come slowly, without rushing. The friends could come carefully and slowly. Waiting together is solidarity too."]],
-  snowEndTitle:"The path is open",
-  snowEnd:"The pushed snow piled up on both sides of the path, and footprints and wheelchair tracks were left side by side in the middle. Ruru and Xing cheering and pointing out the snow, together with the friends' shovelling, made a path everyone can pass through.",
-  snowAria:"A picture of friends clearing the snowy path in front of the school gate together, while Ruru and Xing cheer and point out the snow that is left",
-  otherSnow:"Shall we try clearing the snow too?",
   baseballTitle:"Cheering together at the baseball stadium",
   baseballDesc:"In episode 1, get ready by checking the game date and place, the weather, and wheelchair-accessible seats, then cheer together at the stadium.",
   mainTitle:"Standing together",
@@ -12737,18 +12856,6 @@ ja:{
   chooseHint2:"二つのお話から一つ選んでね。",
   makeTitle:"みんなでゲームを作ろう",
   makeDesc:"友だちみんなで、昨日の3Dマットな映像を作る過程だよ。キャラクターを選んで、やりたいことを一つ選んでね。",
-  snowTitle:"みんなで雪を片づけよう",
-  snowDesc:"雪がたくさん降った朝、車いすを使わない友だちがスコップとほうきで道を片づけて、ルルとシンは応援しながら残った雪を教えてくれるよ。",
-  snowPlace:"校門の前",
-  snowStory:"雪がたくさん降った朝だよ。校門の前の道に雪が積もって滑るよ。車いすを使わない友だちがスコップとほうきを持って、ルルとシンは隣で応援しながら、残った雪がどこにあるか教えてくれることになったよ。まずどうしよう？",
-  snowQuestion:"まずどうしよう？",
-  snowChoices:[["先生に校門が滑ると伝える","早めに伝えれば、先生がまず校門を見られるよ。","先生に校門が滑ると伝えたよ。先生はありがとうと言って、まず校門を見てみようと言ったよ。早めに知らせることも小さな連帯だよ。"],
-    ["スコップとほうきを分け合って一緒に片づける","車いすを使わない友だちが雪を押して掃くよ。ルルとシンは応援しながら残った雪を教えてくれるよ。","友だちがスコップとほうきを分け合って雪を片づけたよ。ルルとシンが応援しながら残った雪を教えてくれて、道の真ん中がきれいになったよ。それぞれできることを担当することも連帯だよ。"],
-    ["急がずにゆっくり来ようと伝える","滑る道では、急がないほうが安全だよ。","急がずにゆっくり来ようと伝えたよ。友だちが気をつけてゆっくり来られるようになったよ。一緒に待つことも連帯だよ。"]],
-  snowEndTitle:"道が開いたよ",
-  snowEnd:"押しのけた雪は道の両側に積もり、真ん中の道には足跡と車いすの跡が並んで残ったよ。ルルとシンの応援と教えてくれること、友だちの雪かきが集まって、みんなが通れる道になったよ。",
-  snowAria:"校門の前の雪道を友だちみんなで片づけて、ルルとシンが応援しながら残った雪を教えてくれる絵",
-  otherSnow:"雪かきのお話もやってみる？",
   baseballTitle:"みんなで野球場で応援しよう",
   baseballDesc:"第1話で試合の日と場所、天気、車いすで利用できる席を準備して、野球場でみんなで応援するよ。",
   mainTitle:"一緒に立つお話",
@@ -13145,16 +13252,6 @@ function extraSceneSVG(){
       ? "baseball_after_exact" : "baseball_before_exact",
       x.baseballAria);
   }
-  if(extraStory.id==="snow"){
-    var snowAns=extraStory.answers&&extraStory.answers[0]!=null
-      ? extraStory.answers[0] : null;
-    var snowPic=extraStory.step>=1 ? "snow_gpt_03_clearing_coop"
-      : snowAns===0 ? "snow_gpt_02_classroom_choice1_warn"
-      : snowAns===1 ? "snow_gpt_03_clearing_coop"
-      : snowAns===2 ? "snow_gpt_04_late_start_together"
-      : "snow_gpt_01_classroom_before";
-    return flatPic(snowPic,x.snowAria);
-  }
   if(extraStory.id==="make"&&extraStory.step===0){
     return flatPic("game_making_v2_meeting_all7",x.makeAria);
   }
@@ -13534,7 +13631,6 @@ function storyCardsHTML(){
      Tigers Stand Together never calls this -- it keeps only
      the existing main story, with no NGO or kind-words
      cards above its picker. */
-  var snowIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#38b6e8" stroke-width="5" stroke-linecap="round"><path d="M32 8 v48 M11 20 l42 24 M53 20 L11 44"/><path d="M32 8 l-7 8 M32 8 l7 8 M32 56 l-7-8 M32 56 l7-8"/></g><circle cx="32" cy="32" r="6" fill="#ffffff" stroke="#38b6e8" stroke-width="4"/></svg>';
   var ngoStory=extraStoryText("ngo");
   var ngoIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54 C14 40 8 30 8 21 C8 13 14 8 21 8 C26 8 30 11 32 15 C34 11 38 8 43 8 C50 8 56 13 56 21 C56 30 50 40 32 54 Z" fill="#ff6882" stroke="#e2543e" stroke-width="3"/></svg>';
   var cards=card("baseball",x.baseballTitle,x.baseballDesc,ballIcon)
@@ -13645,12 +13741,8 @@ function renderExtraStory(scroll,silentNarration){
     }
   }else{
     var isCenter=extraStory.id==="center";
-    var isSnow=extraStory.id==="snow";
     var center=isCenter?centerText():extraStoryText(extraStory.id);
-    var scenes=isSnow?[{place:x.snowPlace,title:x.snowTitle,
-       story:x.snowStory,question:x.snowQuestion,
-       choices:x.snowChoices}]
-      :center?[center.scene]:[
+    var scenes=center?[center.scene]:[
       {place:x.baseballPrepPlace,title:x.baseballPrepTitle,
        story:x.baseballPrepStory,question:x.baseballPrepQuestion,
        choices:x.baseballPrepChoices,
@@ -13658,9 +13750,9 @@ function renderExtraStory(scroll,silentNarration){
       {place:x.baseballPlace,title:x.baseballGoTitle,
        story:x.baseballStory,question:x.baseballQuestion,
        choices:x.baseballChoices}];
-    var total=(center||isSnow)?scenes.length+1:scenes.length;
-    if(!isCenter&&!isSnow&&extraStory.step>=scenes.length)extraStory.step=scenes.length-1;
-    extraHud(isSnow?x.snowTitle:center?center.cardTitle:x.baseballTitle,total,Math.min(extraStory.step+1,total));
+    var total=center?scenes.length+1:scenes.length;
+    if(!isCenter&&extraStory.step>=scenes.length)extraStory.step=scenes.length-1;
+    extraHud(center?center.cardTitle:x.baseballTitle,total,Math.min(extraStory.step+1,total));
     if(extraStory.step<scenes.length){
       var s=scenes[extraStory.step];
       var answered=extraStory.answers[extraStory.step];
@@ -13684,7 +13776,7 @@ function renderExtraStory(scroll,silentNarration){
          (and the feedback, once answered), above the nav. */
       if(extraStory.id==="ngo")
         html+=window.__tigerCounselHTML(lang,langContinent,true);
-      if(answered!=null&&!isCenter&&!isSnow&&extraStory.step>=scenes.length-1){
+      if(answered!=null&&!isCenter&&extraStory.step>=scenes.length-1){
         /* No final scene in the baseball story: the cheering
            video and the choice feedback are the ending, with
            ways onward right here. The prev button above is
@@ -13696,9 +13788,9 @@ function renderExtraStory(scroll,silentNarration){
           answered==null);
       }
     }else{
-      html='<p class="place">'+(isSnow?x.snowPlace:center?center.place:x.baseballPlace)+'</p>'
-        +'<h1>'+(isSnow?x.snowEndTitle:center?center.endTitle:x.baseballEndTitle)+'</h1>'
-        +'<p class="story">'+(isSnow?x.snowEnd:center?center.endText:x.baseballEnd)+'</p>'
+      html='<p class="place">'+(center?center.place:x.baseballPlace)+'</p>'
+        +'<h1>'+(center?center.endTitle:x.baseballEndTitle)+'</h1>'
+        +'<p class="story">'+(center?center.endText:x.baseballEnd)+'</p>'
         /* The community-center ending is where the help /
            center finder belongs: right here, under the story
            text and above Back / Play again, the same next-story
@@ -13706,9 +13798,8 @@ function renderExtraStory(scroll,silentNarration){
         +(isCenter?window.__tigerCounselHTML(lang,langContinent,"center"):"")
         +(extraStory.id==="ngo"
           ?window.__tigerCounselHTML(lang,langContinent,true):"")
-        +(isSnow?sceneActionsHTML("extraPrev",x.otherBaseball,"extraOther",false)
-          :sceneActionsHTML("extraPrev",(center?center.again:x.again),
-          "extraAgain",false));
+        +sceneActionsHTML("extraPrev",(center?center.again:x.again),
+          "extraAgain",false);
     }
   }
   panelEl.innerHTML=html;
@@ -13761,8 +13852,16 @@ function renderExtraStory(scroll,silentNarration){
   if(other) other.addEventListener("click",function(){
     if(extraStory.id==="baseball"){
       stopSpeech();
-      panelEl.innerHTML = window.__tigerCounselHTML(lang,langContinent,true);
+      /* Next scene: the NGO list replaces this screen
+         (the counsel toggle hides everything around it);
+         the story screen itself stays in place underneath
+         so Back returns to the baseball ending. */
       var ngoToggle = panelEl.querySelector('[data-help-toggle="help"]');
+      if(!ngoToggle){
+        panelEl.insertAdjacentHTML("beforeend",
+          window.__tigerCounselHTML(lang,langContinent,true));
+        ngoToggle = panelEl.querySelector('[data-help-toggle="help"]');
+      }
       if(ngoToggle) ngoToggle.click();
     }else{startExtraStory("baseball");}
   });
@@ -14591,14 +14690,14 @@ var document=env.document, window=env.window, location=env.location, history=env
     var narrator = document.getElementById("narrator");
     var narr = {ja:1,en:1,zh:1,yue:1,ko:1,es:1,vi:1,th:1,id:1,ar:1,bn:1,nl:1,fr:1,de:1,he:1,hi:1,it:1,ms:1,mr:1,pl:1,pt:1,tl:1,ta:1,te:1,tr:1};
     if(!narr[lang]){ return; }
-    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229c.opus":"-20261228.opus");
-    var clip0Bases = {"ja-f":4585134,"ja-m":4537630,"en-f":4400660,"en-m":4270430,"zh-f":1722972,"zh-m":1704829,"yue-f":1662416,"yue-m":1630074,"ko-f":4185637,"ko-m":4117999,"es-f":1861737,"es-m":1835719,"vi-f":1674133,"vi-m":1651224,"th-f":1693770,"th-m":1700442,"id-f":1868686,"id-m":1862574,"ar-f":1912298,"ar-m":1883434,"bn-f":1812919,"bn-m":1814250,"nl-f":1777968,"nl-m":1771663,"fr-f":1840921,"fr-m":1839043,"de-f":1886136,"de-m":1893298,"he-f":1709201,"he-m":1706845,"hi-f":1918487,"hi-m":1872629,"it-f":1936079,"it-m":1927314,"ms-f":1979612,"ms-m":1985469,"mr-f":1847464,"mr-m":1911779,"pl-f":1778850,"pl-m":1771982,"pt-f":1948413,"pt-m":1933994,"tl-f":2198731,"tl-m":2221034,"ta-f":2029798,"ta-m":2014085,"te-f":1992860,"te-m":1986824,"tr-f":1764082,"tr-m":1770970};
-    var clip0Lengths = {"ja-f":123849,"ja-m":118737,"en-f":108908,"en-m":107791,"zh-f":76634,"zh-m":75113,"yue-f":76778,"yue-m":83406,"ko-f":104765,"ko-m":104512,"es-f":83996,"es-m":84587,"vi-f":68455,"vi-m":70639,"th-f":71037,"th-m":69364,"id-f":95907,"id-m":95167,"ar-f":95212,"ar-m":93544,"bn-f":81587,"bn-m":78707,"nl-f":83243,"nl-m":85050,"fr-f":74933,"fr-m":75814,"de-f":84355,"de-m":84723,"he-f":74879,"he-m":79334,"hi-f":81972,"hi-m":79263,"it-f":87077,"it-m":87240,"ms-f":87055,"ms-m":87654,"mr-f":82126,"mr-m":80797,"pl-f":85257,"pl-m":82564,"pt-f":88145,"pt-m":85626,"tl-f":99797,"tl-m":100020,"ta-f":90233,"ta-m":92931,"te-f":83089,"te-m":84020,"tr-f":80206,"tr-m":79558};
+    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229d.opus":"-20261228.opus");
+    var clip0Bases = {"ja-f":3330598,"ja-m":3547909,"en-f":3596669,"en-m":3574423,"zh-f":1722972,"zh-m":1704829,"yue-f":1662416,"yue-m":1630074,"ko-f":3464135,"ko-m":3301351,"es-f":1861737,"es-m":1835719,"vi-f":1674133,"vi-m":1651224,"th-f":1693770,"th-m":1700442,"id-f":1868686,"id-m":1862574,"ar-f":1912298,"ar-m":1883434,"bn-f":1812919,"bn-m":1814250,"nl-f":1777968,"nl-m":1771663,"fr-f":1840921,"fr-m":1839043,"de-f":1886136,"de-m":1893298,"he-f":1709201,"he-m":1706845,"hi-f":1918487,"hi-m":1872629,"it-f":1936079,"it-m":1927314,"ms-f":1979612,"ms-m":1985469,"mr-f":1847464,"mr-m":1911779,"pl-f":1778850,"pl-m":1771982,"pt-f":1948413,"pt-m":1933994,"tl-f":2198731,"tl-m":2221034,"ta-f":2029798,"ta-m":2014085,"te-f":1992860,"te-m":1986824,"tr-f":1764082,"tr-m":1770970};
+    var clip0Lengths = {"ja-f":46169,"ja-m":45531,"en-f":43286,"en-m":40965,"zh-f":76634,"zh-m":75113,"yue-f":76778,"yue-m":83406,"ko-f":43705,"ko-m":43860,"es-f":83996,"es-m":84587,"vi-f":68455,"vi-m":70639,"th-f":71037,"th-m":69364,"id-f":95907,"id-m":95167,"ar-f":95212,"ar-m":93544,"bn-f":81587,"bn-m":78707,"nl-f":83243,"nl-m":85050,"fr-f":74933,"fr-m":75814,"de-f":84355,"de-m":84723,"he-f":74879,"he-m":79334,"hi-f":81972,"hi-m":79263,"it-f":87077,"it-m":87240,"ms-f":87055,"ms-m":87654,"mr-f":82126,"mr-m":80797,"pl-f":85257,"pl-m":82564,"pt-f":88145,"pt-m":85626,"tl-f":99797,"tl-m":100020,"ta-f":90233,"ta-m":92931,"te-f":83089,"te-m":84020,"tr-f":80206,"tr-m":79558};
     var clip0Length = clip0Lengths[lang + "-" + voice] || 0;
     var clip0Base = clip0Bases[lang + "-" + voice] || 0;
     try{ narrator.fetchPriority = "high"; }catch(e){}
     
-    try{ narrator.defaultPlaybackRate = /20261229c/.test(narrator.src||"")?1:1.12; narrator.playbackRate = narrator.defaultPlaybackRate; }catch(e){}
+    try{ narrator.dataset.tigerRate = String((lang==="en"||lang==="ko"||lang==="ja")?1:1.12); narrator.defaultPlaybackRate = parseFloat(narrator.dataset.tigerRate); narrator.playbackRate = narrator.defaultPlaybackRate; }catch(e){}
     narrator.dataset.current = src + "#ep2-0";
     
     narrator.dataset.early = "waiting";
@@ -15967,7 +16066,7 @@ function hubLink(cls){
   return '<a class="hub-btn '+cls+'" href="'+hubHref()+'">'+paw+'<span>'+esc(OTHER_GAME[state.lang])+'</span></a>';
 }
 
-var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229c.mp3":"-hub-20261228b.mp3";
+var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229d.mp3":"-hub-20261228b.mp3";
 var warmedHub = {};
 var warmHubTimer = null;
 function prefetchQuiet(){}
@@ -16039,8 +16138,8 @@ function bindOnce(el, handler){
 
 
 
-var AUDIO_CLIP_LENGTHS = {"ja":{"f":[123849,119458,35412,37279,32980,63543,28760,24004,25317,77661,49206,60900,62109,58388,21867,24046,19980,0,0,0,0,74936,29499,32269,30656,131809,53069,40842,60106,0,0,0,0,0,0,0,0,78029,38480,31223,38070,118595,45315,48733,53102,111570,36980,30520,36107,0,3604],"m":[118737,122681,33178,36535,34563,60736,27824,23234,24782,72273,44911,60275,54274,58986,21316,21809,19799,0,0,0,0,71526,30592,29566,31729,126642,55570,42845,59122,0,0,0,0,0,0,0,0,79421,34556,30405,36479,120226,44374,48750,48121,117514,36656,31476,35446,0,4091]},"en":{"f":[108908,129983,37280,39458,27503,56603,28979,22168,25504,75636,40902,53796,57483,56735,18702,19813,21506,0,0,0,0,73594,29787,28887,29894,127192,39972,32677,47289,0,0,0,0,0,0,0,0,87295,38215,31095,31990,111782,46988,47828,49919,95710,35987,32311,36877,0,3177],"m":[107791,124694,35420,39321,27670,56933,28851,22575,25537,73430,41159,55140,56586,53140,19855,18760,22258,0,0,0,0,72408,32983,28756,32957,120817,40562,35752,47886,0,0,0,0,0,0,0,0,86140,38149,32891,33100,113778,43775,47238,50755,93740,34306,31336,38962,0,3121]},"zh":{"f":[76634,81977,21781,19114,21383,38721,18433,16826,14060,49468,30581,38125,41612,40365,11834,16451,17174,0,0,0,0,47763,20095,17666,24931,79832,29747,22217,30529,0,0,0,0,0,0,0,0,48776,23296,20189,23217,72504,26898,30576,33099,56266,22031,19152,22615,0,4917],"m":[75113,81879,22061,18988,19974,36336,17982,14867,14961,49291,29347,39728,43276,40430,11603,16775,15571,0,0,0,0,47737,19768,18017,22743,79548,29710,21881,29293,0,0,0,0,0,0,0,0,46276,24222,20856,22350,71113,26544,33399,32256,55829,23424,20278,22048,0,4469]},"yue":{"f":[76778,85721,23249,19404,21390,38456,20172,17164,15788,50969,30406,43706,45627,44816,13233,17455,13780,0,0,0,0,47497,20587,18134,23501,97035,39155,31036,40566,0,0,0,0,0,0,0,0,54864,27209,22097,20985,86768,35084,36798,35278,76484,26176,22317,26597,0,4700],"m":[83406,90947,21110,19417,19591,43328,19314,17225,15586,47756,30422,40196,39116,44497,13487,17452,16522,0,0,0,0,47691,20535,20609,23958,100065,38983,31304,40650,0,0,0,0,0,0,0,0,54343,26412,22714,21140,83496,33795,36122,37539,77770,25200,22797,24715,0,5200]},"ko":{"f":[104765,110580,30819,33398,33951,54305,25278,22064,24071,68165,45691,54333,56005,54720,19161,24834,21585,0,0,0,0,61030,28225,28472,28578,126367,47618,41510,53363,0,0,0,0,0,0,0,0,65278,33532,28743,31312,101441,43086,43148,43288,98321,32332,28847,35222,0,3466],"m":[104512,105692,30886,34483,32505,53246,25608,22820,24752,72776,44078,57529,55784,50860,19121,22267,22846,0,0,0,0,59894,28696,28648,28701,118207,45561,43719,51328,0,0,0,0,0,0,0,0,64590,34024,28637,32070,104281,43095,44485,42856,94020,34003,28129,33311,0,3379]},"es":{"f":[83996,93970,27393,27949,20432,44052,18874,16365,16333,56169,32114,44013,49254,41137,11671,18069,18187,0,0,0,0,52851,22781,22949,25343,88077,32007,26959,38554,0,0,0,0,0,0,0,0,64672,29178,22302,26324,85766,34042,35401,36944,67617,24878,22495,25596,0,2793],"m":[84587,96021,26450,26984,21469,43151,19140,16764,17535,55630,32218,42860,49683,40738,12918,18824,18053,0,0,0,0,49390,23138,22947,25813,88284,32301,24857,39506,0,0,0,0,0,0,0,0,65829,29446,21558,26397,81952,32239,35392,36770,71649,25279,23494,24504,0,2815]},"vi":{"f":[68455,68288,21113,21196,16950,38520,16789,14172,17167,47666,26701,40018,40451,36272,12627,14447,14556,0,0,0,0,45597,21206,19094,22085,72029,25756,22504,31390,0,0,0,0,0,0,0,0,58837,25240,21856,21821,71597,24193,30473,31484,59265,19903,16119,24460,0,2753],"m":[70639,95701,23469,22594,18233,36161,16610,14244,18039,47656,28790,37897,39564,34858,12531,14913,15086,0,0,0,0,43973,20777,20446,21738,76576,26647,21982,29326,0,0,0,0,0,0,0,0,54082,25399,22542,22988,70019,25513,31548,31359,58661,21379,16711,23031,0,2819]},"th":{"f":[71037,64377,22257,21986,17603,38078,17181,16807,17822,50074,31084,48120,47179,36794,14410,16631,14367,0,0,0,0,41202,20364,19281,19826,73199,24231,24902,29306,0,0,0,0,0,0,0,0,49107,24676,22530,22756,69159,27678,30581,32067,61060,20959,18553,23708,0,2203],"m":[69364,90646,22434,23207,17829,36895,17356,16699,17138,51426,30993,48023,48527,36215,16005,16643,15955,0,0,0,0,40119,20376,20668,20759,73462,27101,24785,30287,0,0,0,0,0,0,0,0,53008,24533,22364,22781,68115,26276,29251,29474,58839,23210,18504,24582,0,2258]},"id":{"f":[95907,88684,23309,26737,22009,44617,23182,18295,21634,61690,36436,44734,49523,45840,15591,15422,17441,0,0,0,0,58039,26444,25398,24986,86892,29821,24567,35344,0,0,0,0,0,0,0,0,62214,26015,24478,24695,82455,31456,34210,37342,76027,22591,25712,28220,0,4738],"m":[95167,93066,23332,25621,21965,41374,22540,18171,21078,60046,34601,44844,48415,48992,14991,15011,17844,0,0,0,0,58792,26092,24992,28219,86012,29117,24715,34683,0,0,0,0,0,0,0,0,62314,27530,24833,26132,82580,32267,33765,36811,71331,23641,24315,29995,0,4329]},"ar":{"f":[95212,103864,30674,29790,24447,48862,19507,17602,17514,64256,34909,45345,51612,46090,14246,17939,17311,0,0,0,0,51290,22048,28913,25609,102418,42073,35712,48798,0,0,0,0,0,0,0,0,63544,29858,24142,28649,102505,42444,42690,41768,88354,27925,26677,29805,0,3452],"m":[93544,103329,26393,27578,23737,48829,20002,17810,17642,59553,33827,45151,49451,44433,15475,17979,16780,0,0,0,0,56265,22020,28293,25128,101545,41265,34822,48822,0,0,0,0,0,0,0,0,60429,29045,24607,27606,103722,41175,44216,42132,85587,26918,26846,30358,0,3709]},"bn":{"f":[81587,85874,25677,28510,19794,40909,17847,16233,16211,50064,32762,42592,45612,37218,12291,15507,13550,0,0,0,0,41439,18685,19050,16419,95231,39497,39525,45479,0,0,0,0,0,0,0,0,61125,27662,20105,23574,82581,37342,38551,36196,75490,27717,24296,26753,0,2687],"m":[78707,85569,24260,28381,21371,38581,18108,16505,16083,49881,31987,43022,43261,36206,12264,15329,14534,0,0,0,0,41462,19343,19322,16873,93050,42105,39233,43929,0,0,0,0,0,0,0,0,59574,28814,20115,22331,74212,34765,38033,33994,72935,27356,24638,26792,0,2570]},"nl":{"f":[83243,83621,21621,27467,21129,37221,17371,16767,17261,54392,31368,45453,45044,35882,12179,14363,15363,0,0,0,0,48884,21364,18486,20792,86587,29031,24406,35817,0,0,0,0,0,0,0,0,64426,27372,21458,23903,79800,32769,33910,34862,68125,25432,25065,26636,0,3449],"m":[85050,80527,23113,27137,21532,35725,16012,17161,17397,53164,31126,43237,45130,36445,12772,15705,16870,0,0,0,0,45865,19923,20445,21196,85437,29305,23165,38315,0,0,0,0,0,0,0,0,65218,26566,21522,25357,79391,32474,34003,34276,71814,23645,23743,28237,0,3517]},"fr":{"f":[74933,83575,22364,26833,21891,40267,18900,15812,15879,58178,33515,45553,45328,39135,12684,17132,17206,0,0,0,0,49763,20366,21081,23576,81657,29593,25976,38370,0,0,0,0,0,0,0,0,62452,26765,23553,26064,88446,33011,35309,37112,66101,25052,22593,24868,0,2530],"m":[75814,87804,22677,24392,22284,37639,19876,14810,17406,54643,33152,45709,46211,38423,13099,16261,16747,0,0,0,0,51028,20702,20483,22894,82386,29949,24406,35718,0,0,0,0,0,0,0,0,60004,26539,22303,24507,78578,31578,33788,35034,70935,26407,22855,25505,0,2508]},"de":{"f":[84355,86391,23863,29708,20033,42304,21042,5933,17136,60416,34627,48015,43857,41482,13984,14501,17041,0,0,0,0,52757,22117,19860,21012,87527,30144,25438,39186,0,0,0,0,0,0,0,0,66168,26500,22628,24826,82849,33424,33704,32792,73459,25611,24834,27702,0,2389],"m":[84723,81319,24703,27687,20320,44297,21297,6086,17606,58625,34533,49352,47258,40450,13942,14562,17050,0,0,0,0,48878,22265,19544,21247,87660,33291,27008,38913,0,0,0,0,0,0,0,0,62892,28539,22713,26722,82530,36410,34552,33625,74131,25715,25377,29167,0,2496]},"he":{"f":[74879,83560,11736,24081,20338,39652,19951,16457,15511,53343,32880,45957,43599,40723,13332,15335,16125,0,0,0,0,45335,19015,17166,18600,88399,33226,30874,39673,0,0,0,0,0,0,0,0,53517,25717,22041,22508,79745,31174,32910,36417,72388,24602,23713,28779,0,4400],"m":[79334,80140,12522,24459,21919,40885,20031,15820,17866,52317,33056,46163,43461,39244,15011,15188,16174,0,0,0,0,45014,19808,18311,19058,89018,37086,30757,39627,0,0,0,0,0,0,0,0,52094,27286,22058,22601,76570,31770,31597,33930,70375,24984,24186,27689,0,2652]},"hi":{"f":[81972,94695,26585,29183,24251,45913,23433,19208,17663,54754,34537,45088,50040,37100,13089,16685,14609,0,0,0,0,51405,19786,18541,20976,105756,37756,35019,52041,0,0,0,0,0,0,0,0,69058,31352,23704,25310,91502,41945,38147,38749,83844,25614,29046,30158,0,2352],"m":[79263,82166,25795,27624,23935,42161,21122,18886,18718,55707,31506,44481,47301,38349,13590,15445,14774,0,0,0,0,48853,19733,19667,20958,99537,36233,35732,47786,0,0,0,0,0,0,0,0,63590,32105,22730,24682,87761,38997,38746,37695,80865,25829,29281,30110,0,2401]},"it":{"f":[87077,81329,24620,30524,22739,43661,20095,16128,16942,63108,33057,44688,49647,41154,12775,18875,18077,0,0,0,0,49281,21955,21988,20796,87365,31391,26343,40779,0,0,0,0,0,0,0,0,66346,29726,22693,24782,89781,32645,38066,37733,74379,27454,25962,26576,0,2815],"m":[87240,81475,25757,31645,22831,42672,22246,17152,17609,61097,31460,44967,47038,41128,12794,19089,18506,0,0,0,0,48297,21216,23862,21423,88519,32598,26654,42599,0,0,0,0,0,0,0,0,63616,28977,24329,25337,86794,32834,38297,36635,75584,26908,25404,27365,0,3000]},"ms":{"f":[87055,79783,24595,30119,21309,39871,21795,18022,19773,61143,35637,46848,52281,44583,14706,16226,17211,0,0,0,0,57217,24895,20972,23048,90868,30131,24893,34432,0,0,0,0,0,0,0,0,61515,26891,24365,25981,82645,32069,36254,37077,73529,23841,24872,29537,0,4001],"m":[87654,88040,24620,28937,23048,41338,20943,20419,22054,61742,33751,48621,49562,44474,13943,15738,17150,0,0,0,0,59143,23990,20898,24122,87099,30338,25051,34866,0,0,0,0,0,0,0,0,65159,27308,24502,25703,85621,32878,35878,39367,72335,24675,25241,29857,0,4136]},"mr":{"f":[82126,91853,26689,28775,24721,41409,22542,16512,19064,52679,33443,43906,50487,36711,13054,14853,13051,0,0,0,0,44282,18281,17524,18860,94033,39523,30701,45767,0,0,0,0,0,0,0,0,60560,29329,21925,24329,83435,35350,36591,36231,78016,29965,28764,27520,0,2528],"m":[80797,93166,24535,27711,24779,41484,24127,15343,18459,51069,32542,42701,48368,37278,14038,15317,14646,0,0,0,0,42833,20126,16798,19282,93701,35350,31012,45877,0,0,0,0,0,0,0,0,60580,29435,20067,23963,81171,34900,36494,35537,77679,28621,27603,28983,0,2814]},"pl":{"f":[85257,69464,24021,27193,23165,38919,17918,12879,18728,59485,31472,44592,47184,41270,13160,16723,18301,0,0,0,0,46616,22777,19653,22961,83075,27660,27517,35276,0,0,0,0,0,0,0,0,63816,25138,23029,26730,77703,33293,33239,32056,69688,25824,22382,26223,0,2549],"m":[82564,80775,24934,29780,22907,39560,17423,12523,18557,59026,32711,46920,45752,37947,14906,17085,18064,0,0,0,0,45066,22385,19661,23176,82608,26742,27026,35658,0,0,0,0,0,0,0,0,64892,26447,24494,25249,74481,31861,32935,34402,67459,27103,23134,27922,0,2489]},"pt":{"f":[88145,79510,24461,30141,25680,41614,20711,19082,16859,58180,32394,48046,50337,41208,12919,18464,16969,0,0,0,0,49701,20075,20203,17916,88680,32334,26231,36290,0,0,0,0,0,0,0,0,65839,29634,22703,25549,87310,32158,33174,36526,74548,26967,22343,27270,0,2691],"m":[85626,88414,24625,30360,27774,44264,20952,17794,17223,58516,33986,46580,48423,41783,13380,18343,16679,0,0,0,0,50460,20314,20058,20257,94892,33250,26628,35982,0,0,0,0,0,0,0,0,67611,30343,24235,26210,81414,33018,32448,36563,73328,26129,22890,27492,0,3136]},"tl":{"f":[99797,100005,26056,40022,28053,41829,27336,21676,22918,63643,35333,49643,48842,48203,18904,19560,21509,0,0,0,0,55932,22398,21554,23122,105677,41421,37162,47951,0,0,0,0,0,0,0,0,63295,34012,24472,25330,91498,43081,40127,43402,93750,32619,35111,32880,0,2737],"m":[100020,108401,26619,39836,30596,45286,27514,20095,24937,66660,34147,49487,48059,49484,19075,19117,20794,0,0,0,0,56731,21327,22082,23164,110929,41050,35410,47609,0,0,0,0,0,0,0,0,66390,34363,24774,26299,95001,40195,38621,43618,93117,32109,33017,35557,0,2773]},"ta":{"f":[90233,91427,26352,36026,22776,48220,19410,16580,17879,63644,34022,47223,52000,41451,16076,19419,15289,0,0,0,0,48836,20763,19322,20547,98951,37742,35016,47266,0,0,0,0,0,0,0,0,64053,29964,25097,26097,94647,38809,42053,39308,90961,33249,24451,27770,0,2466],"m":[92931,89963,26301,34390,24628,46359,21837,15620,19068,61532,34042,44879,49465,41238,16022,18436,15549,0,0,0,0,52412,22027,20957,20596,95924,37413,34891,45270,0,0,0,0,0,0,0,0,66234,30195,26822,25003,90238,35407,42729,37933,87748,31714,25313,27705,0,2275]},"te":{"f":[83089,106377,25691,30502,21743,47251,21761,18951,19270,62354,34207,47453,47528,45420,15684,18018,14105,0,0,0,0,54896,20324,19633,21548,97701,37413,30873,48419,0,0,0,0,0,0,0,0,59028,30288,25585,24257,86906,38015,43748,38353,89294,30079,28300,32118,0,2315],"m":[84020,94716,24928,30899,22036,46779,21089,19112,20706,60601,32611,47463,48916,41933,15521,19081,14486,0,0,0,0,50459,20522,20058,20434,99348,36749,29409,47292,0,0,0,0,0,0,0,0,64052,31793,26405,24309,90331,37365,40556,37248,79811,29419,30183,30051,0,2333]},"tr":{"f":[80206,84730,23960,29281,22999,39140,17814,17913,16787,52491,32998,41146,46860,41158,14781,14121,14500,0,0,0,0,46752,18939,18761,20246,84760,36558,31967,39573,0,0,0,0,0,0,0,0,56056,25195,22338,24913,80674,35891,33395,33892,72859,23473,24485,29216,0,2430],"m":[79558,81492,25032,27730,22908,37955,19180,17877,18884,51208,32363,39380,46874,38589,14618,14271,14458,0,0,0,0,45467,18033,19273,20428,83624,35178,32000,37602,0,0,0,0,0,0,0,0,56101,25558,21821,24479,80896,32384,33765,34249,75112,23630,24424,31893,0,2483]}};
-var CLIP_ORDER = [0, 50, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 26, 27, 28, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48];
+var AUDIO_CLIP_LENGTHS = {"ja":{"f":[46169,152114,41158,49130,43160,101930,36786,31556,34578,78659,59493,78986,75141,95810,29110,35472,30446,92888,43927,44156,39761,103645,56842,52375,54977,171591,61203,53098,67178,90264,29007,32668,27505,100867,49441,49812,64073,98561,42659,32250,41333,157231,56122,59088,61612,128635,69170,55932,61898,206648,3230],"m":[45531,177489,45290,49443,47749,105267,40419,32646,36884,83604,67282,78600,76908,102034,32942,38132,32898,95216,45060,48109,43191,111157,59829,58402,57948,158766,65571,59375,74657,96312,32919,34020,27963,106829,53570,52044,72904,103922,44697,37220,44817,166459,61087,57437,65039,140670,73679,63887,67635,220607,3351]},"en":{"f":[43286,193655,48532,57306,40883,110426,40617,35089,40914,90850,63239,77878,81198,111509,32402,37384,37409,103022,42848,44487,36006,124954,59633,60945,61931,186607,59225,48078,70540,94536,28234,37729,33517,110403,55028,54737,74865,124355,48867,39353,41999,183012,61953,61692,70491,144539,66925,67317,72012,209933,3185],"m":[40965,183555,45169,58160,43209,104584,43602,35870,41802,86467,60573,78627,79047,112211,33111,39401,36961,101381,44974,45050,36073,125241,62750,58710,62400,178835,56831,50949,66683,93310,29550,35771,33270,108232,58863,53190,74564,121696,49265,39974,40422,173600,62151,61200,68366,150463,71732,69799,70673,201085,3188]},"zh":{"f":[76634,81977,21781,19114,21383,38721,18433,16826,14060,49468,30581,38125,41612,40365,11834,16451,17174,0,0,0,0,47763,20095,17666,24931,79832,29747,22217,30529,0,0,0,0,0,0,0,0,48776,23296,20189,23217,72504,26898,30576,33099,56266,22031,19152,22615,0,4917],"m":[75113,81879,22061,18988,19974,36336,17982,14867,14961,49291,29347,39728,43276,40430,11603,16775,15571,0,0,0,0,47737,19768,18017,22743,79548,29710,21881,29293,0,0,0,0,0,0,0,0,46276,24222,20856,22350,71113,26544,33399,32256,55829,23424,20278,22048,0,4469]},"yue":{"f":[76778,85721,23249,19404,21390,38456,20172,17164,15788,50969,30406,43706,45627,44816,13233,17455,13780,0,0,0,0,47497,20587,18134,23501,97035,39155,31036,40566,0,0,0,0,0,0,0,0,54864,27209,22097,20985,86768,35084,36798,35278,76484,26176,22317,26597,0,4700],"m":[83406,90947,21110,19417,19591,43328,19314,17225,15586,47756,30422,40196,39116,44497,13487,17452,16522,0,0,0,0,47691,20535,20609,23958,100065,38983,31304,40650,0,0,0,0,0,0,0,0,54343,26412,22714,21140,83496,33795,36122,37539,77770,25200,22797,24715,0,5200]},"ko":{"f":[43705,159125,43194,53441,48308,96409,37068,33244,36595,79849,65024,81068,77574,97335,33751,38244,36901,100854,48951,42132,40567,105348,56196,57155,58191,189821,62102,52838,73594,93188,34445,32676,31404,99553,50908,51486,66823,92883,47350,33672,38862,152562,59212,57333,60444,134537,61416,54727,63867,208732,3492],"m":[43860,150382,40926,47731,44954,86108,37563,32571,32471,76404,63308,72876,72104,90815,34551,36234,34592,93666,44319,37579,37305,103678,55664,54134,56455,164570,57977,53616,68010,91101,31896,33792,27416,97682,51181,51661,65650,95586,41740,33059,38130,154674,56787,55906,59675,135368,60076,55660,62110,205085,3487]},"es":{"f":[83996,93970,27393,27949,20432,44052,18874,16365,16333,56169,32114,44013,49254,41137,11671,18069,18187,0,0,0,0,52851,22781,22949,25343,88077,32007,26959,38554,0,0,0,0,0,0,0,0,64672,29178,22302,26324,85766,34042,35401,36944,67617,24878,22495,25596,0,2793],"m":[84587,96021,26450,26984,21469,43151,19140,16764,17535,55630,32218,42860,49683,40738,12918,18824,18053,0,0,0,0,49390,23138,22947,25813,88284,32301,24857,39506,0,0,0,0,0,0,0,0,65829,29446,21558,26397,81952,32239,35392,36770,71649,25279,23494,24504,0,2815]},"vi":{"f":[68455,68288,21113,21196,16950,38520,16789,14172,17167,47666,26701,40018,40451,36272,12627,14447,14556,0,0,0,0,45597,21206,19094,22085,72029,25756,22504,31390,0,0,0,0,0,0,0,0,58837,25240,21856,21821,71597,24193,30473,31484,59265,19903,16119,24460,0,2753],"m":[70639,95701,23469,22594,18233,36161,16610,14244,18039,47656,28790,37897,39564,34858,12531,14913,15086,0,0,0,0,43973,20777,20446,21738,76576,26647,21982,29326,0,0,0,0,0,0,0,0,54082,25399,22542,22988,70019,25513,31548,31359,58661,21379,16711,23031,0,2819]},"th":{"f":[71037,64377,22257,21986,17603,38078,17181,16807,17822,50074,31084,48120,47179,36794,14410,16631,14367,0,0,0,0,41202,20364,19281,19826,73199,24231,24902,29306,0,0,0,0,0,0,0,0,49107,24676,22530,22756,69159,27678,30581,32067,61060,20959,18553,23708,0,2203],"m":[69364,90646,22434,23207,17829,36895,17356,16699,17138,51426,30993,48023,48527,36215,16005,16643,15955,0,0,0,0,40119,20376,20668,20759,73462,27101,24785,30287,0,0,0,0,0,0,0,0,53008,24533,22364,22781,68115,26276,29251,29474,58839,23210,18504,24582,0,2258]},"id":{"f":[95907,88684,23309,26737,22009,44617,23182,18295,21634,61690,36436,44734,49523,45840,15591,15422,17441,0,0,0,0,58039,26444,25398,24986,86892,29821,24567,35344,0,0,0,0,0,0,0,0,62214,26015,24478,24695,82455,31456,34210,37342,76027,22591,25712,28220,0,4738],"m":[95167,93066,23332,25621,21965,41374,22540,18171,21078,60046,34601,44844,48415,48992,14991,15011,17844,0,0,0,0,58792,26092,24992,28219,86012,29117,24715,34683,0,0,0,0,0,0,0,0,62314,27530,24833,26132,82580,32267,33765,36811,71331,23641,24315,29995,0,4329]},"ar":{"f":[95212,103864,30674,29790,24447,48862,19507,17602,17514,64256,34909,45345,51612,46090,14246,17939,17311,0,0,0,0,51290,22048,28913,25609,102418,42073,35712,48798,0,0,0,0,0,0,0,0,63544,29858,24142,28649,102505,42444,42690,41768,88354,27925,26677,29805,0,3452],"m":[93544,103329,26393,27578,23737,48829,20002,17810,17642,59553,33827,45151,49451,44433,15475,17979,16780,0,0,0,0,56265,22020,28293,25128,101545,41265,34822,48822,0,0,0,0,0,0,0,0,60429,29045,24607,27606,103722,41175,44216,42132,85587,26918,26846,30358,0,3709]},"bn":{"f":[81587,85874,25677,28510,19794,40909,17847,16233,16211,50064,32762,42592,45612,37218,12291,15507,13550,0,0,0,0,41439,18685,19050,16419,95231,39497,39525,45479,0,0,0,0,0,0,0,0,61125,27662,20105,23574,82581,37342,38551,36196,75490,27717,24296,26753,0,2687],"m":[78707,85569,24260,28381,21371,38581,18108,16505,16083,49881,31987,43022,43261,36206,12264,15329,14534,0,0,0,0,41462,19343,19322,16873,93050,42105,39233,43929,0,0,0,0,0,0,0,0,59574,28814,20115,22331,74212,34765,38033,33994,72935,27356,24638,26792,0,2570]},"nl":{"f":[83243,83621,21621,27467,21129,37221,17371,16767,17261,54392,31368,45453,45044,35882,12179,14363,15363,0,0,0,0,48884,21364,18486,20792,86587,29031,24406,35817,0,0,0,0,0,0,0,0,64426,27372,21458,23903,79800,32769,33910,34862,68125,25432,25065,26636,0,3449],"m":[85050,80527,23113,27137,21532,35725,16012,17161,17397,53164,31126,43237,45130,36445,12772,15705,16870,0,0,0,0,45865,19923,20445,21196,85437,29305,23165,38315,0,0,0,0,0,0,0,0,65218,26566,21522,25357,79391,32474,34003,34276,71814,23645,23743,28237,0,3517]},"fr":{"f":[74933,83575,22364,26833,21891,40267,18900,15812,15879,58178,33515,45553,45328,39135,12684,17132,17206,0,0,0,0,49763,20366,21081,23576,81657,29593,25976,38370,0,0,0,0,0,0,0,0,62452,26765,23553,26064,88446,33011,35309,37112,66101,25052,22593,24868,0,2530],"m":[75814,87804,22677,24392,22284,37639,19876,14810,17406,54643,33152,45709,46211,38423,13099,16261,16747,0,0,0,0,51028,20702,20483,22894,82386,29949,24406,35718,0,0,0,0,0,0,0,0,60004,26539,22303,24507,78578,31578,33788,35034,70935,26407,22855,25505,0,2508]},"de":{"f":[84355,86391,23863,29708,20033,42304,21042,5933,17136,60416,34627,48015,43857,41482,13984,14501,17041,0,0,0,0,52757,22117,19860,21012,87527,30144,25438,39186,0,0,0,0,0,0,0,0,66168,26500,22628,24826,82849,33424,33704,32792,73459,25611,24834,27702,0,2389],"m":[84723,81319,24703,27687,20320,44297,21297,6086,17606,58625,34533,49352,47258,40450,13942,14562,17050,0,0,0,0,48878,22265,19544,21247,87660,33291,27008,38913,0,0,0,0,0,0,0,0,62892,28539,22713,26722,82530,36410,34552,33625,74131,25715,25377,29167,0,2496]},"he":{"f":[74879,83560,11736,24081,20338,39652,19951,16457,15511,53343,32880,45957,43599,40723,13332,15335,16125,0,0,0,0,45335,19015,17166,18600,88399,33226,30874,39673,0,0,0,0,0,0,0,0,53517,25717,22041,22508,79745,31174,32910,36417,72388,24602,23713,28779,0,4400],"m":[79334,80140,12522,24459,21919,40885,20031,15820,17866,52317,33056,46163,43461,39244,15011,15188,16174,0,0,0,0,45014,19808,18311,19058,89018,37086,30757,39627,0,0,0,0,0,0,0,0,52094,27286,22058,22601,76570,31770,31597,33930,70375,24984,24186,27689,0,2652]},"hi":{"f":[81972,94695,26585,29183,24251,45913,23433,19208,17663,54754,34537,45088,50040,37100,13089,16685,14609,0,0,0,0,51405,19786,18541,20976,105756,37756,35019,52041,0,0,0,0,0,0,0,0,69058,31352,23704,25310,91502,41945,38147,38749,83844,25614,29046,30158,0,2352],"m":[79263,82166,25795,27624,23935,42161,21122,18886,18718,55707,31506,44481,47301,38349,13590,15445,14774,0,0,0,0,48853,19733,19667,20958,99537,36233,35732,47786,0,0,0,0,0,0,0,0,63590,32105,22730,24682,87761,38997,38746,37695,80865,25829,29281,30110,0,2401]},"it":{"f":[87077,81329,24620,30524,22739,43661,20095,16128,16942,63108,33057,44688,49647,41154,12775,18875,18077,0,0,0,0,49281,21955,21988,20796,87365,31391,26343,40779,0,0,0,0,0,0,0,0,66346,29726,22693,24782,89781,32645,38066,37733,74379,27454,25962,26576,0,2815],"m":[87240,81475,25757,31645,22831,42672,22246,17152,17609,61097,31460,44967,47038,41128,12794,19089,18506,0,0,0,0,48297,21216,23862,21423,88519,32598,26654,42599,0,0,0,0,0,0,0,0,63616,28977,24329,25337,86794,32834,38297,36635,75584,26908,25404,27365,0,3000]},"ms":{"f":[87055,79783,24595,30119,21309,39871,21795,18022,19773,61143,35637,46848,52281,44583,14706,16226,17211,0,0,0,0,57217,24895,20972,23048,90868,30131,24893,34432,0,0,0,0,0,0,0,0,61515,26891,24365,25981,82645,32069,36254,37077,73529,23841,24872,29537,0,4001],"m":[87654,88040,24620,28937,23048,41338,20943,20419,22054,61742,33751,48621,49562,44474,13943,15738,17150,0,0,0,0,59143,23990,20898,24122,87099,30338,25051,34866,0,0,0,0,0,0,0,0,65159,27308,24502,25703,85621,32878,35878,39367,72335,24675,25241,29857,0,4136]},"mr":{"f":[82126,91853,26689,28775,24721,41409,22542,16512,19064,52679,33443,43906,50487,36711,13054,14853,13051,0,0,0,0,44282,18281,17524,18860,94033,39523,30701,45767,0,0,0,0,0,0,0,0,60560,29329,21925,24329,83435,35350,36591,36231,78016,29965,28764,27520,0,2528],"m":[80797,93166,24535,27711,24779,41484,24127,15343,18459,51069,32542,42701,48368,37278,14038,15317,14646,0,0,0,0,42833,20126,16798,19282,93701,35350,31012,45877,0,0,0,0,0,0,0,0,60580,29435,20067,23963,81171,34900,36494,35537,77679,28621,27603,28983,0,2814]},"pl":{"f":[85257,69464,24021,27193,23165,38919,17918,12879,18728,59485,31472,44592,47184,41270,13160,16723,18301,0,0,0,0,46616,22777,19653,22961,83075,27660,27517,35276,0,0,0,0,0,0,0,0,63816,25138,23029,26730,77703,33293,33239,32056,69688,25824,22382,26223,0,2549],"m":[82564,80775,24934,29780,22907,39560,17423,12523,18557,59026,32711,46920,45752,37947,14906,17085,18064,0,0,0,0,45066,22385,19661,23176,82608,26742,27026,35658,0,0,0,0,0,0,0,0,64892,26447,24494,25249,74481,31861,32935,34402,67459,27103,23134,27922,0,2489]},"pt":{"f":[88145,79510,24461,30141,25680,41614,20711,19082,16859,58180,32394,48046,50337,41208,12919,18464,16969,0,0,0,0,49701,20075,20203,17916,88680,32334,26231,36290,0,0,0,0,0,0,0,0,65839,29634,22703,25549,87310,32158,33174,36526,74548,26967,22343,27270,0,2691],"m":[85626,88414,24625,30360,27774,44264,20952,17794,17223,58516,33986,46580,48423,41783,13380,18343,16679,0,0,0,0,50460,20314,20058,20257,94892,33250,26628,35982,0,0,0,0,0,0,0,0,67611,30343,24235,26210,81414,33018,32448,36563,73328,26129,22890,27492,0,3136]},"tl":{"f":[99797,100005,26056,40022,28053,41829,27336,21676,22918,63643,35333,49643,48842,48203,18904,19560,21509,0,0,0,0,55932,22398,21554,23122,105677,41421,37162,47951,0,0,0,0,0,0,0,0,63295,34012,24472,25330,91498,43081,40127,43402,93750,32619,35111,32880,0,2737],"m":[100020,108401,26619,39836,30596,45286,27514,20095,24937,66660,34147,49487,48059,49484,19075,19117,20794,0,0,0,0,56731,21327,22082,23164,110929,41050,35410,47609,0,0,0,0,0,0,0,0,66390,34363,24774,26299,95001,40195,38621,43618,93117,32109,33017,35557,0,2773]},"ta":{"f":[90233,91427,26352,36026,22776,48220,19410,16580,17879,63644,34022,47223,52000,41451,16076,19419,15289,0,0,0,0,48836,20763,19322,20547,98951,37742,35016,47266,0,0,0,0,0,0,0,0,64053,29964,25097,26097,94647,38809,42053,39308,90961,33249,24451,27770,0,2466],"m":[92931,89963,26301,34390,24628,46359,21837,15620,19068,61532,34042,44879,49465,41238,16022,18436,15549,0,0,0,0,52412,22027,20957,20596,95924,37413,34891,45270,0,0,0,0,0,0,0,0,66234,30195,26822,25003,90238,35407,42729,37933,87748,31714,25313,27705,0,2275]},"te":{"f":[83089,106377,25691,30502,21743,47251,21761,18951,19270,62354,34207,47453,47528,45420,15684,18018,14105,0,0,0,0,54896,20324,19633,21548,97701,37413,30873,48419,0,0,0,0,0,0,0,0,59028,30288,25585,24257,86906,38015,43748,38353,89294,30079,28300,32118,0,2315],"m":[84020,94716,24928,30899,22036,46779,21089,19112,20706,60601,32611,47463,48916,41933,15521,19081,14486,0,0,0,0,50459,20522,20058,20434,99348,36749,29409,47292,0,0,0,0,0,0,0,0,64052,31793,26405,24309,90331,37365,40556,37248,79811,29419,30183,30051,0,2333]},"tr":{"f":[80206,84730,23960,29281,22999,39140,17814,17913,16787,52491,32998,41146,46860,41158,14781,14121,14500,0,0,0,0,46752,18939,18761,20246,84760,36558,31967,39573,0,0,0,0,0,0,0,0,56056,25195,22338,24913,80674,35891,33395,33892,72859,23473,24485,29216,0,2430],"m":[79558,81492,25032,27730,22908,37955,19180,17877,18884,51208,32363,39380,46874,38589,14618,14271,14458,0,0,0,0,45467,18033,19273,20428,83624,35178,32000,37602,0,0,0,0,0,0,0,0,56101,25558,21821,24479,80896,32384,33765,34249,75112,23630,24424,31893,0,2483]}};
+var CLIP_ORDER = [0,50,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,21,22,23,24,25,26,27,28,37,38,39,40,41,42,43,44,45,46,47,48,17,18,19,20,29,30,31,32,33,34,35,36,49];
 /* 2026-12-28: the episode bundles were 9 kbps MP3, which is
    where the metallic machine sound came from (the hub guide
    had already been re-recorded at 64 kbps, so the hub sounded
@@ -16059,8 +16158,8 @@ function narrationIndex(){
 function bundlePart(idx){
   return (idx === 0 || idx === 50) ? 0 : idx <= 12 ? 1 : idx <= 24 ? 2 : idx <= 36 ? 3 : 4;
 }
-function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229c.opus":"-20261228.opus"); }
-var EPISODE_BASE = {"ja-f":1768287,"ja-m":1764713,"en-f":1718855,"en-m":1619942,"zh-f":1722972,"zh-m":1704829,"yue-f":1662416,"yue-m":1630074,"ko-f":1648358,"ko-m":1615647,"es-f":1861737,"es-m":1835719,"vi-f":1674133,"vi-m":1651224,"th-f":1693770,"th-m":1700442,"id-f":1868686,"id-m":1862574,"ar-f":1912298,"ar-m":1883434,"bn-f":1812919,"bn-m":1814250,"nl-f":1777968,"nl-m":1771663,"fr-f":1840921,"fr-m":1839043,"de-f":1886136,"de-m":1893298,"he-f":1709201,"he-m":1706845,"hi-f":1918487,"hi-m":1872629,"it-f":1936079,"it-m":1927314,"ms-f":1979612,"ms-m":1985469,"mr-f":1847464,"mr-m":1911779,"pl-f":1778850,"pl-m":1771982,"pt-f":1948413,"pt-m":1933994,"tl-f":2198731,"tl-m":2221034,"ta-f":2029798,"ta-m":2014085,"te-f":1992860,"te-m":1986824,"tr-f":1764082,"tr-m":1770970};
+function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229d.opus":"-20261228.opus"); }
+var EPISODE_BASE = {"ja-f":3330598,"ja-m":3547909,"en-f":3596669,"en-m":3574423,"zh-f":1722972,"zh-m":1704829,"yue-f":1662416,"yue-m":1630074,"ko-f":3464135,"ko-m":3301351,"es-f":1861737,"es-m":1835719,"vi-f":1674133,"vi-m":1651224,"th-f":1693770,"th-m":1700442,"id-f":1868686,"id-m":1862574,"ar-f":1912298,"ar-m":1883434,"bn-f":1812919,"bn-m":1814250,"nl-f":1777968,"nl-m":1771663,"fr-f":1840921,"fr-m":1839043,"de-f":1886136,"de-m":1893298,"he-f":1709201,"he-m":1706845,"hi-f":1918487,"hi-m":1872629,"it-f":1936079,"it-m":1927314,"ms-f":1979612,"ms-m":1985469,"mr-f":1847464,"mr-m":1911779,"pl-f":1778850,"pl-m":1771982,"pt-f":1948413,"pt-m":1933994,"tl-f":2198731,"tl-m":2221034,"ta-f":2029798,"ta-m":2014085,"te-f":1992860,"te-m":1986824,"tr-f":1764082,"tr-m":1770970};
 function narrationSrc(idx){ return bundleSrc(bundlePart(idx)); }
 var clipCache = {};
 function clipKey(idx, lang, voice){
@@ -16112,6 +16211,10 @@ function prefetchBundle(part, priority, lang, voice){
   });
 }
 var NARRATION_RATE = 1.12;
+function narrationRate(){
+  return (state.lang==="en"||state.lang==="ko"||state.lang==="ja")
+    ?1:NARRATION_RATE;
+}
 var narrationToken = 0;
 var narrationScheduleSeq = 0;
 var narrationTimer = null;
@@ -16241,12 +16344,12 @@ function armSegmentEnd(token){
       narrator.volume = Math.max(0, 1 - step / 5);
       if(step >= 5){ clearFade(); }
     }, 12);
-  }, Math.max(0, (remain - 0.06) * 1000 / NARRATION_RATE));
+  }, Math.max(0, (remain - 0.06) * 1000 / narrationRate()));
   narrationTimer = setTimeout(function(){
     if(token !== narrationToken || segmentEndAt == null){ return; }
     if(narrator.ended || narrator.currentTime >= endAt - 0.05){ finishSegment(); }
     else { armSegmentEnd(token); }
-  }, Math.max(400, remain * 1000 / NARRATION_RATE + 350));
+  }, Math.max(400, remain * 1000 / narrationRate() + 350));
 }
 function playSegment(idx, skip, token, done){
   if(token !== narrationToken || !state.soundOn){ return; }
@@ -16268,7 +16371,8 @@ function playSegment(idx, skip, token, done){
     clearFade();
     narrator.volume = 1;
     try{ narrator.preservesPitch = true; }catch(e){}
-    narrator.defaultPlaybackRate = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?1:NARRATION_RATE;
+    narrator.dataset.tigerRate = String(narrationRate());
+    narrator.defaultPlaybackRate = narrationRate();
     narrator.playbackRate = narrator.defaultPlaybackRate;
     segmentDone = done || null;
     segmentEndAt = null;
@@ -16367,15 +16471,12 @@ function playNarrationNow(){
     if(state.commonFirst && state.scene === 0
        && (state.view === "scene" || state.view === "result")){
       stopNarration();
-      if((state.lang === "en" || state.lang === "ko" || state.lang === "ja") && state.commonFirst === "gaze"
-         && state.view === "scene" && hasNarration()){
-        narrator.src = "assets/audio/gaze-" + state.lang + "-"
-          + (state.voice === "f" ? "female" : "male")
-          + "-20261229c.mp3";
-        narrator.defaultPlaybackRate = 1;
-        narrator.playbackRate = 1;
-        try{ narrator.load(); narrator.play(); }catch(e){}
-        return;
+      if((state.lang === "en" || state.lang === "ko" || state.lang === "ja")
+         && hasNarration() && window.__tigerPlayExtra){
+        var commonKey = "common-" + state.commonFirst
+          + (state.view === "result" ? "-" + (state.choice + 1) : "-scene");
+        if(window.__tigerPlayExtra(commonKey, state.lang,
+             state.voice === "f" ? "female" : "male")) return;
       }
       if(hasNarration() && window.__tigerSpeakPanel)
         window.__tigerSpeakPanel(app, state.lang,
@@ -16389,6 +16490,10 @@ function playNarrationNow(){
        voice, like the other rewritten scenes. */
     if(state.char === "yuki" && state.scene >= 1
        && (state.view === "scene" || state.view === "result")){
+      if(state.lang === "en" || state.lang === "ko" || state.lang === "ja"){
+        playSegment(idx, 0, token, null);
+        return;
+      }
       stopNarration();
       if(hasNarration() && window.__tigerSpeakPanel)
         window.__tigerSpeakPanel(app, state.lang,
@@ -16401,13 +16506,18 @@ function playNarrationNow(){
        instead, and text-only languages stay silent. */
     if(state.char === "ruru" && state.scene === 1
        && (state.view === "scene" || state.view === "result")){
+      if(state.lang === "en" || state.lang === "ko" || state.lang === "ja"){
+        playSegment(idx, 0, token, null);
+        return;
+      }
       stopNarration();
       if(hasNarration() && window.__tigerSpeakPanel)
         window.__tigerSpeakPanel(app, state.lang,
           state.voice === "f" ? "female" : "male");
       return;
     }
-    if(state.view === "ending"){
+    if(state.view === "ending"
+       && state.lang !== "en" && state.lang !== "ko" && state.lang !== "ja"){
       stopNarration();
       if(window.__tigerSpeakPanel)
         window.__tigerSpeakPanel(app, state.lang,
@@ -16416,7 +16526,7 @@ function playNarrationNow(){
     }
     playSegment(idx, 0, token, null);
   };
-  
+
   var earlyHere = !announce && state.view === "home" &&
     narrator.dataset.early === "playing" &&
     narrator.dataset.current === bundleSrc(0) + "#ep2-0" && !narrator.paused;
@@ -17599,14 +17709,14 @@ var document=env.document, window=env.window, location=env.location, history=env
     var narrator = document.getElementById("narrator");
     var narr = {ja:1,en:1,zh:1,yue:1,ko:1,es:1,vi:1,th:1,id:1,ar:1,bn:1,nl:1,fr:1,de:1,he:1,hi:1,it:1,ms:1,mr:1,pl:1,pt:1,tl:1,ta:1,te:1,tr:1};
     if(!narr[lang]){ return; }
-    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229c.opus":"-20261228.opus");
-    var clip0Bases = {"ja-f":3133003,"ja-m":3106498,"en-f":3004893,"en-m":2898259,"zh-f":2953827,"zh-m":2924772,"yue-f":3033398,"yue-m":3004484,"ko-f":2879336,"ko-m":2840739,"es-f":3269244,"es-m":3242304,"vi-f":2857183,"vi-m":2865725,"th-f":2896925,"th-m":2936549,"id-f":3311381,"id-m":3302097,"ar-f":3500152,"ar-m":3449457,"bn-f":3194561,"bn-m":3169745,"nl-f":3110287,"nl-m":3103180,"fr-f":3194344,"fr-m":3174097,"de-f":3265751,"de-m":3280783,"he-f":3026859,"he-m":3026906,"hi-f":3419353,"hi-m":3316743,"it-f":3359431,"it-m":3352268,"ms-f":3399602,"ms-m":3425670,"mr-f":3262853,"mr-m":3310965,"pl-f":3115786,"pl-m":3118606,"pt-f":3351275,"pt-m":3355374,"tl-f":3829591,"tl-m":3875297,"ta-f":3555193,"ta-m":3525151,"te-f":3511357,"te-m":3479848,"tr-f":3117340,"tr-m":3111747};
-    var clip0Lengths = {"zh-f":48868,"zh-m":45216,"en-f":48057,"en-m":46177,"yue-f":52161,"yue-m":49033,"ja-f":46012,"ja-m":49344,"ko-f":41951,"ko-m":42083,"vi-f":45988,"vi-m":44992,"th-f":44776,"th-m":46178,"es-f":55157,"es-m":51208,"id-f":58956,"id-m":59805,"nl-f":52663,"nl-m":50919,"bn-f":58625,"bn-m":56385,"ar-f":67652,"ar-m":63960,"fr-f":53435,"fr-m":52433,"de-f":53439,"de-m":52784,"he-f":53144,"he-m":56012,"hi-f":57643,"hi-m":56166,"it-f":58324,"it-m":55221,"ms-f":56586,"ms-m":57624,"mr-f":61393,"mr-m":60244,"pl-f":51800,"pl-m":51318,"pt-f":55268,"pt-m":55034,"tl-f":66838,"tl-m":63340,"ta-f":57779,"ta-m":59311,"te-f":61771,"te-m":59979,"tr-f":54929,"tr-m":56952};
+    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229d.opus":"-20261228.opus");
+    var clip0Bases = {"ja-f":6709943,"ja-m":7145376,"en-f":7322204,"en-m":7257978,"zh-f":2953827,"zh-m":2924772,"yue-f":3033398,"yue-m":3004484,"ko-f":6942291,"ko-m":6633496,"es-f":3269244,"es-m":3242304,"vi-f":2857183,"vi-m":2865725,"th-f":2896925,"th-m":2936549,"id-f":3311381,"id-m":3302097,"ar-f":3500152,"ar-m":3449457,"bn-f":3194561,"bn-m":3169745,"nl-f":3110287,"nl-m":3103180,"fr-f":3194344,"fr-m":3174097,"de-f":3265751,"de-m":3280783,"he-f":3026859,"he-m":3026906,"hi-f":3419353,"hi-m":3316743,"it-f":3359431,"it-m":3352268,"ms-f":3399602,"ms-m":3425670,"mr-f":3262853,"mr-m":3310965,"pl-f":3115786,"pl-m":3118606,"pt-f":3351275,"pt-m":3355374,"tl-f":3829591,"tl-m":3875297,"ta-f":3555193,"ta-m":3525151,"te-f":3511357,"te-m":3479848,"tr-f":3117340,"tr-m":3111747};
+    var clip0Lengths = {"zh-f":48868,"zh-m":45216,"en-f":47972,"en-m":50625,"yue-f":52161,"yue-m":49033,"ja-f":48352,"ja-m":55137,"ko-f":48539,"ko-m":45025,"vi-f":45988,"vi-m":44992,"th-f":44776,"th-m":46178,"es-f":55157,"es-m":51208,"id-f":58956,"id-m":59805,"nl-f":52663,"nl-m":50919,"bn-f":58625,"bn-m":56385,"ar-f":67652,"ar-m":63960,"fr-f":53435,"fr-m":52433,"de-f":53439,"de-m":52784,"he-f":53144,"he-m":56012,"hi-f":57643,"hi-m":56166,"it-f":58324,"it-m":55221,"ms-f":56586,"ms-m":57624,"mr-f":61393,"mr-m":60244,"pl-f":51800,"pl-m":51318,"pt-f":55268,"pt-m":55034,"tl-f":66838,"tl-m":63340,"ta-f":57779,"ta-m":59311,"te-f":61771,"te-m":59979,"tr-f":54929,"tr-m":56952};
     var clip0Length = clip0Lengths[lang + "-" + voice] || 0;
     var clip0Base = clip0Bases[lang + "-" + voice] || 0;
     try{ narrator.fetchPriority = "high"; }catch(e){}
     
-    try{ narrator.defaultPlaybackRate = /20261229c/.test(narrator.src||"")?1:1.12; narrator.playbackRate = narrator.defaultPlaybackRate; }catch(e){}
+    try{ narrator.dataset.tigerRate = String((lang==="en"||lang==="ko"||lang==="ja")?1:1.12); narrator.defaultPlaybackRate = parseFloat(narrator.dataset.tigerRate); narrator.playbackRate = narrator.defaultPlaybackRate; }catch(e){}
     narrator.dataset.current = src + "#ep3-0";
     
     narrator.dataset.early = "waiting";
@@ -19071,7 +19181,7 @@ function hubLink(cls){
   return '<a class="hub-btn '+cls+'" href="'+hubHref()+'">'+paw+'<span>'+esc(OTHER_GAME[state.lang])+'</span></a>';
 }
 
-var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229c.mp3":"-hub-20261228b.mp3";
+var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229d.mp3":"-hub-20261228b.mp3";
 var warmedHub = {};
 var warmHubTimer = null;
 function prefetchQuiet(){}
@@ -19143,8 +19253,8 @@ function bindOnce(el, handler){
 
 
 
-var AUDIO_CLIP_LENGTHS = {"zh":{"m":[45216,30867,8793,6535,10817,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30768,7611,9064,6626,0,0,0,0,25713,8923,9443,11065,0,3077],"f":[48868,33682,8857,6313,11844,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30406,7033,8761,6598,0,0,0,0,24470,7985,9716,11281,0,3839]},"en":{"f":[120356,92288,22382,14720,27611,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96594,15677,23962,16172,0,0,0,0,67849,18942,23879,25944,0,3184],"m":[116212,94032,22198,15194,26106,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,89226,15828,23820,17569,0,0,0,0,67447,19054,25650,27550,0,3016]},"yue":{"f":[52161,41140,11411,7117,13896,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33631,8256,9651,7293,0,0,0,0,27230,9636,11136,12938,0,3639],"m":[49033,41077,11368,7111,14177,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36259,9416,9726,7163,0,0,0,0,26857,9205,10852,15183,0,3238]},"ja":{"m":[123641,100055,24489,18177,30451,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96364,18808,24934,17028,0,0,0,0,68159,25311,28019,31670,0,4121],"f":[115201,106685,25239,18601,31943,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100240,19582,27067,18048,0,0,0,0,70334,27923,29059,31207,0,4079]},"ko":{"f":[104884,82705,22849,17093,28110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,88217,15236,22284,14724,0,0,0,0,69595,21598,22894,29785,0,3320],"m":[105307,83824,22519,18285,29747,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,82854,15226,21958,14179,0,0,0,0,63822,20839,23867,26884,0,3510]},"vi":{"f":[45988,32944,7837,6672,10508,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33036,5708,8795,6628,0,0,0,0,28741,7768,10349,9729,0,2065],"m":[44992,32006,7459,6828,10389,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,31444,6126,9208,6414,0,0,0,0,27425,7665,10522,9519,0,2075]},"th":{"f":[44776,32136,8117,7556,10423,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33366,6313,7708,6141,0,0,0,0,28144,9008,10789,11389,0,1921],"m":[46178,31758,8088,7620,10631,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32556,6484,8724,7032,0,0,0,0,29299,8439,10618,11407,0,1814]},"es":{"f":[55157,40443,8920,6861,12135,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38977,8117,10407,8016,0,0,0,0,32622,10273,12748,13568,0,2261],"m":[51208,39843,8937,7338,12357,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41424,8096,10821,8421,0,0,0,0,32781,10562,12815,14987,0,2120]},"id":{"f":[58956,40923,9709,8625,12274,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40547,7655,10683,7516,0,0,0,0,29860,9879,10998,13918,0,2937],"m":[59805,40877,9530,8505,12146,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40805,7532,10587,7685,0,0,0,0,28909,10124,11762,12441,0,3058]},"nl":{"f":[52663,40775,9419,7668,12681,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39041,7650,10196,7689,0,0,0,0,29235,9487,12615,11712,0,2372],"m":[50919,38238,9282,7582,12249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37866,7327,9283,7679,0,0,0,0,29332,9492,12304,12099,0,2678]},"bn":{"f":[58625,40520,9773,7834,14141,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43034,7096,10684,5580,0,0,0,0,28738,9952,10241,17254,0,1966],"m":[56385,41558,9576,7910,13887,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38748,7230,11054,5816,0,0,0,0,28237,10092,11248,16985,0,2115]},"ar":{"f":[67652,51419,9514,9084,15054,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44755,10796,10312,10163,0,0,0,0,38763,12856,14765,15196,0,2421],"m":[63960,50291,9511,8754,14700,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,47029,10208,10273,9542,0,0,0,0,35857,12459,15203,15610,0,2678]},"fr":{"f":[53435,40255,9195,7468,12230,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41037,7741,10209,7879,0,0,0,0,29332,10725,13056,13938,0,2087],"m":[52433,39137,9143,7360,11943,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43216,7705,9514,7875,0,0,0,0,28924,10780,13371,13479,0,1932]},"de":{"f":[53439,41144,9394,7813,11657,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39597,7479,10622,8536,0,0,0,0,29663,8608,11423,13191,0,1951],"m":[52784,39635,9353,7588,11737,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39857,7255,9978,8638,0,0,0,0,27493,8727,11958,13111,0,2090]},"he":{"f":[53144,46350,9317,7810,13865,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41549,7984,10479,6460,0,0,0,0,29394,11076,11485,12842,0,2078],"m":[56012,45519,9419,8076,12743,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41246,7858,10572,6105,0,0,0,0,30109,10306,11224,15387,0,3040]},"hi":{"f":[57643,48326,10834,7878,15097,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44031,8085,11683,7520,0,0,0,0,32941,10100,12429,16382,0,1770],"m":[56166,46134,10332,7396,15324,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42700,7757,11490,7308,0,0,0,0,30452,10143,11518,16337,0,1788]},"it":{"f":[58324,40516,9393,7416,11338,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44238,8024,11178,8389,0,0,0,0,33346,9671,13547,13994,0,2297],"m":[55221,41618,9510,7307,11892,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41783,7827,10883,9376,0,0,0,0,33039,9407,13496,13927,0,2056]},"ms":{"f":[56586,41355,8921,8595,12042,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42394,7701,10879,7486,0,0,0,0,30283,10129,11556,13628,0,2808],"m":[57624,41125,9540,8721,12442,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39314,7370,10424,7589,0,0,0,0,31662,10181,11761,13989,0,3074]},"mr":{"f":[61393,46413,10949,7971,13855,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42780,8402,10290,6501,0,0,0,0,28223,10222,12394,16650,0,2032],"m":[60244,46263,10443,7689,13340,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41294,8903,9339,6292,0,0,0,0,27767,9788,12331,16512,0,2139]},"pl":{"f":[51800,38720,9438,7455,11542,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39134,6763,10306,8141,0,0,0,0,31610,9647,11641,13653,0,1945],"m":[51318,40634,9406,7448,12590,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37075,6660,10050,8312,0,0,0,0,31602,9876,11496,14047,0,1934]},"pt":{"f":[55268,39091,9442,7393,11779,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41348,7435,9335,7941,0,0,0,0,30247,10358,13645,13825,0,2214],"m":[55034,39262,9286,7492,11827,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41065,7644,10591,8322,0,0,0,0,32126,10232,13660,13652,0,2288]},"tl":{"f":[66838,43423,11590,9037,13674,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,46641,10458,10290,7621,0,0,0,0,33688,10517,12379,17957,0,2072],"m":[63340,43256,11660,8891,13193,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43755,10490,10183,8036,0,0,0,0,33626,10865,12330,18381,0,2056]},"ta":{"m":[59311,48203,11731,9915,13751,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42719,9722,10565,6073,0,0,0,0,33575,12548,14168,18392,0,1852],"f":[57779,49249,11863,9653,14593,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44250,9466,10646,6299,0,0,0,0,31572,12208,14145,19284,0,1837]},"te":{"f":[61771,42324,11592,8179,15097,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41897,9032,9630,6661,0,0,0,0,32800,12373,13685,17339,0,1882],"m":[59979,43689,10918,8827,14478,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38663,8790,10343,6739,0,0,0,0,31185,11602,13408,16397,0,1910]},"tr":{"f":[54929,41028,9467,6848,13196,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37669,7889,11008,7416,0,0,0,0,30534,10224,11517,15243,0,1917],"m":[56952,39848,9995,7337,13114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37255,8041,10342,7368,0,0,0,0,30356,10230,11680,15119,0,1917]}};
-var CLIP_ORDER = [0, 38, 1, 2, 3, 4, 25, 26, 27, 28, 33, 34, 35, 36];
+var AUDIO_CLIP_LENGTHS = {"zh":{"m":[45216,30867,8793,6535,10817,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30768,7611,9064,6626,0,0,0,0,25713,8923,9443,11065,0,3077],"f":[48868,33682,8857,6313,11844,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30406,7033,8761,6598,0,0,0,0,24470,7985,9716,11281,0,3839]},"en":{"f":[47972,117358,58435,42615,47632,88469,45529,53318,49996,0,0,0,0,120525,58624,40933,47256,107332,39867,51351,48119,0,0,0,0,146999,37455,37240,28285,92660,45920,51334,46075,0,0,0,0,168697,3557],"m":[50625,113292,59394,42126,48487,91528,50073,58440,50175,0,0,0,0,114012,59312,42706,46812,110402,40988,50267,46522,0,0,0,0,143923,37970,35940,28456,92163,43917,50547,47145,0,0,0,0,176796,3062]},"yue":{"f":[52161,41140,11411,7117,13896,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33631,8256,9651,7293,0,0,0,0,27230,9636,11136,12938,0,3639],"m":[49033,41077,11368,7111,14177,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36259,9416,9726,7163,0,0,0,0,26857,9205,10852,15183,0,3238]},"ja":{"m":[55137,117840,62817,43995,50856,81942,48682,51700,46931,0,0,0,0,118363,63149,44927,51098,103303,44987,48596,42057,0,0,0,0,133790,39576,33252,29731,89936,45398,50504,40480,0,0,0,0,175597,4379],"f":[48352,104875,58323,44507,49213,84339,45907,47188,45560,0,0,0,0,108864,59666,42893,47598,97233,38067,44687,42640,0,0,0,0,132320,35046,31691,27258,85206,44333,44271,37884,0,0,0,0,165475,3986]},"ko":{"f":[48539,103152,52426,42306,44184,91050,48821,53268,41522,0,0,0,0,101688,51344,41517,44770,108014,44086,45626,47852,0,0,0,0,129530,33521,32708,28276,91242,47042,48587,43914,0,0,0,0,163848,3828],"m":[45025,102523,49046,40073,44411,90208,45464,47578,41617,0,0,0,0,98632,50274,39953,43108,102326,41556,43332,42566,0,0,0,0,129170,33344,33590,25776,84609,44566,46353,40459,0,0,0,0,161479,3528]},"vi":{"f":[45988,32944,7837,6672,10508,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33036,5708,8795,6628,0,0,0,0,28741,7768,10349,9729,0,2065],"m":[44992,32006,7459,6828,10389,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,31444,6126,9208,6414,0,0,0,0,27425,7665,10522,9519,0,2075]},"th":{"f":[44776,32136,8117,7556,10423,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33366,6313,7708,6141,0,0,0,0,28144,9008,10789,11389,0,1921],"m":[46178,31758,8088,7620,10631,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32556,6484,8724,7032,0,0,0,0,29299,8439,10618,11407,0,1814]},"es":{"f":[55157,40443,8920,6861,12135,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38977,8117,10407,8016,0,0,0,0,32622,10273,12748,13568,0,2261],"m":[51208,39843,8937,7338,12357,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41424,8096,10821,8421,0,0,0,0,32781,10562,12815,14987,0,2120]},"id":{"f":[58956,40923,9709,8625,12274,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40547,7655,10683,7516,0,0,0,0,29860,9879,10998,13918,0,2937],"m":[59805,40877,9530,8505,12146,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40805,7532,10587,7685,0,0,0,0,28909,10124,11762,12441,0,3058]},"nl":{"f":[52663,40775,9419,7668,12681,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39041,7650,10196,7689,0,0,0,0,29235,9487,12615,11712,0,2372],"m":[50919,38238,9282,7582,12249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37866,7327,9283,7679,0,0,0,0,29332,9492,12304,12099,0,2678]},"bn":{"f":[58625,40520,9773,7834,14141,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43034,7096,10684,5580,0,0,0,0,28738,9952,10241,17254,0,1966],"m":[56385,41558,9576,7910,13887,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38748,7230,11054,5816,0,0,0,0,28237,10092,11248,16985,0,2115]},"ar":{"f":[67652,51419,9514,9084,15054,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44755,10796,10312,10163,0,0,0,0,38763,12856,14765,15196,0,2421],"m":[63960,50291,9511,8754,14700,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,47029,10208,10273,9542,0,0,0,0,35857,12459,15203,15610,0,2678]},"fr":{"f":[53435,40255,9195,7468,12230,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41037,7741,10209,7879,0,0,0,0,29332,10725,13056,13938,0,2087],"m":[52433,39137,9143,7360,11943,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43216,7705,9514,7875,0,0,0,0,28924,10780,13371,13479,0,1932]},"de":{"f":[53439,41144,9394,7813,11657,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39597,7479,10622,8536,0,0,0,0,29663,8608,11423,13191,0,1951],"m":[52784,39635,9353,7588,11737,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39857,7255,9978,8638,0,0,0,0,27493,8727,11958,13111,0,2090]},"he":{"f":[53144,46350,9317,7810,13865,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41549,7984,10479,6460,0,0,0,0,29394,11076,11485,12842,0,2078],"m":[56012,45519,9419,8076,12743,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41246,7858,10572,6105,0,0,0,0,30109,10306,11224,15387,0,3040]},"hi":{"f":[57643,48326,10834,7878,15097,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44031,8085,11683,7520,0,0,0,0,32941,10100,12429,16382,0,1770],"m":[56166,46134,10332,7396,15324,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42700,7757,11490,7308,0,0,0,0,30452,10143,11518,16337,0,1788]},"it":{"f":[58324,40516,9393,7416,11338,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44238,8024,11178,8389,0,0,0,0,33346,9671,13547,13994,0,2297],"m":[55221,41618,9510,7307,11892,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41783,7827,10883,9376,0,0,0,0,33039,9407,13496,13927,0,2056]},"ms":{"f":[56586,41355,8921,8595,12042,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42394,7701,10879,7486,0,0,0,0,30283,10129,11556,13628,0,2808],"m":[57624,41125,9540,8721,12442,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39314,7370,10424,7589,0,0,0,0,31662,10181,11761,13989,0,3074]},"mr":{"f":[61393,46413,10949,7971,13855,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42780,8402,10290,6501,0,0,0,0,28223,10222,12394,16650,0,2032],"m":[60244,46263,10443,7689,13340,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41294,8903,9339,6292,0,0,0,0,27767,9788,12331,16512,0,2139]},"pl":{"f":[51800,38720,9438,7455,11542,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39134,6763,10306,8141,0,0,0,0,31610,9647,11641,13653,0,1945],"m":[51318,40634,9406,7448,12590,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37075,6660,10050,8312,0,0,0,0,31602,9876,11496,14047,0,1934]},"pt":{"f":[55268,39091,9442,7393,11779,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41348,7435,9335,7941,0,0,0,0,30247,10358,13645,13825,0,2214],"m":[55034,39262,9286,7492,11827,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41065,7644,10591,8322,0,0,0,0,32126,10232,13660,13652,0,2288]},"tl":{"f":[66838,43423,11590,9037,13674,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,46641,10458,10290,7621,0,0,0,0,33688,10517,12379,17957,0,2072],"m":[63340,43256,11660,8891,13193,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43755,10490,10183,8036,0,0,0,0,33626,10865,12330,18381,0,2056]},"ta":{"m":[59311,48203,11731,9915,13751,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42719,9722,10565,6073,0,0,0,0,33575,12548,14168,18392,0,1852],"f":[57779,49249,11863,9653,14593,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44250,9466,10646,6299,0,0,0,0,31572,12208,14145,19284,0,1837]},"te":{"f":[61771,42324,11592,8179,15097,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41897,9032,9630,6661,0,0,0,0,32800,12373,13685,17339,0,1882],"m":[59979,43689,10918,8827,14478,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38663,8790,10343,6739,0,0,0,0,31185,11602,13408,16397,0,1910]},"tr":{"f":[54929,41028,9467,6848,13196,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37669,7889,11008,7416,0,0,0,0,30534,10224,11517,15243,0,1917],"m":[56952,39848,9995,7337,13114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37255,8041,10342,7368,0,0,0,0,30356,10230,11680,15119,0,1917]}};
+var CLIP_ORDER = [0,38,1,2,3,4,25,26,27,28,5,6,7,8,13,14,15,16,17,18,19,20,29,30,31,32,37];
 /* 2026-12-28: the episode bundles were 9 kbps MP3, which is
    where the metallic machine sound came from (the hub guide
    had already been re-recorded at 64 kbps, so the hub sounded
@@ -19166,8 +19276,8 @@ function narrationIndex(){
 function bundlePart(idx){
   return (idx === 0 || idx === 38) ? 0 : idx <= 12 ? 1 : idx <= 24 ? 2 : 3;
 }
-function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229c.opus":"-20261228.opus"); }
-var EPISODE_BASE = {"ja-f":3133003,"ja-m":3106498,"en-f":3004893,"en-m":2898259,"zh-f":2953827,"zh-m":2924772,"yue-f":3033398,"yue-m":3004484,"ko-f":2879336,"ko-m":2840739,"es-f":3269244,"es-m":3242304,"vi-f":2857183,"vi-m":2865725,"th-f":2896925,"th-m":2936549,"id-f":3311381,"id-m":3302097,"ar-f":3500152,"ar-m":3449457,"bn-f":3194561,"bn-m":3169745,"nl-f":3110287,"nl-m":3103180,"fr-f":3194344,"fr-m":3174097,"de-f":3265751,"de-m":3280783,"he-f":3026859,"he-m":3026906,"hi-f":3419353,"hi-m":3316743,"it-f":3359431,"it-m":3352268,"ms-f":3399602,"ms-m":3425670,"mr-f":3262853,"mr-m":3310965,"pl-f":3115786,"pl-m":3118606,"pt-f":3351275,"pt-m":3355374,"tl-f":3829591,"tl-m":3875297,"ta-f":3555193,"ta-m":3525151,"te-f":3511357,"te-m":3479848,"tr-f":3117340,"tr-m":3111747};
+function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229d.opus":"-20261228.opus"); }
+var EPISODE_BASE = {"ja-f":6709943,"ja-m":7145376,"en-f":7322204,"en-m":7257978,"zh-f":2953827,"zh-m":2924772,"yue-f":3033398,"yue-m":3004484,"ko-f":6942291,"ko-m":6633496,"es-f":3269244,"es-m":3242304,"vi-f":2857183,"vi-m":2865725,"th-f":2896925,"th-m":2936549,"id-f":3311381,"id-m":3302097,"ar-f":3500152,"ar-m":3449457,"bn-f":3194561,"bn-m":3169745,"nl-f":3110287,"nl-m":3103180,"fr-f":3194344,"fr-m":3174097,"de-f":3265751,"de-m":3280783,"he-f":3026859,"he-m":3026906,"hi-f":3419353,"hi-m":3316743,"it-f":3359431,"it-m":3352268,"ms-f":3399602,"ms-m":3425670,"mr-f":3262853,"mr-m":3310965,"pl-f":3115786,"pl-m":3118606,"pt-f":3351275,"pt-m":3355374,"tl-f":3829591,"tl-m":3875297,"ta-f":3555193,"ta-m":3525151,"te-f":3511357,"te-m":3479848,"tr-f":3117340,"tr-m":3111747};
 function narrationSrc(idx){ return bundleSrc(bundlePart(idx)); }
 var clipCache = {};
 function clipKey(idx, lang, voice){
@@ -19219,6 +19329,10 @@ function prefetchBundle(part, priority, lang, voice){
   });
 }
 var NARRATION_RATE = 1.12;
+function narrationRate(){
+  return (state.lang==="en"||state.lang==="ko"||state.lang==="ja")
+    ?1:NARRATION_RATE;
+}
 var narrationToken = 0;
 var narrationScheduleSeq = 0;
 var narrationTimer = null;
@@ -19348,12 +19462,12 @@ function armSegmentEnd(token){
       narrator.volume = Math.max(0, 1 - step / 5);
       if(step >= 5){ clearFade(); }
     }, 12);
-  }, Math.max(0, (remain - 0.06) * 1000 / NARRATION_RATE));
+  }, Math.max(0, (remain - 0.06) * 1000 / narrationRate()));
   narrationTimer = setTimeout(function(){
     if(token !== narrationToken || segmentEndAt == null){ return; }
     if(narrator.ended || narrator.currentTime >= endAt - 0.05){ finishSegment(); }
     else { armSegmentEnd(token); }
-  }, Math.max(400, remain * 1000 / NARRATION_RATE + 350));
+  }, Math.max(400, remain * 1000 / narrationRate() + 350));
 }
 function playSegment(idx, skip, token, done){
   if(token !== narrationToken || !state.soundOn){ return; }
@@ -19375,7 +19489,8 @@ function playSegment(idx, skip, token, done){
     clearFade();
     narrator.volume = 1;
     try{ narrator.preservesPitch = true; }catch(e){}
-    narrator.defaultPlaybackRate = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?1:NARRATION_RATE;
+    narrator.dataset.tigerRate = String(narrationRate());
+    narrator.defaultPlaybackRate = narrationRate();
     narrator.playbackRate = narrator.defaultPlaybackRate;
     segmentDone = done || null;
     segmentEndAt = null;
@@ -19490,18 +19605,31 @@ function playNarrationNow(){
            && (state.view === "scene" || state.view === "result"))
        || state.view === "home"
        || (idx >= 5 && idx <= 24) || (idx >= 29 && idx <= 32)){
-      hardStopNarration();
-      if((state.lang === "en" || state.lang === "ko" || state.lang === "ja") && state.commonFirst === "gaze"
-         && state.scene === 0 && state.view === "scene"
-         && hasNarration()){
-        narrator.src = "assets/audio/gaze-" + state.lang + "-"
-          + (state.voice === "f" ? "female" : "male")
-          + "-20261229c.mp3";
-        narrator.defaultPlaybackRate = 1;
-        narrator.playbackRate = 1;
-        try{ narrator.load(); narrator.play(); }catch(e){}
-        return;
+      if(state.lang === "en" || state.lang === "ko" || state.lang === "ja"){
+        /* Every one of these screens is recorded now. */
+        if(state.view === "kai"){
+          hardStopNarration();
+          if(window.__tigerPlayExtra
+             && window.__tigerPlayExtra(
+                  kaiChoice != null ? "kai-" + (kaiChoice + 1) : "kai-scene",
+                  state.lang, state.voice === "f" ? "female" : "male"))
+            return;
+        }else if(state.commonFirst && state.scene === 0
+           && (state.view === "scene" || state.view === "result")){
+          hardStopNarration();
+          if(window.__tigerPlayExtra
+             && window.__tigerPlayExtra(
+                  "common-" + state.commonFirst
+                    + (state.view === "result"
+                       ? "-" + (state.choice + 1) : "-scene"),
+                  state.lang, state.voice === "f" ? "female" : "male"))
+            return;
+        }else{
+          playSegment(idx, 0, token, null);
+          return;
+        }
       }
+      hardStopNarration();
       if(hasNarration() && window.__tigerSpeakPanel)
         window.__tigerSpeakPanel(app, state.lang,
           state.voice === "f" ? "female" : "male");
