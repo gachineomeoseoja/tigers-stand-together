@@ -3320,7 +3320,7 @@ window.__tigerSpeakText(x.title + ". " + x.desc, state.lang, state.voice);
 function placeName(id){ var d=t(); return id==="epkai"?kaiEpText().place:(id==="ep1"||id==="ep4")?d.ep1Place:id==="ep3"?(d.ep3Place||""):d.ep2Place; }
 window.__tigerTogetherTitle = {"ko": "함께 서는 호랑이들", "en": "Tigers Stand Together", "ja": "一緒に立つ虎たち", "zh": "站在一起的老虎们", "yue": "團結一齊嘅老虎", "es": "Tigres que se apoyan", "vi": "Những chú hổ đoàn kết", "th": "เสือที่ยืนเคียงข้างกัน", "id": "Harimau yang Saling Mendukung", "ar": "النمور الذين يقفون معًا", "bn": "একসঙ্গে দাঁড়ানো বাঘেরা", "nl": "Tijgers die samen staan", "fr": "Les tigres qui se soutiennent", "de": "Tiger, die zusammenstehen", "he": "הנמרים העומדים יחד", "hi": "साथ खड़े बाघ", "it": "Le tigri che si sostengono", "ms": "Harimau yang Saling Menyokong", "mr": "एकत्र उभे असलेले वाघ", "pl": "Tygrysy, które trzymają się razem", "pt": "Os tigres que se apoiam", "tl": "Mga Tigreng Magkakasamang Tumitindig", "ta": "ஒன்றாக நிற்கும் புலிகள்", "te": "కలిసి నిలబడే పులులు", "tr": "Birlikte Duran Kaplanlar"};
 window.__tigerAdventureTitle = {"ko": "모험을 떠나보자", "en": "Let's go on an adventure", "ja": "冒険に出かけよう", "zh": "一起去冒险吧", "yue": "一齊去冒險啦", "es": "¡Vamos de aventura!", "vi": "Cùng đi phiêu lưu nhé", "th": "ไปผจญภัยกันเถอะ", "id": "Ayo berpetualang", "ar": "هيا ننطلق في مغامرة", "bn": "অভিযানে চলো", "nl": "Laten we op avontuur gaan", "fr": "Partons à l'aventure", "de": "Lass uns ein Abenteuer erleben", "he": "בואו נצא להרפתקה", "hi": "रोमांच पर चलें", "it": "Partiamo per un'avventura", "ms": "Jom mengembara", "mr": "साहसाला जाऊया", "pl": "Wyruszmy na przygodę", "pt": "Vamos viver uma aventura", "tl": "Tara, mag-adventure", "ta": "சாகசப் பயணம் போகலாம்", "te": "సాహస యాత్రకు వెళదాం", "tr": "Maceraya çıkalım"};
-window.__tigerAdventureDesc = {"ko": "친구들과 함께 눈을 치우거나, 야구장에서 다 같이 응원하거나, 주민센터에 일본어 강좌를 들으러 가는 이야기를 골라 보세요.", "en": "Choose a story: clear the snow together with friends, cheer together at the baseball stadium, or go to the community center for a Japanese class.", "ja": "友だちと一緒に雪を片づけるお話か、野球場でみんなで応援するお話か、住民センターへ日本語講座を受けに行くお話を選んでね。"};
+window.__tigerAdventureDesc = {"ko": "친구들과 함께 눈을 치우거나, 야구장에서 다 같이 응원하거나, 주민센터에 일본어 강좌를 들으러 가거나, NGO에 함께 도움을 청하는 이야기를 골라 보세요.", "en": "Choose a story: clear the snow together with friends, cheer together at the baseball stadium, go to the community center for a Japanese class, or ask an NGO for help together.", "ja": "友だちと一緒に雪を片づけるお話か、野球場でみんなで応援するお話か、住民センターへ日本語講座を受けに行くお話か、NGOに一緒に助けを求めるお話を選んでね。"};
 function episodeTitle(id){
 var d=t();
 if(id==="ep1") return window.__tigerTogetherTitle[state.lang] || d.ep1Title;
@@ -13468,12 +13468,12 @@ function storyCardsHTML(){
      the existing main story, with no NGO or kind-words
      cards above its picker. */
   var snowIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#38b6e8" stroke-width="5" stroke-linecap="round"><path d="M32 8 v48 M11 20 l42 24 M53 20 L11 44"/><path d="M32 8 l-7 8 M32 8 l7 8 M32 56 l-7-8 M32 56 l7-8"/></g><circle cx="32" cy="32" r="6" fill="#ffffff" stroke="#38b6e8" stroke-width="4"/></svg>';
-  var nameStory=extraStoryText("name");
-  var nameIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="18" width="48" height="30" rx="8" fill="#ffffff" stroke="#177e70" stroke-width="4"/><circle cx="20" cy="33" r="6" fill="#ffcd5a"/><path d="M32 27 h16 M32 37 h12" stroke="#40576a" stroke-width="5" stroke-linecap="round"/></svg>';
+  var ngoStory=extraStoryText("ngo");
+  var ngoIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54 C14 40 8 30 8 21 C8 13 14 8 21 8 C26 8 30 11 32 15 C34 11 38 8 43 8 C50 8 56 13 56 21 C56 30 50 40 32 54 Z" fill="#ff6882" stroke="#e2543e" stroke-width="3"/></svg>';
   var cards=card("snow",x.snowTitle,x.snowDesc,snowIcon)
     +card("baseball",x.baseballTitle,x.baseballDesc,ballIcon)
     +card("center",center.cardTitle,center.cardDesc,centerIcon)
-    +card("name",nameStory.cardTitle,nameStory.cardDesc,nameIcon);
+    +card("ngo",ngoStory.cardTitle,ngoStory.cardDesc,ngoIcon);
   return '<section class="story-choice" aria-label="'+x.chooseStory+'">'
     +'<p class="question">'+x.chooseStory+'</p>'
     +'<p class="pick-hint">'+(x.chooseHint4||x.chooseHint3)+'</p>'
@@ -13638,6 +13638,8 @@ function renderExtraStory(scroll,silentNarration){
            text and above Back / Play again, the same next-story
            banners the main endings show. */
         +(isCenter?window.__tigerCounselHTML(lang,langContinent,"center"):"")
+        +(extraStory.id==="ngo"
+          ?window.__tigerCounselHTML(lang,langContinent,true):"")
         +(isSnow?sceneActionsHTML("extraPrev",x.otherBaseball,"extraOther",false)
           :sceneActionsHTML("extraPrev",(center?center.again:x.again),
           "extraAgain",false));
