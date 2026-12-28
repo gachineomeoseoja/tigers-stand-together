@@ -1906,7 +1906,15 @@ window.__tigerCounselHTML = function(lang, continent, mode){
       + '<img src="'+src+'" alt="" draggable="false">'
       + '<span class="ns-mag">'+magnifierSVG(36)+'</span></span>';
   }
-  function storyScene(){
+  function storyScene(kind){
+    if(kind === "class"){
+      return '<div class="ns-scene"><img src="assets/flat20261228/game_making_v2_meeting_all7.webp" alt="'
+        + ({ko:"일곱 호랑이 친구가 컴퓨터 앞에 둘러앉아 게임을 만드는 그림",
+            ja:"七人の虎の友だちがコンピューターの前に集まってゲームを作る絵",
+            en:"Seven tiger friends gathered around a computer, making a game together"}[lang]
+          || "Seven tiger friends gathered around a computer, making a game together")
+        + '" draggable="false"></div>';
+    }
     return '<div class="ns-scene" role="img" aria-label="'+st.alt+'">'
       + '<svg class="ns-land" viewBox="0 0 640 230" preserveAspectRatio="none" aria-hidden="true">'
       + '<path d="M0 168 Q120 128 260 158 T640 146 V230 H0 Z" fill="#9fdcb0"/>'
@@ -1940,6 +1948,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
     + '.ns-ngo .ns-continent-btn:focus-visible{outline:3px solid #f5b301;outline-offset:2px}'
     + '@media(max-width:480px){.ns-ngo .ns-continent-btn{min-height:38px;max-width:34%;font-size:12px;padding:4px 8px}}'
     + '.ns-scene{position:relative;height:clamp(196px,52vw,238px);margin-top:14px;border:2px solid #ffffff;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#bfe9ff 0 58%,#cdeecf 58% 100%)}'
+    + '.ns-scene>img{display:block;width:100%;height:100%;object-fit:cover}'
     + '.ns-land{position:absolute;inset:0;width:100%;height:100%}'
     + '.ns-route{animation:nsRoute 1.6s linear infinite}'
     + '@keyframes nsRoute{to{stroke-dashoffset:-15}}'
@@ -2207,7 +2216,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
                   + '" style="left:'+c[1]+'%;top:'+c[2]+'%">'+labelsObj[c[0]]+'</button>';
               }).join("")
             + '</div>'
-          : storyScene())
+          : storyScene(kind))
       + '<p class="ns-caption" data-story-caption aria-live="polite">'+intro.caption+'</p>'
       + '<p class="ns-body">'+intro.body+'</p>'
       + '<div data-help-step style="margin-top:14px">'
