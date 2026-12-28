@@ -12507,6 +12507,7 @@ ko:{
   chooseStory:"어떤 이야기를 해볼까요?",
   chooseHint:"다섯 이야기 중 하나를 골라 보세요.",
   chooseHint3:"세 이야기 중 하나를 골라 보세요.",
+  chooseHint4:"네 이야기 중 하나를 골라 보세요.",
   chooseHint2:"두 이야기 중 하나를 골라 보세요.",
   makeTitle:"다 같이 게임을 만들어요",
   makeDesc:"친구들이 어제 본 3D 마테 영상을 함께 만드는 과정이에요. 캐릭터를 고르고, 하고 싶은 일을 하나 골라요.",
@@ -12585,6 +12586,7 @@ en:{
   chooseStory:"Which story shall we try?",
   chooseHint:"Pick one of the five stories.",
   chooseHint3:"Pick one of the three stories.",
+  chooseHint4:"Pick one of the four stories.",
   chooseHint2:"Pick one of the two stories.",
   makeTitle:"Let's make a game together",
   makeDesc:"The friends are making yesterday's 3D matte video together. Pick a character, then pick one thing to do.",
@@ -12664,6 +12666,7 @@ ja:{
   chooseStory:"どのお話をやってみる？",
   chooseHint:"五つのお話から一つ選んでね。",
   chooseHint3:"三つのお話から一つ選んでね。",
+  chooseHint4:"四つのお話から一つ選んでね。",
   chooseHint2:"二つのお話から一つ選んでね。",
   makeTitle:"みんなでゲームを作ろう",
   makeDesc:"友だちみんなで、昨日の3Dマットな映像を作る過程だよ。キャラクターを選んで、やりたいことを一つ選んでね。",
@@ -12771,6 +12774,40 @@ function extraText(){ return EXTRA_TEXT[lang]||EXTRA_TEXT.en; }
    together. Nobody is named; the chosen friends act
    together, and every choice is a small help. */
 var EXTRA_STORY_TEXT={
+name:{
+ ko:{cardTitle:"이름으로 불리기",
+  cardDesc:"친구가 원하는 이름으로 불러 주는 이야기예요. 어떤 이름을 쓸지는 친구가 정해요.",
+  place:"교실 앞",title:"어떤 이름으로 불러 줄까?",
+  story:"새 학기가 시작됐어요. 하나에게는 집에서 부르는 이름과 학교에서 부르는 이름이 있어요. 오늘은 어떤 이름으로 불러 주면 좋을지, 하나가 직접 정할 수 있어요.",
+  question:"먼저 어떻게 할까요?",
+  choices:[["하나에게 어떤 이름으로 불러 주면 좋을지 묻기","어떤 이름을 쓸지는 하나가 정해요.","하나에게 먼저 물었어요. 하나는 오늘은 집에서 부르는 이름으로 불러 달라고 했어요. 본인이 정한 이름으로 불러 주는 것도 연대예요."],
+   ["이름 발음을 천천히 함께 연습하기","틀려도 괜찮아요. 천천히 다시 말해 봐요.","친구들이 이름 발음을 천천히 함께 연습했어요. 하나가 웃으며 다시 알려 줬어요. 이름을 소중히 불러 주는 것도 연대예요."],
+   ["어느 이름이어도 괜찮다고 말하고 기다리기","정하지 않아도 괜찮아요. 기다려 줘요.","어느 이름이어도 괜찮다고 말하고 기다렸어요. 하나는 천천히 생각한 뒤 원하는 이름을 말했어요. 기다려 주는 것도 연대예요."]],
+  endTitle:"원하는 이름으로 불렀어요",
+  endText:"친구들은 하나가 정한 이름으로 불러 줬어요. 이름은 본인이 정하는 것이고, 마음이 바뀌면 다시 말해도 괜찮아요. 원하는 이름으로 불러 주는 것도 연대예요.",
+  aria:"교실 앞에서 이름표를 보며 이야기하는 일곱 호랑이 친구들",back:"← 이야기 고르기로",again:"다시 해보기"},
+ en:{cardTitle:"Called by your name",
+  cardDesc:"Call a friend by the name they choose. Which name to use is their own choice.",
+  place:"In front of the classroom",title:"What name shall we use?",
+  story:"A new term has begun. Hana has a name used at home and a name used at school. Today, Hana can choose which name friends use.",
+  question:"What shall we do first?",
+  choices:[["Ask Hana which name they would like","Which name to use is Hana's own choice.","We asked Hana first. Hana asked to be called by the name used at home today. Using the name someone chooses is solidarity too."],
+   ["Practise saying the name slowly together","It is okay to get it wrong. Try again slowly.","The friends practised saying the name slowly together. Hana smiled and showed them again. Saying a name with care is solidarity too."],
+   ["Say either name is fine, and wait","It is okay not to decide yet. We can wait.","We said either name is fine and waited. Hana thought slowly, then told us the name they wanted. Waiting is solidarity too."]],
+  endTitle:"Called by the chosen name",
+  endText:"The friends called Hana by the name Hana chose. A name is your own choice, and it is okay to change your mind and say so. Using the name someone chooses is solidarity too.",
+  aria:"Seven tiger friends talk in front of a classroom, looking at a name tag.",back:"← Choose a story",again:"Try again"},
+ ja:{cardTitle:"名前で呼ばれること",
+  cardDesc:"友だちが選んだ名前で呼ぶお話だよ。どの名前を使うかは本人が決めるよ。",
+  place:"教室の前",title:"どの名前で呼ぼうか？",
+  story:"新しい学期が始まりました。ハナには家で呼ぶ名前と学校で呼ぶ名前があります。今日はどの名前で呼んでほしいか、ハナが自分で決められます。",
+  question:"まずどうしよう？",
+  choices:[["ハナにどの名前で呼んでほしいか聞く","どの名前を使うかはハナが決めるよ。","ハナにまず聞きました。ハナは今日は家で呼ぶ名前で呼んでほしいと言いました。本人が決めた名前で呼ぶことも連帯だよ。"],
+   ["名前の発音をゆっくり一緒に練習する","間違えても大丈夫。ゆっくり言い直してみよう。","友だちは名前の発音をゆっくり一緒に練習しました。ハナは笑って、もう一度教えてくれました。名前を大切に呼ぶことも連帯だよ。"],
+   ["どちらの名前でも大丈夫と言って待つ","決めなくても大丈夫。待ってあげよう。","どちらの名前でも大丈夫と言って待ちました。ハナはゆっくり考えて、ほしい名前を言いました。待つことも連帯だよ。"]],
+  endTitle:"選んだ名前で呼んだよ",
+  endText:"友だちはハナが決めた名前で呼びました。名前は本人が決めるもので、気持ちが変わったら言い直しても大丈夫です。選んだ名前で呼ぶことも連帯だよ。",
+  aria:"教室の前で名札を見ながら話す七人の虎の友だち",back:"← お話を選ぶ",again:"もう一度やる"}},
 ngo:{
  ko:{cardTitle:"NGO에 함께 도움을 청해요",
   cardDesc:"혼자 해결하기 어려울 때, 친구들과 함께 NGO에 도움을 청하러 가요.",
@@ -12845,7 +12882,7 @@ function extraStoryText(id){
   return {cardTitle:a.cardTitle,cardDesc:a.cardDesc,place:a.place,
     scene:{place:a.place,title:a.title,story:a.story,
       question:a.question,choices:a.choices,
-      icons:id==="ngo"?["qa","weather","seats"]:["script","design","qa"]},
+      icons:id==="ngo"?["qa","weather","seats"]:id==="name"?["talk","script","ask"]:["script","design","qa"]},
     endTitle:a.endTitle,endText:a.endText,aria:a.aria,
     back:a.back,again:a.again};
 }
@@ -13107,7 +13144,7 @@ function extraSceneSVG(){
       +' src="assets/make-video-circle-20261223.webp"'
       +' alt="'+x.makeAria+'" decoding="async">';
   }
-  if(extraStory.id==="ngo"||extraStory.id==="post"){
+  if(extraStory.id==="ngo"||extraStory.id==="post"||extraStory.id==="name"){
     var gtext=extraStoryText(extraStory.id);
     var gbody='<rect x="0" y="0" width="800" height="520" fill="#dff3ff"/>'
       +'<circle cx="716" cy="64" r="36" fill="#ffd65a"/>'
@@ -13131,7 +13168,7 @@ function extraSceneSVG(){
     var gcast=extraCast(gall,478,.8);
     var ganswered=extraStory.answers&&extraStory.answers[extraStory.step]!=null;
     var gprop=ganswered?choiceProp((extraStory.id==="ngo"
-      ?["talk","map","ask"]:["script","design","qa"])[extraStory.answers[extraStory.step]||0]):"";
+      ?["talk","map","ask"]:extraStory.id==="name"?["talk","script","ask"]:["script","design","qa"])[extraStory.answers[extraStory.step]||0]):"";
     return '<svg viewBox="0 0 800 520" role="img" aria-label="'+gtext.aria+'">'
       +defs()+gbody+gcast+gprop+'</svg>';
   }
@@ -13431,12 +13468,15 @@ function storyCardsHTML(){
      the existing main story, with no NGO or kind-words
      cards above its picker. */
   var snowIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#38b6e8" stroke-width="5" stroke-linecap="round"><path d="M32 8 v48 M11 20 l42 24 M53 20 L11 44"/><path d="M32 8 l-7 8 M32 8 l7 8 M32 56 l-7-8 M32 56 l7-8"/></g><circle cx="32" cy="32" r="6" fill="#ffffff" stroke="#38b6e8" stroke-width="4"/></svg>';
+  var nameStory=extraStoryText("name");
+  var nameIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="18" width="48" height="30" rx="8" fill="#ffffff" stroke="#177e70" stroke-width="4"/><circle cx="20" cy="33" r="6" fill="#ffcd5a"/><path d="M32 27 h16 M32 37 h12" stroke="#40576a" stroke-width="5" stroke-linecap="round"/></svg>';
   var cards=card("snow",x.snowTitle,x.snowDesc,snowIcon)
     +card("baseball",x.baseballTitle,x.baseballDesc,ballIcon)
-    +card("center",center.cardTitle,center.cardDesc,centerIcon);
+    +card("center",center.cardTitle,center.cardDesc,centerIcon)
+    +card("name",nameStory.cardTitle,nameStory.cardDesc,nameIcon);
   return '<section class="story-choice" aria-label="'+x.chooseStory+'">'
     +'<p class="question">'+x.chooseStory+'</p>'
-    +'<p class="pick-hint">'+x.chooseHint3+'</p>'
+    +'<p class="pick-hint">'+(x.chooseHint4||x.chooseHint3)+'</p>'
     +'<div class="story-card-grid">'
     +cards
     +'</div></section>';
