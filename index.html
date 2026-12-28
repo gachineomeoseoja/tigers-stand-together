@@ -1446,38 +1446,38 @@ window.__tigerCounselHTML = function(lang, continent, mode){
     protect:ui.protect});
   }
   var C = {
-    ko:{c:"한국",n:"청소년상담",url:"https://www.1388.go.kr/",cat:"mind"},
-    en:{c:"United States",n:"Boys Town",url:"https://www.boystown.org/",
+    ko:{c:"한국",n:"청소년상담",url:"https://www.1388.go.kr/",tel:"1388",cat:"mind"},
+    en:{c:"United States",n:"Boys Town",url:"https://www.boystown.org/",tel:"800-448-3000",email:"hotline@boystown.org",
       cat:"mind"},
-    enGB:{c:"United Kingdom",n:"Childline",url:"https://www.childline.org.uk/",
+    enGB:{c:"United Kingdom",n:"Childline",url:"https://www.childline.org.uk/",tel:"0800 1111",email:"help@nspcc.org.uk",
       cat:"mind"},
-    enAU:{c:"Australia",n:"Kids Helpline",url:"https://www.kidshelpline.com.au/",
+    enAU:{c:"Australia",n:"Kids Helpline",url:"https://www.kidshelpline.com.au/",tel:"1800 55 1800",email:"admin@kidshelpline.com.au",emailLabel:"General enquiries:",
       cat:"mind"},
-    enZA:{c:"South Africa",n:"Childline South Africa",url:"https://www.childlinesa.org.za/",
+    enZA:{c:"South Africa",n:"Childline South Africa",url:"https://www.childlinesa.org.za/",tel:"116",email:"admin@childlinesa.org.za",
       cat:"mind"},
-    es:{c:"Estados Unidos",n:"Boys Town",url:"https://www.boystown.org/",
+    es:{c:"Estados Unidos",n:"Boys Town",url:"https://www.boystown.org/",tel:"800-448-3000",email:"hotline@boystown.org",
       cat:"mind"},
-    ja:{c:"日本",n:"24時間子供SOSダイヤル",url:"https://www.mext.go.jp/",
+    ja:{c:"日本",n:"24時間子供SOSダイヤル",url:"https://www.mext.go.jp/",tel:"0120-0-78310",
       cat:"mind"},
-    th:{c:"Thailand",n:"Childline Thailand",url:"https://www.childlinethailand.org/",
+    th:{c:"Thailand",n:"Childline Thailand",url:"https://www.childlinethailand.org/",tel:"1387",email:"info@childlinethailand.org",
       cat:"mind"},
-    km:{c:"Cambodia",n:"Child Helpline Cambodia",url:"https://www.childhelplinecambodia.org/",
+    km:{c:"Cambodia",n:"Child Helpline Cambodia",url:"https://www.childhelplinecambodia.org/",tel:"1280",email:"cambodiachildhelpline@gmail.com",
       cat:"mind"},
-    ru:{c:"Россия",n:"Детский телефон доверия",url:"https://telefon-doveria.ru/",
+    ru:{c:"Россия",n:"Детский телефон доверия",url:"https://telefon-doveria.ru/",tel:"8-800-2000-122",email:"info@telefon-doveria.ru",
       cat:"mind"},
-    ar:{c:"الأردن",n:"Jordan River Foundation",url:"https://www.jordanriver.jo/",
+    ar:{c:"الأردن",n:"Jordan River Foundation",url:"https://www.jordanriver.jo/",tel:"110",email:"info@jrf.org.jo",
       cat:"mind"},
-    ms:{c:"Malaysia",n:"HumanKind Buddy Bear",url:"https://www.humankind.my/",
+    ms:{c:"Malaysia",n:"HumanKind Buddy Bear",url:"https://www.humankind.my/",tel:"1800 18 2327",
       cat:"mind"},
-    vi:{c:"Việt Nam",n:"Tổng đài bảo vệ trẻ em",url:"https://tongdai111.vn/",
+    vi:{c:"Việt Nam",n:"Tổng đài bảo vệ trẻ em",url:"https://tongdai111.vn/",tel:"111",
       cat:"protect"},
-    tl:{c:"Philippines",n:"MAKABATA Helpline",url:"https://cwc.gov.ph/",
+    tl:{c:"Philippines",n:"MAKABATA Helpline",url:"https://cwc.gov.ph/",tel:"1383",email:"makabatahelpline@cwc.gov.ph",
       cat:"protect"},
-    id:{c:"Indonesia",n:"SAPA",url:"https://laporsapa129.kemenpppa.go.id/",
+    id:{c:"Indonesia",n:"SAPA",url:"https://laporsapa129.kemenpppa.go.id/",tel:"129",
       cat:"protect"},
-    mn:{c:"Монгол",n:"Хүүхдийн тусламжийн утас",url:"https://108.mn/",
+    mn:{c:"Монгол",n:"Хүүхдийн тусламжийн утас",url:"https://108.mn/",tel:"108",
       cat:"protect"},
-    ne:{c:"नेपाल",n:"CWIN Child Helpline",url:"https://cwin.org.np/",
+    ne:{c:"नेपाल",n:"CWIN Child Helpline",url:"https://cwin.org.np/",tel:"1098",email:"cwinnepal1987@gmail.com",
       cat:"protect"}
   };
   /* English shows only the selected English-speaking
@@ -1491,7 +1491,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
   /* Institutions are listed by name and homepage link
      only. Each name is a hyperlink that opens the
      institution's homepage in a new window. */
-  function card(catLabel, name, url){
+  function card(catLabel, name, url, tel, email, emailLabel){
     return '<div style="background:#fff;border:2px solid #d7e6f5;'
       + 'border-radius:16px;padding:12px 16px;margin-top:10px;'
       + 'scroll-margin-bottom:120px">'
@@ -1502,6 +1502,15 @@ window.__tigerCounselHTML = function(lang, continent, mode){
         + 'style="color:#0f5f54;text-decoration:underline;'
         + 'text-underline-offset:3px">' + name + ' ↗</a>' : name)
       + '</div>'
+      + (tel ? '<div style="margin-top:6px;font-size:17px;font-weight:800">'
+        + '<a href="tel:' + tel.replace(/[^+0-9]/g,"") + '" '
+        + 'style="color:#0f5f54;text-decoration:underline">'
+        + tel + '</a></div>' : '')
+      + (email ? '<div style="margin-top:4px;font-size:16px;font-weight:700;word-break:break-all">'
+        + (emailLabel ? emailLabel + ' ' : '')
+        + '<a href="mailto:' + email + '" '
+        + 'style="color:#0f5f54;text-decoration:underline">'
+        + email + '</a></div>' : '')
       + (url ? '<a class="official-link" href="' + url + '" '
       + 'target="_blank" rel="noopener" style="display:flex;width:100%;'
       + 'box-sizing:border-box;align-items:center;justify-content:center;'
@@ -1527,13 +1536,13 @@ window.__tigerCounselHTML = function(lang, continent, mode){
          africa:C.enZA}[continent] || C.enGB;
   }
   if(!bannerOnly && c){
-    html += card(lbl[c.cat] + ' · ' + c.c, c.n, c.url);
+    html += card(lbl[c.cat] + ' · ' + c.c, c.n, c.url, c.tel, c.email, c.emailLabel);
   } else if(!bannerOnly && !danuriLangs[lang]){
     html += '<p style="margin:10px 0 0;line-height:1.7">' + lbl.none + '</p>';
   }
   if(!bannerOnly && danuriLangs[lang]){
     html += card(lbl.inKorea + ' · ' + lbl.mind, lbl.danuri,
-      "https://www.liveinkorea.kr/");
+      "https://www.liveinkorea.kr/", danuriCard.tel, danuriCard.email);
   }
 
   /* "Let's find out other help lines": the language a
@@ -1574,7 +1583,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
   var ngoLabel = {en:"Here are more help we can find too!",
     ko:"도움을 받을 수 있는 곳이 더 있어요!",
     ja:"助けてもらえるところがもっとあるよ！"}[lang] || hl.other;
-  var danuriCard = {c:"한국",n:lbl.danuri,url:"https://www.liveinkorea.kr/",
+  var danuriCard = {c:"한국",n:lbl.danuri,url:"https://www.liveinkorea.kr/",tel:"1577-1366",
     cat:"mind",label:lbl.inKorea+" · "+lbl.mind};
   /* The country cards below name official support
      organizations and link each name to the
@@ -1592,95 +1601,95 @@ window.__tigerCounselHTML = function(lang, continent, mode){
     {id:"np",flag:"🇳🇵",cont:"asia",names:{ko:"네팔",en:"Nepal",ja:"ネパール"},cards:[C.ne]},
     {id:"jo",flag:"🇯🇴",cont:"asia",names:{ko:"요르단",en:"Jordan",ja:"ヨルダン"},cards:[C.ar]},
     {id:"au",flag:"🇦🇺",cont:"asia",names:{ko:"호주",en:"Australia",ja:"オーストラリア"},cards:[C.enAU]},
-    {id:"tr",flag:"🇹🇷",cont:"asia",names:{ko:"터키",en:"Turkey",ja:"トルコ"},cards:[{"n": "Aile ve Sosyal Hizmetler Bakanlığı / Alo", "url": "https://www.aile.gov.tr/", "cat": "protect", "ngo": 1}]},
-    {id:"il",flag:"🇮🇱",cont:"asia",names:{ko:"이스라엘",en:"Israel",ja:"イスラエル"},cards:[{"n": "Child Online Protection Bureau / Hotline", "url": "https://www.gov.il/", "cat": "protect", "ngo": 1}]},
-    {id:"sa",flag:"🇸🇦",cont:"asia",names:{ko:"사우디아라비아",en:"Saudi Arabia",ja:"サウジアラビア"},cards:[{"n": "National Family Safety Program / Child Helpline", "url": "https://nfsp.mngha.med.sa/", "cat": "protect", "ngo": 1}]},
-    {id:"ae",flag:"🇦🇪",cont:"asia",names:{ko:"아랍에미리트",en:"United Arab Emirates",ja:"アラブ首長国連邦"},cards:[{"n": "MoI Child Protection Centre", "url": "https://moi-cpc.ae/", "cat": "protect", "ngo": 1}]},
-    {id:"qa",flag:"🇶🇦",cont:"asia",names:{ko:"카타르",en:"Qatar",ja:"カタール"},cards:[{"n": "AMAN / Protection and Social Rehabilitation Centre", "url": "https://www.aman.org.qa/", "cat": "protect", "ngo": 1}]},
-    {id:"nz",flag:"🇳🇿",cont:"asia",names:{ko:"뉴질랜드",en:"New Zealand",ja:"ニュージーランド"},cards:[{"n": "Youthline", "url": "https://youthline.co.nz/", "cat": "mind", "ngo": 1}]},
-    {id:"gb",flag:"🇬🇧",cont:"europe",names:{ko:"영국",en:"United Kingdom",ja:"イギリス"},cards:[{"n": "NSPCC Childline", "url": "https://www.childline.org.uk/", "cat": "mind", "ngo": 1}]},
-    {id:"ie",flag:"🇮🇪",cont:"europe",names:{ko:"아일랜드",en:"Ireland",ja:"アイルランド"},cards:[{"n": "ISPCC Childline", "url": "https://www.childline.ie/", "cat": "mind", "ngo": 1}]},
-    {id:"fr",flag:"🇫🇷",cont:"europe",names:{ko:"프랑스",en:"France",ja:"フランス"},cards:[{"n": "Allô / SNATED", "url": "https://www.allo119.gouv.fr/", "cat": "protect", "ngo": 1}]},
-    {id:"de",flag:"🇩🇪",cont:"europe",names:{ko:"독일",en:"Germany",ja:"ドイツ"},cards:[{"n": "Nummer gegen Kummer", "url": "https://www.nummergegenkummer.de/", "cat": "mind", "ngo": 1}]},
-    {id:"es",flag:"🇪🇸",cont:"europe",names:{ko:"스페인",en:"Spain",ja:"スペイン"},cards:[{"n": "Fundación ANAR", "url": "https://www.anar.org/", "cat": "mind", "ngo": 1}]},
-    {id:"pt",flag:"🇵🇹",cont:"europe",names:{ko:"포르투갈",en:"Portugal",ja:"ポルトガル"},cards:[{"n": "IAC / SOS Criança e Jovem", "url": "https://iacrianca.pt/", "cat": "mind", "ngo": 1}]},
-    {id:"it",flag:"🇮🇹",cont:"europe",names:{ko:"이탈리아",en:"Italy",ja:"イタリア"},cards:[{"n": "Telefono Azzurro / Ascolto", "url": "https://azzurro.it/", "cat": "mind", "ngo": 1}]},
-    {id:"nl",flag:"🇳🇱",cont:"europe",names:{ko:"네덜란드",en:"Netherlands",ja:"オランダ"},cards:[{"n": "De Kindertelefoon", "url": "https://www.kindertelefoon.nl/", "cat": "mind", "ngo": 1}]},
-    {id:"be",flag:"🇧🇪",cont:"europe",names:{ko:"벨기에",en:"Belgium",ja:"ベルギー"},cards:[{"n": "Awel (네덜란드어 서비스)", "url": "https://www.awel.be/", "cat": "mind", "ngo": 1}]},
-    {id:"ch",flag:"🇨🇭",cont:"europe",names:{ko:"스위스",en:"Switzerland",ja:"スイス"},cards:[{"n": "Pro Juventute", "url": "https://www.147.ch/", "cat": "mind", "ngo": 1}]},
-    {id:"at",flag:"🇦🇹",cont:"europe",names:{ko:"오스트리아",en:"Austria",ja:"オーストリア"},cards:[{"n": "Rat auf Draht", "url": "https://www.rataufdraht.at/", "cat": "mind", "ngo": 1}]},
-    {id:"se",flag:"🇸🇪",cont:"europe",names:{ko:"스웨덴",en:"Sweden",ja:"スウェーデン"},cards:[{"n": "Bris", "url": "https://www.bris.se/", "cat": "mind", "ngo": 1}]},
-    {id:"no",flag:"🇳🇴",cont:"europe",names:{ko:"노르웨이",en:"Norway",ja:"ノルウェー"},cards:[{"n": "Alarmtelefonen for barn og unge", "url": "https://www.116111.no/", "cat": "protect", "ngo": 1}]},
-    {id:"dk",flag:"🇩🇰",cont:"europe",names:{ko:"덴마크",en:"Denmark",ja:"デンマーク"},cards:[{"n": "BørneTelefonen / Børns Vilkår", "url": "https://bornetelefonen.dk/", "cat": "mind", "ngo": 1}]},
-    {id:"fi",flag:"🇫🇮",cont:"europe",names:{ko:"핀란드",en:"Finland",ja:"フィンランド"},cards:[{"n": "MLL Lasten ja nuorten puhelin", "url": "https://www.mll.fi/", "cat": "mind", "ngo": 1}]},
-    {id:"pl",flag:"🇵🇱",cont:"europe",names:{ko:"폴란드",en:"Poland",ja:"ポーランド"},cards:[{"n": "Fundacja Dajemy Dzieciom Siłę", "url": "https://116111.pl/", "cat": "mind", "ngo": 1}]},
-    {id:"cz",flag:"🇨🇿",cont:"europe",names:{ko:"체코",en:"Czechia",ja:"チェコ"},cards:[{"n": "Linka bezpečí", "url": "https://www.linkabezpeci.cz/", "cat": "mind", "ngo": 1}]},
-    {id:"gr",flag:"🇬🇷",cont:"europe",names:{ko:"그리스",en:"Greece",ja:"ギリシャ"},cards:[{"n": "The Smile of the Child / SOS", "url": "https://www.hamogelo.gr/", "cat": "protect", "ngo": 1}]},
+    {id:"tr",flag:"🇹🇷",cont:"asia",names:{ko:"터키",en:"Turkey",ja:"トルコ"},cards:[{"n": "Aile ve Sosyal Hizmetler Bakanlığı / Alo", "url": "https://www.aile.gov.tr/","tel":"183", "cat": "protect", "ngo": 1}]},
+    {id:"il",flag:"🇮🇱",cont:"asia",names:{ko:"이스라엘",en:"Israel",ja:"イスラエル"},cards:[{"n": "Child Online Protection Bureau / Hotline", "url": "https://www.gov.il/","tel":"105", "cat": "protect", "ngo": 1}]},
+    {id:"sa",flag:"🇸🇦",cont:"asia",names:{ko:"사우디아라비아",en:"Saudi Arabia",ja:"サウジアラビア"},cards:[{"n": "National Family Safety Program / Child Helpline", "url": "https://nfsp.mngha.med.sa/","tel":"116111", "cat": "protect", "ngo": 1}]},
+    {id:"ae",flag:"🇦🇪",cont:"asia",names:{ko:"아랍에미리트",en:"United Arab Emirates",ja:"アラブ首長国連邦"},cards:[{"n": "MoI Child Protection Centre", "url": "https://moi-cpc.ae/","tel":"116111","email":"116111@moi.gov.ae", "cat": "protect", "ngo": 1}]},
+    {id:"qa",flag:"🇶🇦",cont:"asia",names:{ko:"카타르",en:"Qatar",ja:"カタール"},cards:[{"n": "AMAN / Protection and Social Rehabilitation Centre", "url": "https://www.aman.org.qa/","tel":"919","email":"info@aman.org.qa", "cat": "protect", "ngo": 1}]},
+    {id:"nz",flag:"🇳🇿",cont:"asia",names:{ko:"뉴질랜드",en:"New Zealand",ja:"ニュージーランド"},cards:[{"n": "Youthline", "url": "https://youthline.co.nz/","tel":"0800 376 633","email":"talk@youthline.co.nz", "cat": "mind", "ngo": 1}]},
+    {id:"gb",flag:"🇬🇧",cont:"europe",names:{ko:"영국",en:"United Kingdom",ja:"イギリス"},cards:[{"n": "NSPCC Childline", "url": "https://www.childline.org.uk/","tel":"0800 1111","email":"help@nspcc.org.uk", "cat": "mind", "ngo": 1}]},
+    {id:"ie",flag:"🇮🇪",cont:"europe",names:{ko:"아일랜드",en:"Ireland",ja:"アイルランド"},cards:[{"n": "ISPCC Childline", "url": "https://www.childline.ie/","tel":"1800 66 66 66","email":"info@ispcc.ie", "cat": "mind", "ngo": 1}]},
+    {id:"fr",flag:"🇫🇷",cont:"europe",names:{ko:"프랑스",en:"France",ja:"フランス"},cards:[{"n": "Allô / SNATED", "url": "https://www.allo119.gouv.fr/","tel":"119","email":"snated.contact@france-enfance-protegee.fr", "cat": "protect", "ngo": 1}]},
+    {id:"de",flag:"🇩🇪",cont:"europe",names:{ko:"독일",en:"Germany",ja:"ドイツ"},cards:[{"n": "Nummer gegen Kummer", "url": "https://www.nummergegenkummer.de/","tel":"116 111","email":"info@nummergegenkummer.de", "cat": "mind", "ngo": 1}]},
+    {id:"es",flag:"🇪🇸",cont:"europe",names:{ko:"스페인",en:"Spain",ja:"スペイン"},cards:[{"n": "Fundación ANAR", "url": "https://www.anar.org/","tel":"900 20 20 10","email":"centralita@anar.org", "cat": "mind", "ngo": 1}]},
+    {id:"pt",flag:"🇵🇹",cont:"europe",names:{ko:"포르투갈",en:"Portugal",ja:"ポルトガル"},cards:[{"n": "IAC / SOS Criança e Jovem", "url": "https://iacrianca.pt/","tel":"116 111","email":"soscrianca@iacrianca.pt", "cat": "mind", "ngo": 1}]},
+    {id:"it",flag:"🇮🇹",cont:"europe",names:{ko:"이탈리아",en:"Italy",ja:"イタリア"},cards:[{"n": "Telefono Azzurro / Ascolto", "url": "https://azzurro.it/","tel":"19696","email":"info@azzurro.it", "cat": "mind", "ngo": 1}]},
+    {id:"nl",flag:"🇳🇱",cont:"europe",names:{ko:"네덜란드",en:"Netherlands",ja:"オランダ"},cards:[{"n": "De Kindertelefoon", "url": "https://www.kindertelefoon.nl/","tel":"0800-0432","email":"landelijkbureau@kindertelefoon.nl", "cat": "mind", "ngo": 1}]},
+    {id:"be",flag:"🇧🇪",cont:"europe",names:{ko:"벨기에",en:"Belgium",ja:"ベルギー"},cards:[{"n": "Awel (네덜란드어 서비스)", "url": "https://www.awel.be/","tel":"102","email":"info@awel.be", "cat": "mind", "ngo": 1}]},
+    {id:"ch",flag:"🇨🇭",cont:"europe",names:{ko:"스위스",en:"Switzerland",ja:"スイス"},cards:[{"n": "Pro Juventute", "url": "https://www.147.ch/","tel":"147","email":"beratung@147.ch", "cat": "mind", "ngo": 1}]},
+    {id:"at",flag:"🇦🇹",cont:"europe",names:{ko:"오스트리아",en:"Austria",ja:"オーストリア"},cards:[{"n": "Rat auf Draht", "url": "https://www.rataufdraht.at/","tel":"147","email":"147@rataufdraht.at", "cat": "mind", "ngo": 1}]},
+    {id:"se",flag:"🇸🇪",cont:"europe",names:{ko:"스웨덴",en:"Sweden",ja:"スウェーデン"},cards:[{"n": "Bris", "url": "https://www.bris.se/","tel":"116 111","email":"info@bris.se", "cat": "mind", "ngo": 1}]},
+    {id:"no",flag:"🇳🇴",cont:"europe",names:{ko:"노르웨이",en:"Norway",ja:"ノルウェー"},cards:[{"n": "Alarmtelefonen for barn og unge", "url": "https://www.116111.no/","tel":"116 111","email":"alarm@116111.no", "cat": "protect", "ngo": 1}]},
+    {id:"dk",flag:"🇩🇰",cont:"europe",names:{ko:"덴마크",en:"Denmark",ja:"デンマーク"},cards:[{"n": "BørneTelefonen / Børns Vilkår", "url": "https://bornetelefonen.dk/","tel":"116111","email":"bv@bornsvilkar.dk", "cat": "mind", "ngo": 1}]},
+    {id:"fi",flag:"🇫🇮",cont:"europe",names:{ko:"핀란드",en:"Finland",ja:"フィンランド"},cards:[{"n": "MLL Lasten ja nuorten puhelin", "url": "https://www.mll.fi/","tel":"116 111","email":"mll@mll.fi", "cat": "mind", "ngo": 1}]},
+    {id:"pl",flag:"🇵🇱",cont:"europe",names:{ko:"폴란드",en:"Poland",ja:"ポーランド"},cards:[{"n": "Fundacja Dajemy Dzieciom Siłę", "url": "https://116111.pl/","tel":"116 111","email":"biuro@fdds.pl", "cat": "mind", "ngo": 1}]},
+    {id:"cz",flag:"🇨🇿",cont:"europe",names:{ko:"체코",en:"Czechia",ja:"チェコ"},cards:[{"n": "Linka bezpečí", "url": "https://www.linkabezpeci.cz/","tel":"116 111","email":"pomoc@linkabezpeci.cz", "cat": "mind", "ngo": 1}]},
+    {id:"gr",flag:"🇬🇷",cont:"europe",names:{ko:"그리스",en:"Greece",ja:"ギリシャ"},cards:[{"n": "The Smile of the Child / SOS", "url": "https://www.hamogelo.gr/","tel":"116111","email":"info@hamogelo.gr", "cat": "protect", "ngo": 1}]},
     {id:"ru",flag:"🇷🇺",cont:"europe",names:{ko:"러시아",en:"Russia",ja:"ロシア"},cards:[C.ru]},
-    {id:"ua",flag:"🇺🇦",cont:"europe",names:{ko:"우크라이나",en:"Ukraine",ja:"ウクライナ"},cards:[{"n": "La Strada–Ukraine / National Hotline for Children and Youth", "url": "https://la-strada.org.ua/", "cat": "mind", "ngo": 1}]},
-    {id:"bg",flag:"🇧🇬",cont:"europe",names:{ko:"불가리아",en:"Bulgaria",ja:"ブルガリア"},cards:[{"n": "국가 아동전화 / 아동보호청 (SACP)", "url": "https://www.116111.bg/", "cat": "protect", "ngo": 1}]},
-    {id:"lt",flag:"🇱🇹",cont:"europe",names:{ko:"리투아니아",en:"Lithuania",ja:"リトアニア"},cards:[{"n": "Vaikų linija", "url": "https://www.vaikulinija.lt/", "cat": "mind", "ngo": 1}]},
-    {id:"lv",flag:"🇱🇻",cont:"europe",names:{ko:"라트비아",en:"Latvia",ja:"ラトビア"},cards:[{"n": "Bērnu aizsardzības centrs", "url": "https://uzticibastalrunis.lv/", "cat": "mind", "ngo": 1}]},
-    {id:"ee",flag:"🇪🇪",cont:"europe",names:{ko:"에스토니아",en:"Estonia",ja:"エストニア"},cards:[{"n": "Lasteabi", "url": "https://sotsiaalkindlustusamet.ee/", "cat": "protect", "ngo": 1}]},
-    {id:"sk",flag:"🇸🇰",cont:"europe",names:{ko:"슬로바키아",en:"Slovakia",ja:"スロバキア"},cards:[{"n": "Linka detskej istoty", "url": "https://ldi.sk/", "cat": "mind", "ngo": 1}]},
-    {id:"ro",flag:"🇷🇴",cont:"europe",names:{ko:"루마니아",en:"Romania",ja:"ルーマニア"},cards:[{"n": "Asociația Telefonul Copilului", "url": "https://telefonulcopilului.ro/", "cat": "mind", "ngo": 1},{"n": "정부 아동보호 신고", "url": "https://copii.gov.ro/", "cat": "protect", "ngo": 1}]},
-    {id:"hu",flag:"🇭🇺",cont:"europe",names:{ko:"헝가리",en:"Hungary",ja:"ハンガリー"},cards:[{"n": "Kék Vonal Gyermekkrízis Alapítvány", "url": "https://www.kek-vonal.hu/", "cat": "mind", "ngo": 1}]},
-    {id:"hr",flag:"🇭🇷",cont:"europe",names:{ko:"크로아티아",en:"Croatia",ja:"クロアチア"},cards:[{"n": "Hrabri telefon", "url": "https://hrabritelefon.hr/", "cat": "mind", "ngo": 1}]},
-    {id:"rs",flag:"🇷🇸",cont:"europe",names:{ko:"세르비아",en:"Serbia",ja:"セルビア"},cards:[{"n": "NADEL", "url": "https://www.116111.rs/", "cat": "mind", "ngo": 1}]},
-    {id:"si",flag:"🇸🇮",cont:"europe",names:{ko:"슬로베니아",en:"Slovenia",ja:"スロベニア"},cards:[{"n": "TOM telefon / ZPMS", "url": "https://e-tom.si/", "cat": "mind", "ngo": 1}]},
-    {id:"is",flag:"🇮🇸",cont:"europe",names:{ko:"아이슬란드",en:"Iceland",ja:"アイスランド"},cards:[{"n": "Barnaheill", "url": "https://barnaheill.is/", "cat": "mind", "ngo": 1},{"n": "아이슬란드 적십자", "url": "https://www.raudikrossinn.is/", "cat": "mind", "ngo": 1}]},
-    {id:"al",flag:"🇦🇱",cont:"europe",names:{ko:"알바니아",en:"Albania",ja:"アルバニア"},cards:[{"n": "ALO", "url": "https://alo116.al/", "cat": "mind", "ngo": 1}]},
-    {id:"ba",flag:"🇧🇦",cont:"europe",names:{ko:"보스니아 헤르체고비나",en:"Bosnia and Herzegovina",ja:"ボスニア・ヘルツェゴビナ"},cards:[{"n": "Plavi telefon / Nova Generacija", "url": "https://novageneracija.org/", "cat": "mind", "ngo": 1}]},
-    {id:"li",flag:"🇱🇮",cont:"europe",names:{ko:"리히텐슈타인",en:"Liechtenstein",ja:"リヒテンシュタイン"},cards:[{"n": "Sorgentelefon / Pro Juventute", "url": "https://www.147.ch/", "cat": "mind", "ngo": 1}]},
-    {id:"lu",flag:"🇱🇺",cont:"europe",names:{ko:"룩셈부르크",en:"Luxembourg",ja:"ルクセンブルク"},cards:[{"n": "Kanner-Jugendtelefon (KJT)", "url": "https://www.kjt.lu/", "cat": "mind", "ngo": 1}]},
-    {id:"mt",flag:"🇲🇹",cont:"europe",names:{ko:"몰타",en:"Malta",ja:"マルタ"},cards:[{"n": "Aġenżija Appoġġ / FSWS", "url": "https://fsws.gov.mt/", "cat": "mind", "ngo": 1}]},
-    {id:"md",flag:"🇲🇩",cont:"europe",names:{ko:"몰도바",en:"Moldova",ja:"モルドバ"},cards:[{"n": "Telefonul Copilului", "url": "https://telefonulcopilului.md/", "cat": "protect", "ngo": 1}]},
-    {id:"me",flag:"🇲🇪",cont:"europe",names:{ko:"몬테네그로",en:"Montenegro",ja:"モンテネグロ"},cards:[{"n": "SOS telefon za djecu i mlade", "url": "https://116111.me/", "cat": "mind", "ngo": 1}]},
-    {id:"mk",flag:"🇲🇰",cont:"europe",names:{ko:"북마케도니아",en:"North Macedonia",ja:"北マケドニア"},cards:[{"n": "Alo Bushavko / Megjashi", "url": "https://alobushavko.mk/", "cat": "mind", "ngo": 1}]},
-    {id:"ad",flag:"🇦🇩",cont:"europe",names:{ko:"안도라",en:"Andorra",ja:"アンドラ"},cards:[{"n": "사회부 아동·청소년 부서", "url": "https://www.govern.ad/", "cat": "protect", "ngo": 1}]},
-    {id:"mc",flag:"🇲🇨",cont:"europe",names:{ko:"모나코",en:"Monaco",ja:"モナコ"},cards:[{"n": "DASO 사회복지·폭력 피해 지원", "url": "https://www.gouv.mc/", "cat": "mind", "ngo": 1},{"n": "경찰 미성년자·사회보호과", "url": "https://www.gouv.mc/", "cat": "protect", "ngo": 1}]},
-    {id:"sm",flag:"🇸🇲",cont:"europe",names:{ko:"산마리노",en:"San Marino",ja:"サンマリノ"},cards:[{"n": "ISS Servizio Minori", "url": "https://www.iss.sm/", "cat": "mind", "ngo": 1}]},
+    {id:"ua",flag:"🇺🇦",cont:"europe",names:{ko:"우크라이나",en:"Ukraine",ja:"ウクライナ"},cards:[{"n": "La Strada–Ukraine / National Hotline for Children and Youth", "url": "https://la-strada.org.ua/","tel":"116 111","email":"info@la-strada.org.ua", "cat": "mind", "ngo": 1}]},
+    {id:"bg",flag:"🇧🇬",cont:"europe",names:{ko:"불가리아",en:"Bulgaria",ja:"ブルガリア"},cards:[{"n": "국가 아동전화 / 아동보호청 (SACP)", "url": "https://www.116111.bg/","tel":"116 111","email":"sacp@sacp.government.bg", "cat": "protect", "ngo": 1}]},
+    {id:"lt",flag:"🇱🇹",cont:"europe",names:{ko:"리투아니아",en:"Lithuania",ja:"リトアニア"},cards:[{"n": "Vaikų linija", "url": "https://www.vaikulinija.lt/","tel":"116 111","email":"info@vaikulinija.lt", "cat": "mind", "ngo": 1}]},
+    {id:"lv",flag:"🇱🇻",cont:"europe",names:{ko:"라트비아",en:"Latvia",ja:"ラトビア"},cards:[{"n": "Bērnu aizsardzības centrs", "url": "https://uzticibastalrunis.lv/","tel":"116111","email":"uzticibaspasts116111@bac.gov.lv", "cat": "mind", "ngo": 1}]},
+    {id:"ee",flag:"🇪🇪",cont:"europe",names:{ko:"에스토니아",en:"Estonia",ja:"エストニア"},cards:[{"n": "Lasteabi", "url": "https://sotsiaalkindlustusamet.ee/","tel":"116111","email":"info@lasteabi.ee", "cat": "protect", "ngo": 1}]},
+    {id:"sk",flag:"🇸🇰",cont:"europe",names:{ko:"슬로바키아",en:"Slovakia",ja:"スロバキア"},cards:[{"n": "Linka detskej istoty", "url": "https://ldi.sk/","tel":"116 111","email":"116111@ldi.sk", "cat": "mind", "ngo": 1}]},
+    {id:"ro",flag:"🇷🇴",cont:"europe",names:{ko:"루마니아",en:"Romania",ja:"ルーマニア"},cards:[{"n": "Asociația Telefonul Copilului", "url": "https://telefonulcopilului.ro/","tel":"116 111","email":"116111@telefonulcopilului.ro", "cat": "mind", "ngo": 1},{"n": "정부 아동보호 신고", "url": "https://copii.gov.ro/","tel":"021 310 07 89","email":"office@anpdca.ro", "cat": "protect", "ngo": 1}]},
+    {id:"hu",flag:"🇭🇺",cont:"europe",names:{ko:"헝가리",en:"Hungary",ja:"ハンガリー"},cards:[{"n": "Kék Vonal Gyermekkrízis Alapítvány", "url": "https://www.kek-vonal.hu/","tel":"116-111","email":"info@kek-vonal.hu", "cat": "mind", "ngo": 1}]},
+    {id:"hr",flag:"🇭🇷",cont:"europe",names:{ko:"크로아티아",en:"Croatia",ja:"クロアチア"},cards:[{"n": "Hrabri telefon", "url": "https://hrabritelefon.hr/","tel":"116 111","email":"savjet@hrabritelefon.hr", "cat": "mind", "ngo": 1}]},
+    {id:"rs",flag:"🇷🇸",cont:"europe",names:{ko:"세르비아",en:"Serbia",ja:"セルビア"},cards:[{"n": "NADEL", "url": "https://www.116111.rs/","tel":"116 111", "cat": "mind", "ngo": 1}]},
+    {id:"si",flag:"🇸🇮",cont:"europe",names:{ko:"슬로베니아",en:"Slovenia",ja:"スロベニア"},cards:[{"n": "TOM telefon / ZPMS", "url": "https://e-tom.si/","tel":"116 111","email":"tom@zpms.si", "cat": "mind", "ngo": 1}]},
+    {id:"is",flag:"🇮🇸",cont:"europe",names:{ko:"아이슬란드",en:"Iceland",ja:"アイスランド"},cards:[{"n": "Barnaheill", "url": "https://barnaheill.is/","tel":"+354 553 5900","email":"barnaheill@barnaheill.is", "cat": "mind", "ngo": 1},{"n": "아이슬란드 적십자", "url": "https://www.raudikrossinn.is/","tel":"1717","email":"central@redcross.is", "cat": "mind", "ngo": 1}]},
+    {id:"al",flag:"🇦🇱",cont:"europe",names:{ko:"알바니아",en:"Albania",ja:"アルバニア"},cards:[{"n": "ALO", "url": "https://alo116.al/","tel":"116 111","email":"alo116@alo116.al", "cat": "mind", "ngo": 1}]},
+    {id:"ba",flag:"🇧🇦",cont:"europe",names:{ko:"보스니아 헤르체고비나",en:"Bosnia and Herzegovina",ja:"ボスニア・ヘルツェゴビナ"},cards:[{"n": "Plavi telefon / Nova Generacija", "url": "https://novageneracija.org/","tel":"080 05 03 05","email":"plavi.telefon@novageneracija.org", "cat": "mind", "ngo": 1}]},
+    {id:"li",flag:"🇱🇮",cont:"europe",names:{ko:"리히텐슈타인",en:"Liechtenstein",ja:"リヒテンシュタイン"},cards:[{"n": "Sorgentelefon / Pro Juventute", "url": "https://www.147.ch/","tel":"147","email":"beratung@147.ch", "cat": "mind", "ngo": 1}]},
+    {id:"lu",flag:"🇱🇺",cont:"europe",names:{ko:"룩셈부르크",en:"Luxembourg",ja:"ルクセンブルク"},cards:[{"n": "Kanner-Jugendtelefon (KJT)", "url": "https://www.kjt.lu/","tel":"116111", "cat": "mind", "ngo": 1}]},
+    {id:"mt",flag:"🇲🇹",cont:"europe",names:{ko:"몰타",en:"Malta",ja:"マルタ"},cards:[{"n": "Aġenżija Appoġġ / FSWS", "url": "https://fsws.gov.mt/","tel":"179","email":"appogg@gov.mt", "cat": "mind", "ngo": 1}]},
+    {id:"md",flag:"🇲🇩",cont:"europe",names:{ko:"몰도바",en:"Moldova",ja:"モルドバ"},cards:[{"n": "Telefonul Copilului", "url": "https://telefonulcopilului.md/","tel":"116 111","email":"telefonul.copilului@social.gov.md", "cat": "protect", "ngo": 1}]},
+    {id:"me",flag:"🇲🇪",cont:"europe",names:{ko:"몬테네그로",en:"Montenegro",ja:"モンテネグロ"},cards:[{"n": "SOS telefon za djecu i mlade", "url": "https://116111.me/","tel":"116 111", "cat": "mind", "ngo": 1}]},
+    {id:"mk",flag:"🇲🇰",cont:"europe",names:{ko:"북마케도니아",en:"North Macedonia",ja:"北マケドニア"},cards:[{"n": "Alo Bushavko / Megjashi", "url": "https://alobushavko.mk/","tel":"116 111","email":"alobushavko@childrensembassy.org.mk", "cat": "mind", "ngo": 1}]},
+    {id:"ad",flag:"🇦🇩",cont:"europe",names:{ko:"안도라",en:"Andorra",ja:"アンドラ"},cards:[{"n": "사회부 아동·청소년 부서", "url": "https://www.govern.ad/","tel":"+376 874800","email":"infancia@govern.ad", "cat": "protect", "ngo": 1}]},
+    {id:"mc",flag:"🇲🇨",cont:"europe",names:{ko:"모나코",en:"Monaco",ja:"モナコ"},cards:[{"n": "DASO 사회복지·폭력 피해 지원", "url": "https://www.gouv.mc/","tel":"(+377) 98 98 41 00","email":"daso@gouv.mc", "cat": "mind", "ngo": 1},{"n": "경찰 미성년자·사회보호과", "url": "https://www.gouv.mc/","tel":"(+377) 93 15 31 58", "cat": "protect", "ngo": 1}]},
+    {id:"sm",flag:"🇸🇲",cont:"europe",names:{ko:"산마리노",en:"San Marino",ja:"サンマリノ"},cards:[{"n": "ISS Servizio Minori", "url": "https://www.iss.sm/","tel":"0549 986100","email":"servizio.minori@iss.sm", "cat": "mind", "ngo": 1}]},
     {id:"va",flag:"🇻🇦",cont:"europe",names:{ko:"바티칸",en:"Vatican City",ja:"バチカン"},cards:[{"n": "Vicariate / Vatican City State", "cat": "protect", "ngo": 1, "url": "https://www.vatican.va/"}]},
     {id:"za",flag:"🇿🇦",cont:"africa",names:{ko:"남아프리카공화국",en:"South Africa",ja:"南アフリカ"},cards:[C.enZA]},
-    {id:"ke",flag:"🇰🇪",cont:"africa",names:{ko:"케냐",en:"Kenya",ja:"ケニア"},cards:[{"n": "Childline Kenya / National Child Helpline", "url": "https://childlinekenya.co.ke/", "cat": "protect", "ngo": 1}]},
-    {id:"ng",flag:"🇳🇬",cont:"africa",names:{ko:"나이지리아",en:"Nigeria",ja:"ナイジェリア"},cards:[{"n": "Cece Yara Child Advocacy Centre", "url": "https://ceceyara.org/", "cat": "protect", "ngo": 1}]},
-    {id:"eg",flag:"🇪🇬",cont:"africa",names:{ko:"이집트",en:"Egypt",ja:"エジプト"},cards:[{"n": "National Council for Childhood and Motherhood / Child Helpline", "url": "https://nccm.gov.eg/", "cat": "protect", "ngo": 1}]},
-    {id:"ma",flag:"🇲🇦",cont:"africa",names:{ko:"모로코",en:"Morocco",ja:"モロッコ"},cards:[{"n": "ONDE", "url": "https://www.onde.ma/", "cat": "protect", "ngo": 1}]},
+    {id:"ke",flag:"🇰🇪",cont:"africa",names:{ko:"케냐",en:"Kenya",ja:"ケニア"},cards:[{"n": "Childline Kenya / National Child Helpline", "url": "https://childlinekenya.co.ke/","tel":"116","email":"116@childlinekenya.co.ke", "cat": "protect", "ngo": 1}]},
+    {id:"ng",flag:"🇳🇬",cont:"africa",names:{ko:"나이지리아",en:"Nigeria",ja:"ナイジェリア"},cards:[{"n": "Cece Yara Child Advocacy Centre", "url": "https://ceceyara.org/","tel":"0800 800 8001","email":"help@ceceyara.org", "cat": "protect", "ngo": 1}]},
+    {id:"eg",flag:"🇪🇬",cont:"africa",names:{ko:"이집트",en:"Egypt",ja:"エジプト"},cards:[{"n": "National Council for Childhood and Motherhood / Child Helpline", "url": "https://nccm.gov.eg/","tel":"16000", "cat": "protect", "ngo": 1}]},
+    {id:"ma",flag:"🇲🇦",cont:"africa",names:{ko:"모로코",en:"Morocco",ja:"モロッコ"},cards:[{"n": "ONDE", "url": "https://www.onde.ma/","tel":"2511","email":"2511@onde.ma", "cat": "protect", "ngo": 1}]},
     {id:"ca",flag:"🇨🇦",cont:"americas",names:{ko:"캐나다",en:"Canada",ja:"カナダ"},
-     cards:[{n:"Kids Help Phone",url:"https://kidshelpphone.ca/",cat:"mind"}]},
+     cards:[{n:"Kids Help Phone",url:"https://kidshelpphone.ca/",tel:"1-800-668-6868",tel:"1-800-668-6868",cat:"mind"}]},
     {id:"us",flag:"🇺🇸",cont:"americas",names:{ko:"미국",en:"United States",ja:"アメリカ"},cards:[C.en]},
     {id:"mx",flag:"🇲🇽",cont:"americas",names:{ko:"멕시코",en:"Mexico",ja:"メキシコ"},
-     cards:[{n:"Línea de la Vida",url:"https://www.gob.mx/",cat:"mind"}]},
+     cards:[{n:"Línea de la Vida",url:"https://www.gob.mx/",tel:"800-911-2000",email:"conasama@salud.gob.mx",tel:"800-911-2000",email:"conasama@salud.gob.mx",cat:"mind"}]},
     {id:"gt",flag:"🇬🇹",cont:"americas",names:{ko:"과테말라",en:"Guatemala",ja:"グアテマラ"},
-     cards:[{n:"Línea Cuéntalo",url:"https://upcv.gob.gt/",cat:"protect"}]},
+     cards:[{n:"Línea Cuéntalo",url:"https://upcv.gob.gt/",tel:"1510",email:"infopubsvet@svet.gob.gt",tel:"1510",email:"infopubsvet@svet.gob.gt",cat:"protect"}]},
     {id:"cr",flag:"🇨🇷",cont:"americas",names:{ko:"코스타리카",en:"Costa Rica",ja:"コスタリカ"},
-     cards:[{n:"PANI · Línea",url:"https://pani.go.cr/",cat:"mind"}]},
+     cards:[{n:"PANI · Línea",url:"https://pani.go.cr/",tel:"1147",email:"coi@pani.go.cr",tel:"1147",email:"coi@pani.go.cr",cat:"mind"}]},
     {id:"pa",flag:"🇵🇦",cont:"americas",names:{ko:"파나마",en:"Panama",ja:"パナマ"},
-     cards:[{n:"SENNIAF",url:"https://senniaf.gob.pa/",cat:"protect"}]},
+     cards:[{n:"SENNIAF",url:"https://senniaf.gob.pa/",tel:"6378-3466",tel:"6378-3466",cat:"protect"}]},
     {id:"do",flag:"🇩🇴",cont:"americas",names:{ko:"도미니카공화국",en:"Dominican Republic",ja:"ドミニカ共和国"},
-     cards:[{n:"Línea Vida",url:"https://conani.gob.do/",cat:"protect"}]},
+     cards:[{n:"Línea Vida",url:"https://conani.gob.do/",tel:"809 200-1202",email:"info@conani.gob.do",tel:"809 200-1202",email:"info@conani.gob.do",cat:"protect"}]},
     {id:"co",flag:"🇨🇴",cont:"americas",names:{ko:"콜롬비아",en:"Colombia",ja:"コロンビア"},
-     cards:[{n:"ICBF · Línea",url:"https://www.icbf.gov.co/",cat:"protect"}]},
+     cards:[{n:"ICBF · Línea",url:"https://www.icbf.gov.co/",tel:"141",email:"atencionalciudadano@icbf.gov.co",tel:"141",email:"atencionalciudadano@icbf.gov.co",cat:"protect"}]},
     {id:"ve",flag:"🇻🇪",cont:"americas",names:{ko:"베네수엘라",en:"Venezuela",ja:"ベネズエラ"},
      cards:[{n:"IDENNA",url:"https://idenna.gob.ve/",cat:"protect"}]},
     {id:"ec",flag:"🇪🇨",cont:"americas",names:{ko:"에콰도르",en:"Ecuador",ja:"エクアドル"},
-     cards:[{n:"DELITO",url:"https://www.policia.gob.ec/",cat:"protect"}]},
+     cards:[{n:"DELITO",url:"https://www.policia.gob.ec/",tel:"1800 335486",tel:"1800 335486",cat:"protect"}]},
     {id:"pe",flag:"🇵🇪",cont:"americas",names:{ko:"페루",en:"Peru",ja:"ペルー"},
-     cards:[{n:"Línea",url:"https://www.gob.pe/",cat:"protect"},
-      {n:"Línea ANNA",url:"https://www.gob.pe/",cat:"mind"}]},
+     cards:[{n:"Línea 100",url:"https://www.gob.pe/",cat:"protect",tel:"100"},
+      {n:"Línea ANNA",url:"https://www.gob.pe/",cat:"mind",tel:"1810"}]},
     {id:"br",flag:"🇧🇷",cont:"americas",names:{ko:"브라질",en:"Brazil",ja:"ブラジル"},
-     cards:[{n:"CVV · Centro de Valorização da Vida",url:"https://cvv.org.br/",cat:"mind"},
-      {n:"Disque Direitos Humanos",url:"https://www.gov.br/",cat:"protect"}]},
+     cards:[{n:"CVV · Centro de Valorização da Vida",url:"https://cvv.org.br/",tel:"188",email:"apoioemocional@cvv.org.br",tel:"188",email:"apoioemocional@cvv.org.br",cat:"mind"},
+      {n:"Disque Direitos Humanos",url:"https://www.gov.br/",tel:"100",email:"ouvidoria@mdh.gov.br",tel:"100",email:"ouvidoria@mdh.gov.br",cat:"protect"}]},
     {id:"bo",flag:"🇧🇴",cont:"americas",names:{ko:"볼리비아",en:"Bolivia",ja:"ボリビア"},
-     cards:[{n:"Familia Segura",url:"https://www.unicef.org/",cat:"mind"}]},
+     cards:[{n:"Familia Segura",url:"https://www.unicef.org/",tel:"800 11 3040",email:"bolivia@unicef.org",tel:"800 11 3040",email:"bolivia@unicef.org",cat:"mind"}]},
     {id:"py",flag:"🇵🇾",cont:"americas",names:{ko:"파라과이",en:"Paraguay",ja:"パラグアイ"},
-     cards:[{n:"Fono Ayuda",url:"https://minna.gov.py/",cat:"protect"}]},
+     cards:[{n:"Fono Ayuda",url:"https://minna.gov.py/",tel:"147",email:"secretariageneral@minna.gov.py",tel:"147",email:"secretariageneral@minna.gov.py",cat:"protect"}]},
     {id:"cl",flag:"🇨🇱",cont:"americas",names:{ko:"칠레",en:"Chile",ja:"チリ"},
      cards:[{n:"Línea Libre",url:"https://linealibre.cl/",cat:"mind"}]},
     {id:"ar",flag:"🇦🇷",cont:"americas",names:{ko:"아르헨티나",en:"Argentina",ja:"アルゼンチン"},
-     cards:[{n:"Línea",url:"https://www.argentina.gob.ar/",cat:"protect"}]},
+     cards:[{n:"Línea 102",url:"https://www.argentina.gob.ar/",cat:"protect",tel:"102"}]},
     {id:"uy",flag:"🇺🇾",cont:"americas",names:{ko:"우루과이",en:"Uruguay",ja:"ウルグアイ"},
-     cards:[{n:"Línea Azul · INAU",url:"https://inau.gub.uy/",cat:"protect"}]}
+     cards:[{n:"Línea Azul · INAU",url:"https://inau.gub.uy/",tel:"0800 5050",email:"lineaazul@inau.gub.uy",tel:"0800 5050",email:"lineaazul@inau.gub.uy",cat:"protect"}]}
   ];
   /* A few card names were written in Korean, so those names
      are shown in English, Japanese or Bengali when that is
@@ -1773,8 +1782,8 @@ window.__tigerCounselHTML = function(lang, continent, mode){
     bn:{n:"Geumcheon Foreign Residents Center"}
   }[lang] || {n:"Geumcheon Foreign Residents Center"};
   var CENTER_CARDS = {kr:[
-    {n:CENTER_KR.n,url:"https://www.gcfrc.or.kr/"},
-    {label:lbl.inKorea+" · "+cl.cat,n:lbl.danuri,url:"https://www.liveinkorea.kr/"}
+    {n:CENTER_KR.n,url:"https://www.gcfrc.or.kr/",tel:"02-868-5208",email:"gcgmc@naver.com",emailLabel:{ko:"기관 문의:",ja:"機関への問い合わせ:",en:"Office enquiries:"}[lang]||"Office enquiries:"},
+    {label:lbl.inKorea+" · "+cl.cat,n:lbl.danuri,url:"https://www.liveinkorea.kr/",tel:"1577-1366"}
   ]};
   /* Classes for foreigners nearby: same continent -> flag
      flow, and the list shows each class place. Only checked classes are
@@ -1810,7 +1819,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
     backCountry:ui.backCountry, local:ui.local,
     cat:ui.otherClass, checking:ui.checking}); }
   var CLASS_CARDS = {kr:[
-    {n:CENTER_KR.n,url:"https://www.gcfrc.or.kr/"}
+    {n:CENTER_KR.n,url:"https://www.gcfrc.or.kr/",tel:"02-868-5208",email:"gcgmc@naver.com",emailLabel:{ko:"기관 문의:",ja:"機関への問い合わせ:",en:"Office enquiries:"}[lang]||"Office enquiries:"}
   ]};
   /* Pressing a banner opens the next story, not a plain
      dropdown: the friends hold magnifying glasses and
@@ -2133,25 +2142,25 @@ window.__tigerCounselHTML = function(lang, continent, mode){
               ? ((H.centers[c.id]||[]).length
                   ? H.centers[c.id].map(function(k){
                       return H.card(k.label||(H.cl.cat+" · "+nameOf(c)),
-                        k.n,k.url);
+                        k.n,k.url,k.tel,k.email,k.emailLabel);
                     }).join("")
                   : (H.cl.checking ? '<p style="margin:10px 0 0;line-height:1.7">' + H.cl.checking + '</p>' : ''))
               : panel.dataset.helpPanel==="class"
               ? ((H.classes[c.id]||[]).length
                   ? H.classes[c.id].map(function(k){
                       return H.card(k.label||(H.kl.cat+" · "+nameOf(c)),
-                        k.n,k.url);
+                        k.n,k.url,k.tel,k.email,k.emailLabel);
                     }).join("")
                   : (H.kl.checking ? '<p style="margin:10px 0 0;line-height:1.7">' + H.kl.checking + '</p>' : ''))
               : (c.id==="jp" && window.FIND_JAPAN)
               ? window.FIND_JAPAN.map(function(k){
                   function tx(o){ return o[H.lang]||o.en; }
                   return H.card(H.lbl.mind+" · "+nameOf(c),
-                    tx(k.name),k.url);
+                    tx(k.name),k.url,k.tel,k.email,k.emailLabel);
                 }).join("")
               : c.cards.map(function(k){
                   return H.card(k.label||(H.lbl[k.cat]+" · "+nameOf(c)),
-                    k.n,k.url);
+                    k.n,k.url,k.tel,k.email,k.emailLabel);
                 }).join(""))
           + '<p style="margin:10px 0 0;line-height:1.7;font-size:16px">'+labels().local+'</p>';
         stepMorph(countryCap);
@@ -6353,21 +6362,21 @@ en:{banner:"Shall we find out more help lines near by?",hint:"Where would you li
 var FIND_BANNER = {"bn": "কাছের আরও সাহায্যের জায়গা খুঁজে দেখব?", "zh": "要不要再找找附近的帮助机构？", "yue": "要唔要再搵吓附近嘅幫助機構？", "es": "¿Buscamos más ayuda cerca?", "vi": "Mình tìm thêm nơi giúp đỡ gần đây nhé?", "th": "มาหาที่ช่วยเหลือใกล้ ๆ เพิ่มกันไหม?", "id": "Mau cari bantuan lain di dekat sini?", "ar": "هل نبحث عن مزيد من المساعدة القريبة؟", "nl": "Zullen we meer hulp in de buurt zoeken?", "fr": "On cherche plus d'aide près d'ici ?", "de": "Suchen wir mehr Hilfe in der Nähe?", "he": "נחפש עוד עזרה בקרבת מקום?", "hi": "क्या पास में और मदद खोजें?", "it": "Cerchiamo altri aiuti vicino a noi?", "ms": "Jom cari lagi bantuan berdekatan?", "mr": "जवळ आणखी मदत शोधूया का?", "pl": "Poszukajmy więcej pomocy w pobliżu?", "pt": "Vamos procurar mais ajuda por perto?", "tl": "Maghanap pa tayo ng tulong na malapit?", "ta": "அருகில் இன்னும் உதவி தேடலாமா?", "te": "దగ్గరలో మరింత సహాయం వెతుకుదామా?", "tr": "Yakında daha fazla yardım arayalım mı?", "ru": "Поищем ещё помощь рядом?", "uk": "Пошукаймо ще допомогу поруч?", "bg": "Да потърсим още помощ наблизо?", "sr": "Да потражимо још помоћи у близини?", "hr": "Potražimo još pomoći u blizini?", "bs": "Potražimo još pomoći u blizini?", "mk": "Да побараме уште помош во близина?", "sl": "Poiščimo še pomoč v bližini?", "sk": "Nájdeme ešte pomoc nablízku?", "cs": "Najdeme ještě pomoc nablízku?", "da": "Skal vi finde mere hjælp i nærheden?", "sv": "Ska vi hitta mer hjälp i närheten?", "no": "Skal vi finne mer hjelp i nærheten?", "fi": "Etsitäänkö lisää apua läheltä?", "et": "Kas otsime lähedalt veel abi?", "lv": "Vai meklēsim vēl palīdzību tuvumā?", "lt": "Ar paieškosime dar pagalbos netoliese?", "el": "Να βρούμε κι άλλη βοήθεια κοντά;", "hu": "Keressünk még segítséget a közelben?", "ro": "Să căutăm mai mult ajutor în apropiere?", "sq": "Të kërkojmë më shumë ndihmë afër?", "hy": "Փնտրե՞նք ևս օգնություն մոտակայքում", "ka": "ვეძებოთ კიდევ დახმარება ახლოს?", "az": "Yaxınlıqda daha çox kömək axtaraq?", "kk": "Жақын жерден тағы көмек іздейік пе?", "ky": "Жакын жерден дагы жардам издейлиби?", "tg": "Боз дар наздикӣ ёрӣ ҷӯем?", "uz": "Yaqin atrofdan yana yordam qidiraylikmi?", "tk": "Ýakyn ýerden ýene kömek gözläliňmi?", "mn": "Ойр хавиас дахин тусламж хайх уу?", "ne": "नजिकै अझै सहयोग खोजौं?", "my": "အနီးအနားမှာ အကူအညီ ထပ်ရှာကြမလား?", "pa": "ਨੇੜੇ ਹੋਰ ਮਦਦ ਲੱਭੀਏ?", "gu": "નજીકમાં વધુ મદદ શોધીએ?", "ml": "അടുത്ത് കൂടുതൽ സഹായം തേടാമോ?", "ur": "قریب میں مزید مدد تلاش کریں؟", "fa": "نزدیک‌تر کمک بیشتری پیدا کنیم؟", "ps": "نږدې نوره مرسته ولټوو؟", "sw": "Tutafute msaada zaidi karibu?", "ha": "Mu nemi ƙarin taimako kusa?", "ig": "Ka anyị chọọ enyemaka ọzọ dị nso?", "ace": "Ta mita lom bantu laen di toe?", "af": "Sal ons meer hulp naby soek?", "an": "¿Buscamos más aduya zerca?", "as": "ওচৰত আৰু সহায় বিচাৰোঁ নেকি?", "ay": "Jach'a yanapt'añanak thaqañäni?", "ba": "Яҡындан тағы ярҙам эҙләйекме?", "bho": "लगे अउरी मदद खोजीं?", "br": "Klaskomp sikour all e-kichen?", "ca": "Busquem més ajuda a prop?", "ceb": "Mangita pa ta og tabang duol?", "prs": "نزدیک‌تر کمک بیشتر پیدا کنیم؟", "eo": "Ĉu ni serĉu pli da helpo proksime?", "gl": "Buscamos máis axuda preto?", "gn": "Ñaheka hetave pytyvõ ñande ypýpe?", "ht": "Ann chèche plis èd tou pre?", "is": "Eigum við að finna meiri hjálp nálægt?", "ga": "An bhfaighimid níos mó cabhrach in aice láimhe?", "jv": "Ayo golek pitulungan liyane ing cedhak kene?", "pam": "Mangiari ta pang saup malapit?", "kok": "लागीं आनीक मदत सोदुया?", "ckb": "لە نزیکەوە یارمەتی زیاتر بدۆزینەوە؟", "kmr": "Li nêzîk alîkariya zêdetir bigerin?", "la": "Plura auxilia prope quaeramus?", "ln": "Toluka lisungi mosusu pembeni?", "lmo": "Cerchemm pussee de agiut visin?", "lb": "Siche mir méi Hëllef an der Géigend?", "mg": "Hitady fanampiana bebe kokoa akaiky ve isika?", "mt": "Infittxu aktar għajnuna fil-qrib?", "mi": "Me kimi anō tātou i te āwhina e tata ana?", "oc": "Cercam mai d'ajuda prèp?", "om": "Gargaarsa dabalataa dhiyootti barbaannaa?", "pag": "Mangaliw tayo ni tulong ya asingger?", "qu": "Astawan yanapayta qayllapi maskasunchikchu?", "sa": "समीपे अधिकं साहाय्यं अन्वेषामः?", "scn": "Circamu cchiù aiutu vicinu?", "st": "A re batleng thuso e eketsehileng haufi?", "su": "Hayu urang milarian deui pitulung caket dieu?", "tt": "Якыннан тагын ярдәм эзликме?", "ts": "A hi laveni mpfuno lowu engetelekeke ekusuhi?", "tn": "A re batleng thuso e nngwe gaufi?", "cy": "Chwiliwn am fwy o gymorth gerllaw?", "wo": "Nu wut ndimbal bu bees ci wetu?", "xh": "Masifune uncedo olungakumbi kufutshane?", "yi": "זאָלן מיר געפֿינען נאָך הילף אין דער נאָענט?", "zu": "Masifune usizo olwengeziwe eduze?", "mai": "लग मे आरो मदद खोजी?", "be": "Знойдзем яшчэ дапамогу побач?", "eu": "Bilatu dezagun laguntza gehiago gertu?"};
 var FIND_JAPAN = [
 {name:{ko:"요리소이 핫라인",en:"Yorisoi Hotline",ja:"よりそいホットライン"},kind:"mind",
- url:"https://www.since2011.net/"},
+ url:"https://www.since2011.net/",tel:"0120-279-338"},
 {name:{ko:"외국인 재류 종합 인포메이션 센터",en:"Foreign Residents Information Center",ja:"外国人在留総合インフォメーションセンター"},kind:"general",
- url:"https://www.moj.go.jp/"},
+ url:"https://www.moj.go.jp/",tel:"0570-013904",email:"info-tokyo@i.moj.go.jp"},
 {name:{ko:"도쿄도 다언어 상담 내비",en:"Tokyo Multilingual Consultation Navi (TMC Navi)",ja:"東京都多言語相談ナビ（TMCナビ）"},kind:"mind",
- url:"https://tabunka.tokyo-tsunagari.or.jp/"},
+ url:"https://tabunka.tokyo-tsunagari.or.jp/",tel:"0120-142-142",email:"tsunagari-info@tokyo-tsunagari.or.jp"},
 {name:{ko:"법테라스 다언어 정보제공",en:"Houterasu Multilingual Information Service",ja:"法テラス多言語情報提供サービス"},kind:"general",
- url:"https://www.houterasu.or.jp/"},
+ url:"https://www.houterasu.or.jp/",tel:"0570-078377"},
 {name:{ko:"외국어 인권상담 다이얼",en:"Foreign-language Human Rights Consultation Dial",ja:"外国語人権相談ダイヤル"},kind:"mind",
- url:"https://www.moj.go.jp/"},
+ url:"https://www.moj.go.jp/",tel:"0570-090911"},
 {name:{ko:"모두의 인권 상담",en:"Everyone's Human Rights",ja:"みんなの人権相談"},kind:"mind",
- url:"https://www.moj.go.jp/"},
+ url:"https://www.moj.go.jp/",tel:"0570-003-110"},
 {name:{ko:"어린이 인권 상담",en:"Children's Human Rights",ja:"こどもの人権相談"},kind:"mind",
- url:"https://www.moj.go.jp/"},
+ url:"https://www.moj.go.jp/",tel:"0120-007-110"},
 {name:{ko:"장애인 차별 상담 츠나구 창구",en:"Disability Discrimination Consultation Desk (Tsunagu)",ja:"障害者差別相談つなぐ窓口"},kind:"mind",
- url:"https://www8.cao.go.jp/"}
+ url:"https://www8.cao.go.jp/",tel:"0120-262-701",email:"info@mail.sabekai-tsunagu.go.jp"}
 ];
 function findLbl(){
   var base = FIND_LBL[state.lang] || FIND_LBL.en;
@@ -6386,7 +6395,7 @@ function findHelp(){
   return window.__tigerHelp || null;
 }
 var FIND_OPEN_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-function findCardHTML(cat,name,url,kind){
+function findCardHTML(cat,name,url,kind,tel,email,emailLabel){
   var L = findLbl();
   var tag = kind === "protect" ? L.tagProtect
     : kind === "general" ? L.tagGeneral : L.tagMind;
@@ -6399,6 +6408,13 @@ function findCardHTML(cat,name,url,kind){
         + 'rel="noopener" style="color:#0f5f54;'
         + 'text-decoration:underline;text-underline-offset:3px">'
         + esc(name) + ' ↗</a>' : esc(name)) + '</div>'
+    + (tel ? '<div class="find-tel"><a href="tel:'
+        + esc(tel.replace(/[^+0-9]/g,"")) + '">'
+        + esc(tel) + '</a></div>' : '')
+    + (email ? '<div class="find-email">'
+        + (emailLabel ? esc(emailLabel) + ' ' : '')
+        + '<a href="mailto:' + esc(email) + '">'
+        + esc(email) + '</a></div>' : '')
     + (url ? '<a class="find-open" href="' + esc(url) + '" '
         + 'target="_blank" rel="noopener">'
         + FIND_OPEN_ICON + '<span>' + esc(L.open) + ' ↗</span></a>'
@@ -6462,7 +6478,7 @@ function renderFindStep(){
       });
     cards = ordered.map(function(k){
       return findCardHTML(k.label || (H.lbl[k.cat] + " · " + cname),
-        k.n, k.url, k.cat);
+        k.n, k.url, k.cat, k.tel, k.email, k.emailLabel);
     }).join("");
   }
   step.innerHTML = '<button type="button" class="find-back" data-find-back-country>'
@@ -16238,6 +16254,16 @@ function playNarrationNow(){
     if(state.commonFirst && state.scene === 0
        && (state.view === "scene" || state.view === "result")){
       stopNarration();
+      if(state.lang === "en" && state.commonFirst === "gaze"
+         && state.view === "scene" && hasNarration()){
+        narrator.src = "assets/audio/gaze-en-"
+          + (state.voice === "f" ? "female" : "male")
+          + "-20261229.mp3";
+        narrator.defaultPlaybackRate = 1.12;
+        narrator.playbackRate = 1.12;
+        try{ narrator.load(); narrator.play(); }catch(e){}
+        return;
+      }
       if(hasNarration() && window.__tigerSpeakPanel)
         window.__tigerSpeakPanel(app, state.lang,
           state.voice === "f" ? "female" : "male");
@@ -19352,6 +19378,20 @@ function playNarrationNow(){
        || state.view === "home"
        || (idx >= 5 && idx <= 24) || (idx >= 29 && idx <= 32)){
       hardStopNarration();
+      if(state.lang === "en" && state.commonFirst === "gaze"
+         && state.scene === 0 && state.view === "scene"
+         && hasNarration()){
+        narrator.src = "assets/audio/gaze-en-"
+          + (state.voice === "f" ? "female" : "male")
+          + "-20261229.mp3";
+        narrator.defaultPlaybackRate = 1.12;
+        narrator.playbackRate = 1.12;
+        try{ narrator.load(); narrator.play(); }catch(e){}
+        return;
+      }
+      if(hasNarration() && window.__tigerSpeakPanel)
+        window.__tigerSpeakPanel(app, state.lang,
+          state.voice === "f" ? "female" : "male");
       return;
     }
     playSegment(idx, 0, token, null);
