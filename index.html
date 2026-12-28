@@ -199,7 +199,7 @@ if(returning && langs.indexOf(lang) > 24) return;
 var el = new Audio();
 el.preload = "auto";
 /* Same 1x voice speed as everywhere else, from the first clip. */
-try{ el.defaultPlaybackRate = 1; el.playbackRate = 1; }catch(e){}
+try{ el.defaultPlaybackRate = 1.12; el.playbackRate = 1.12; }catch(e){}
 try{ el.fetchPriority = "high"; }catch(e){}
 try{ document.documentElement.appendChild(el); }catch(e){}
 if(!returning){
@@ -3720,7 +3720,7 @@ if(holdSeq === audioSeq) releasePreloadHold();
 }
 try{
 el.preservesPitch = true; el.webkitPreservesPitch = true;
-el.defaultPlaybackRate = 1; el.playbackRate = 1;
+el.defaultPlaybackRate = 1.12; el.playbackRate = 1.12;
 }catch(e){}
 attachWatchdog(el);
 if(playSrc){
@@ -5049,10 +5049,10 @@ elements: [], contexts: [],
 register: function(el){
 if(!el || this.elements.indexOf(el) >= 0) return el;
 this.elements.push(el);
-try{ el.defaultPlaybackRate = 1; el.playbackRate = 1; }catch(e){}
+try{ el.defaultPlaybackRate = 1.12; el.playbackRate = 1.12; }catch(e){}
 var self = this;
 el.addEventListener("play", function(){
-try{ el.defaultPlaybackRate = 1; el.playbackRate = 1; }catch(e){}
+try{ el.defaultPlaybackRate = 1.12; el.playbackRate = 1.12; }catch(e){}
 /* One voice at a time, no exceptions: the hub player stays
    silent while an episode is open, and whichever element
    starts, every other element is paused in the same moment
@@ -5066,7 +5066,7 @@ if(other !== el && !other.paused){ try{ other.pause(); }catch(e){} }
 });
 });
 el.addEventListener("ratechange", function(){
-if(el.playbackRate !== 1){ try{ el.playbackRate = 1; }catch(e){} }
+if(el.playbackRate !== 1.12){ try{ el.playbackRate = 1.12; }catch(e){} }
 });
 return el;
 },
@@ -5078,7 +5078,7 @@ stopElement: function(el){
 if(!el) return;
 try{ el.pause(); }catch(e){}
 try{ el.removeAttribute("src"); el.load(); }catch(e){}
-try{ el.volume = 1; el.defaultPlaybackRate = 1; el.playbackRate = 1; }catch(e){}
+try{ el.volume = 1; el.defaultPlaybackRate = 1.12; el.playbackRate = 1.12; }catch(e){}
 },
 stopAll: function(){
 if(window.__tigerStopSpeak) window.__tigerStopSpeak();
@@ -5119,8 +5119,8 @@ var pref = tag.split("-")[0].toLowerCase();
 var same = voices.filter(function(v){
 return String(v.lang || "").toLowerCase().indexOf(pref) === 0;
 });
-var femaleHint = /female|woman|zira|samantha|victoria|karen|moira|fiona|veena|lekha|heera|kyoko|yuna|seoyeon|ting|mei|luciana|paulina|monica|alice|elsa|amelie|audrey/i;
-var maleHint = /male|man|david|daniel|alex|fred|rishi|hemant|otoya|injoon|junior|jorge|diego|thomas|yannick/i;
+var femaleHint = /natural|neural|premium|enhanced|female|woman|zira|samantha|victoria|karen|moira|fiona|veena|lekha|heera|kyoko|yuna|seoyeon|ting|mei|luciana|paulina|monica|alice|elsa|amelie|audrey/i;
+var maleHint = /natural|neural|premium|enhanced|male|man|david|daniel|alex|fred|rishi|hemant|otoya|injoon|junior|jorge|diego|thomas|yannick/i;
 var hint = gender === "male" ? maleHint : femaleHint;
 var voice = null;
 for(var i = 0; i < same.length; i++){
@@ -5144,7 +5144,7 @@ parts.forEach(function(part){
 var u = new window.SpeechSynthesisUtterance(part);
 u.lang = tag;
 if(voice) u.voice = voice;
-u.rate = 1;
+u.rate = 1.12;
 u.pitch = 1;
 u.volume = 1;
 synth.speak(u);
@@ -6936,7 +6936,7 @@ preloadAudioFile(audioSrc(firstUnit));
 }
 if(!slowLink() && state.opening && openingUnit === "welcome")
 preloadAudioFile(audioSrc("home"));
-if(!slowLink()) preloadIntroImages("low");
+/* Intro images load on card touch, not on hub load. */
 };
 var queueScheduled = false;
 var scheduleQueue = function(){
@@ -11422,7 +11422,7 @@ function playRecordedSequenceNow(kinds,opts,onDone){
         var source=ctx.createBufferSource();
         source.buffer=buffer;
 
-        source.playbackRate.value=1;
+        source.playbackRate.value=1.12;
         source.connect(narrationGain||ctx.destination);
         narrationSource=source;
         source.onended=function(){
@@ -11457,8 +11457,8 @@ function playRecordedSequenceNow(kinds,opts,onDone){
             later(finish,(audio.duration+1.5)*1000,seq);
         };
         audio.muted=false;
-        audio.defaultPlaybackRate=1;
-        audio.playbackRate=1;
+        audio.defaultPlaybackRate=1.12;
+        audio.playbackRate=1.12;
         audio.volume=Math.min(1,narrationGainValue());
         if(narrationBlobUrl){
           try{ URL.revokeObjectURL(narrationBlobUrl); }catch(e){}
@@ -14417,7 +14417,7 @@ var document=env.document, window=env.window, location=env.location, history=env
     var clip0Base = clip0Bases[lang + "-" + voice] || 0;
     try{ narrator.fetchPriority = "high"; }catch(e){}
     
-    try{ narrator.defaultPlaybackRate = 1; narrator.playbackRate = 1; }catch(e){}
+    try{ narrator.defaultPlaybackRate = 1.12; narrator.playbackRate = 1.12; }catch(e){}
     narrator.dataset.current = src + "#ep2-0";
     
     narrator.dataset.early = "waiting";
@@ -15930,7 +15930,7 @@ function prefetchBundle(part, priority, lang, voice){
     }
   });
 }
-var NARRATION_RATE = 1;
+var NARRATION_RATE = 1.12;
 var narrationToken = 0;
 var narrationScheduleSeq = 0;
 var narrationTimer = null;
@@ -16186,6 +16186,9 @@ function playNarrationNow(){
     if(state.commonFirst && state.scene === 0
        && (state.view === "scene" || state.view === "result")){
       stopNarration();
+      if(hasNarration() && window.__tigerSpeakPanel)
+        window.__tigerSpeakPanel(app, state.lang,
+          state.voice === "f" ? "female" : "male");
       return;
     }
     /* Layla's cooking scene replaced "Our own signal", and
@@ -16196,6 +16199,9 @@ function playNarrationNow(){
     if(state.char === "yuki" && state.scene >= 1
        && (state.view === "scene" || state.view === "result")){
       stopNarration();
+      if(hasNarration() && window.__tigerSpeakPanel)
+        window.__tigerSpeakPanel(app, state.lang,
+          state.voice === "f" ? "female" : "male");
       return;
     }
     /* The snow-clearing scene replaced the picture-cards
@@ -17409,7 +17415,7 @@ var document=env.document, window=env.window, location=env.location, history=env
     var clip0Base = clip0Bases[lang + "-" + voice] || 0;
     try{ narrator.fetchPriority = "high"; }catch(e){}
     
-    try{ narrator.defaultPlaybackRate = 1; narrator.playbackRate = 1; }catch(e){}
+    try{ narrator.defaultPlaybackRate = 1.12; narrator.playbackRate = 1.12; }catch(e){}
     narrator.dataset.current = src + "#ep3-0";
     
     narrator.dataset.early = "waiting";
@@ -19021,7 +19027,7 @@ function prefetchBundle(part, priority, lang, voice){
     }
   });
 }
-var NARRATION_RATE = 1;
+var NARRATION_RATE = 1.12;
 var narrationToken = 0;
 var narrationScheduleSeq = 0;
 var narrationTimer = null;
