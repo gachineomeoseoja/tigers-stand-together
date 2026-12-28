@@ -3311,7 +3311,7 @@ window.__tigerSpeakText(x.title + ". " + x.desc, state.lang, state.voice);
 function placeName(id){ var d=t(); return id==="epkai"?kaiEpText().place:(id==="ep1"||id==="ep4")?d.ep1Place:id==="ep3"?(d.ep3Place||""):d.ep2Place; }
 window.__tigerTogetherTitle = {"ko": "함께 서는 호랑이들", "en": "Tigers Stand Together", "ja": "一緒に立つ虎たち", "zh": "站在一起的老虎们", "yue": "團結一齊嘅老虎", "es": "Tigres que se apoyan", "vi": "Những chú hổ đoàn kết", "th": "เสือที่ยืนเคียงข้างกัน", "id": "Harimau yang Saling Mendukung", "ar": "النمور الذين يقفون معًا", "bn": "একসঙ্গে দাঁড়ানো বাঘেরা", "nl": "Tijgers die samen staan", "fr": "Les tigres qui se soutiennent", "de": "Tiger, die zusammenstehen", "he": "הנמרים העומדים יחד", "hi": "साथ खड़े बाघ", "it": "Le tigri che si sostengono", "ms": "Harimau yang Saling Menyokong", "mr": "एकत्र उभे असलेले वाघ", "pl": "Tygrysy, które trzymają się razem", "pt": "Os tigres que se apoiam", "tl": "Mga Tigreng Magkakasamang Tumitindig", "ta": "ஒன்றாக நிற்கும் புலிகள்", "te": "కలిసి నిలబడే పులులు", "tr": "Birlikte Duran Kaplanlar"};
 window.__tigerAdventureTitle = {"ko": "모험을 떠나보자", "en": "Let's go on an adventure", "ja": "冒険に出かけよう", "zh": "一起去冒险吧", "yue": "一齊去冒險啦", "es": "¡Vamos de aventura!", "vi": "Cùng đi phiêu lưu nhé", "th": "ไปผจญภัยกันเถอะ", "id": "Ayo berpetualang", "ar": "هيا ننطلق في مغامرة", "bn": "অভিযানে চলো", "nl": "Laten we op avontuur gaan", "fr": "Partons à l'aventure", "de": "Lass uns ein Abenteuer erleben", "he": "בואו נצא להרפתקה", "hi": "रोमांच पर चलें", "it": "Partiamo per un'avventura", "ms": "Jom mengembara", "mr": "साहसाला जाऊया", "pl": "Wyruszmy na przygodę", "pt": "Vamos viver uma aventura", "tl": "Tara, mag-adventure", "ta": "சாகசப் பயணம் போகலாம்", "te": "సాహస యాత్రకు వెళదాం", "tr": "Maceraya çıkalım"};
-window.__tigerAdventureDesc = {"ko": "친구들과 함께 게임을 만들거나, 야구장에서 다 같이 응원하거나, 주민센터에 일본어 강좌를 들으러 가는 이야기를 골라 보세요.", "en": "Choose a story: make a game together with friends, cheer together at the baseball stadium, or go to the community center for a Japanese class.", "ja": "友だちと一緒にゲームを作るお話か、野球場でみんなで応援するお話か、住民センターへ日本語講座を受けに行くお話を選んでね。"};
+window.__tigerAdventureDesc = {"ko": "친구들과 함께 눈을 치우거나, 야구장에서 다 같이 응원하거나, 주민센터에 일본어 강좌를 들으러 가는 이야기를 골라 보세요.", "en": "Choose a story: clear the snow together with friends, cheer together at the baseball stadium, or go to the community center for a Japanese class.", "ja": "友だちと一緒に雪を片づけるお話か、野球場でみんなで応援するお話か、住民センターへ日本語講座を受けに行くお話を選んでね。"};
 function episodeTitle(id){
 var d=t();
 if(id==="ep1") return window.__tigerTogetherTitle[state.lang] || d.ep1Title;
@@ -12494,6 +12494,18 @@ ko:{
   chooseHint2:"두 이야기 중 하나를 골라 보세요.",
   makeTitle:"다 같이 게임을 만들어요",
   makeDesc:"친구들이 어제 본 3D 마테 영상을 함께 만드는 과정이에요. 캐릭터를 고르고, 하고 싶은 일을 하나 골라요.",
+  snowTitle:"다 같이 눈을 치워요",
+  snowDesc:"눈이 많이 온 아침, 휠체어를 타지 않는 친구들이 삽과 빗자루로 길을 치우고, 루루와 싱은 응원하며 남은 눈을 알려 줘요.",
+  snowPlace:"학교 정문 앞",
+  snowStory:"눈이 많이 온 아침이에요. 정문 앞 길에 눈이 쌓여 미끄러워요. 휠체어를 타지 않는 친구들이 삽과 빗자루를 들고, 루루와 싱은 옆에서 응원하며 남은 눈이 어디 있는지 알려 주기로 했어요. 먼저 어떻게 할까요?",
+  snowQuestion:"먼저 어떻게 할까요?",
+  snowChoices:[["선생님께 정문이 미끄럽다고 알려요","먼저 알려 주면 선생님이 정문부터 살펴볼 수 있어요.","선생님께 정문이 미끄럽다고 알렸어요. 선생님이 고맙다고 하시며 정문부터 살펴보자고 하셨어요. 먼저 알려 주는 것도 작은 연대예요."],
+    ["삽과 빗자루를 나눠 들고 함께 치워요","휠체어를 타지 않는 친구들이 눈을 밀고 쓸어요. 루루와 싱은 응원하며 남은 눈을 알려 줘요.","친구들이 삽과 빗자루를 나눠 들고 눈을 치웠어요. 루루와 싱이 응원하며 남은 눈을 알려 줘서 길 가운데가 깨끗해졌어요. 각자 할 수 있는 일을 맡는 것도 연대예요."],
+    ["서두르지 않게 천천히 오자고 전해요","미끄러운 길에서는 서두르지 않는 게 안전해요.","서두르지 않게 천천히 오자고 전했어요. 친구들이 조심해서 천천히 올 수 있게 됐어요. 기다려 주는 것도 연대예요."]],
+  snowEndTitle:"길이 열렸어요",
+  snowEnd:"밀어낸 눈은 길 양옆에 쌓이고, 가운데 길에는 발자국과 바퀴 자국이 나란히 남았어요. 루루와 싱의 응원과 알려 주기, 친구들의 삽질이 모여 모두가 지나갈 수 있는 길이 됐어요.",
+  snowAria:"학교 정문 앞 눈길을 친구들이 함께 치우고, 루루와 싱이 응원하며 남은 눈을 알려 주는 그림",
+  otherSnow:"눈 치우기 이야기도 해볼까요?",
   baseballTitle:"다 같이 야구장에서 응원해요",
   baseballDesc:"1화에서 경기 날짜와 장소, 날씨, 휠체어 이용 가능한 좌석을 준비하고, 야구장에서 다 같이 응원해요.",
   mainTitle:"함께 서는 이야기",
@@ -12560,6 +12572,18 @@ en:{
   chooseHint2:"Pick one of the two stories.",
   makeTitle:"Let's make a game together",
   makeDesc:"The friends are making yesterday's 3D matte video together. Pick a character, then pick one thing to do.",
+  snowTitle:"Clearing the snow together",
+  snowDesc:"On a snowy morning, the friends who do not use wheelchairs clear the path with shovels and brooms, while Ruru and Xing cheer and point out the snow that is left.",
+  snowPlace:"In front of the school gate",
+  snowStory:"It is a morning with lots of snow. Snow has piled up on the path in front of the gate and it is slippery. The friends who do not use wheelchairs take shovels and brooms, and Ruru and Xing cheer beside them and point out where snow is left. What shall we do first?",
+  snowQuestion:"What shall we do first?",
+  snowChoices:[["Tell the teacher the gate is slippery","Telling early lets the teacher check the gate first.","We told the teacher the gate was slippery. The teacher thanked us and said they would check the gate first. Telling someone early is a small act of solidarity too."],
+    ["Share shovels and brooms and clear together","The friends who do not use wheelchairs push and sweep the snow. Ruru and Xing cheer and point out the snow that is left.","The friends shared shovels and brooms and cleared the snow. Ruru and Xing cheered and pointed out the snow that was left, so the middle of the path became clear. Each friend taking on what they can do is solidarity too."],
+    ["Tell everyone to come slowly, without rushing","On a slippery path, not rushing is safer.","We told everyone to come slowly, without rushing. The friends could come carefully and slowly. Waiting together is solidarity too."]],
+  snowEndTitle:"The path is open",
+  snowEnd:"The pushed snow piled up on both sides of the path, and footprints and wheelchair tracks were left side by side in the middle. Ruru and Xing cheering and pointing out the snow, together with the friends' shovelling, made a path everyone can pass through.",
+  snowAria:"A picture of friends clearing the snowy path in front of the school gate together, while Ruru and Xing cheer and point out the snow that is left",
+  otherSnow:"Shall we try clearing the snow too?",
   baseballTitle:"Cheering together at the baseball stadium",
   baseballDesc:"In episode 1, get ready by checking the game date and place, the weather, and wheelchair-accessible seats, then cheer together at the stadium.",
   mainTitle:"Standing together",
@@ -12627,6 +12651,18 @@ ja:{
   chooseHint2:"二つのお話から一つ選んでね。",
   makeTitle:"みんなでゲームを作ろう",
   makeDesc:"友だちみんなで、昨日の3Dマットな映像を作る過程だよ。キャラクターを選んで、やりたいことを一つ選んでね。",
+  snowTitle:"みんなで雪を片づけよう",
+  snowDesc:"雪がたくさん降った朝、車いすを使わない友だちがスコップとほうきで道を片づけて、ルルとシンは応援しながら残った雪を教えてくれるよ。",
+  snowPlace:"校門の前",
+  snowStory:"雪がたくさん降った朝だよ。校門の前の道に雪が積もって滑るよ。車いすを使わない友だちがスコップとほうきを持って、ルルとシンは隣で応援しながら、残った雪がどこにあるか教えてくれることになったよ。まずどうしよう？",
+  snowQuestion:"まずどうしよう？",
+  snowChoices:[["先生に校門が滑ると伝える","早めに伝えれば、先生がまず校門を見られるよ。","先生に校門が滑ると伝えたよ。先生はありがとうと言って、まず校門を見てみようと言ったよ。早めに知らせることも小さな連帯だよ。"],
+    ["スコップとほうきを分け合って一緒に片づける","車いすを使わない友だちが雪を押して掃くよ。ルルとシンは応援しながら残った雪を教えてくれるよ。","友だちがスコップとほうきを分け合って雪を片づけたよ。ルルとシンが応援しながら残った雪を教えてくれて、道の真ん中がきれいになったよ。それぞれできることを担当することも連帯だよ。"],
+    ["急がずにゆっくり来ようと伝える","滑る道では、急がないほうが安全だよ。","急がずにゆっくり来ようと伝えたよ。友だちが気をつけてゆっくり来られるようになったよ。一緒に待つことも連帯だよ。"]],
+  snowEndTitle:"道が開いたよ",
+  snowEnd:"押しのけた雪は道の両側に積もり、真ん中の道には足跡と車いすの跡が並んで残ったよ。ルルとシンの応援と教えてくれること、友だちの雪かきが集まって、みんなが通れる道になったよ。",
+  snowAria:"校門の前の雪道を友だちみんなで片づけて、ルルとシンが応援しながら残った雪を教えてくれる絵",
+  otherSnow:"雪かきのお話もやってみる？",
   baseballTitle:"みんなで野球場で応援しよう",
   baseballDesc:"第1話で試合の日と場所、天気、車いすで利用できる席を準備して、野球場でみんなで応援するよ。",
   mainTitle:"一緒に立つお話",
@@ -12988,6 +13024,16 @@ function extraSceneSVG(){
     return flatPic(extraStory.step>=1&&bbAnswered
       ? "baseball_after_exact" : "baseball_before_exact",
       x.baseballAria);
+  }
+  if(extraStory.id==="snow"){
+    var snowAns=extraStory.answers&&extraStory.answers[0]!=null
+      ? extraStory.answers[0] : null;
+    var snowPic=extraStory.step>=1 ? "snow_gpt_03_clearing_coop"
+      : snowAns===0 ? "snow_gpt_02_classroom_choice1_warn"
+      : snowAns===1 ? "snow_gpt_03_clearing_coop"
+      : snowAns===2 ? "snow_gpt_04_late_start_together"
+      : "snow_gpt_01_classroom_before";
+    return flatPic(snowPic,x.snowAria);
   }
   if(extraStory.id==="make"&&extraStory.step===0){
     return flatPic("game_making_v2_meeting_all7",x.makeAria);
@@ -13368,7 +13414,8 @@ function storyCardsHTML(){
      Tigers Stand Together never calls this -- it keeps only
      the existing main story, with no NGO or kind-words
      cards above its picker. */
-  var cards=card("make",x.makeTitle,x.makeDesc,gameIcon)
+  var snowIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#38b6e8" stroke-width="5" stroke-linecap="round"><path d="M32 8 v48 M11 20 l42 24 M53 20 L11 44"/><path d="M32 8 l-7 8 M32 8 l7 8 M32 56 l-7-8 M32 56 l7-8"/></g><circle cx="32" cy="32" r="6" fill="#ffffff" stroke="#38b6e8" stroke-width="4"/></svg>';
+  var cards=card("snow",x.snowTitle,x.snowDesc,snowIcon)
     +card("baseball",x.baseballTitle,x.baseballDesc,ballIcon)
     +card("center",center.cardTitle,center.cardDesc,centerIcon);
   return '<section class="story-choice" aria-label="'+x.chooseStory+'">'
@@ -13476,8 +13523,12 @@ function renderExtraStory(scroll,silentNarration){
     }
   }else{
     var isCenter=extraStory.id==="center";
+    var isSnow=extraStory.id==="snow";
     var center=isCenter?centerText():extraStoryText(extraStory.id);
-    var scenes=center?[center.scene]:[
+    var scenes=isSnow?[{place:x.snowPlace,title:x.snowTitle,
+       story:x.snowStory,question:x.snowQuestion,
+       choices:x.snowChoices}]
+      :center?[center.scene]:[
       {place:x.baseballPrepPlace,title:x.baseballPrepTitle,
        story:x.baseballPrepStory,question:x.baseballPrepQuestion,
        choices:x.baseballPrepChoices,
@@ -13485,9 +13536,9 @@ function renderExtraStory(scroll,silentNarration){
       {place:x.baseballPlace,title:x.baseballGoTitle,
        story:x.baseballStory,question:x.baseballQuestion,
        choices:x.baseballChoices}];
-    var total=center?scenes.length+1:scenes.length;
-    if(!isCenter&&extraStory.step>=scenes.length)extraStory.step=scenes.length-1;
-    extraHud(center?center.cardTitle:x.baseballTitle,total,Math.min(extraStory.step+1,total));
+    var total=(center||isSnow)?scenes.length+1:scenes.length;
+    if(!isCenter&&!isSnow&&extraStory.step>=scenes.length)extraStory.step=scenes.length-1;
+    extraHud(isSnow?x.snowTitle:center?center.cardTitle:x.baseballTitle,total,Math.min(extraStory.step+1,total));
     if(extraStory.step<scenes.length){
       var s=scenes[extraStory.step];
       var answered=extraStory.answers[extraStory.step];
@@ -13511,28 +13562,29 @@ function renderExtraStory(scroll,silentNarration){
          (and the feedback, once answered), above the nav. */
       if(extraStory.id==="ngo")
         html+=window.__tigerCounselHTML(lang,langContinent,true);
-      if(answered!=null&&!isCenter&&extraStory.step>=scenes.length-1){
+      if(answered!=null&&!isCenter&&!isSnow&&extraStory.step>=scenes.length-1){
         /* No final scene in the baseball story: the cheering
            video and the choice feedback are the ending, with
            ways onward right here. The prev button above is
            already "Choose a story" at this step, so it is not
            repeated here. */
-        html+=sceneActionsHTML("extraPrev",x.otherMake,"extraOther",false);
+        html+=sceneActionsHTML("extraPrev",x.otherSnow,"extraOther",false);
       }else{
         html+=sceneActionsHTML("extraPrev",null,"extraNext",
           answered==null);
       }
     }else{
-      html='<p class="place">'+(center?center.place:x.baseballPlace)+'</p>'
-        +'<h1>'+(center?center.endTitle:x.baseballEndTitle)+'</h1>'
-        +'<p class="story">'+(center?center.endText:x.baseballEnd)+'</p>'
+      html='<p class="place">'+(isSnow?x.snowPlace:center?center.place:x.baseballPlace)+'</p>'
+        +'<h1>'+(isSnow?x.snowEndTitle:center?center.endTitle:x.baseballEndTitle)+'</h1>'
+        +'<p class="story">'+(isSnow?x.snowEnd:center?center.endText:x.baseballEnd)+'</p>'
         /* The community-center ending is where the help /
            center finder belongs: right here, under the story
            text and above Back / Play again, the same next-story
            banners the main endings show. */
         +(isCenter?window.__tigerCounselHTML(lang,langContinent,"center"):"")
-        +sceneActionsHTML("extraPrev",(center?center.again:x.again),
-          "extraAgain",false);
+        +(isSnow?sceneActionsHTML("extraPrev",x.otherBaseball,"extraOther",false)
+          :sceneActionsHTML("extraPrev",(center?center.again:x.again),
+          "extraAgain",false));
     }
   }
   panelEl.innerHTML=html;
@@ -13583,7 +13635,7 @@ function renderExtraStory(scroll,silentNarration){
   });
   var other=document.getElementById("extraOther");
   if(other) other.addEventListener("click",function(){
-    startExtraStory(extraStory.id==="make"?"baseball":"make");
+    startExtraStory(extraStory.id==="baseball"?"snow":"baseball");
   });
   var again=document.getElementById("extraAgain");
   if(again) again.addEventListener("click",function(){
