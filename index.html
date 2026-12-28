@@ -2035,6 +2035,29 @@ window.__tigerCounselHTML = function(lang, continent, mode){
         if(open){
           panel.hidden = false;
           toggle.setAttribute("aria-expanded","true");
+          if(isHelpPanel){
+            /* Next-scene screen, like the third episode:
+               the NGO list replaces the story scene instead
+               of unfolding inside it. Everything around the
+               panel is hidden until Back restores it. */
+            root.dataset.ngoScene = "1";
+            Array.prototype.forEach.call(root.children,function(ch){
+              if(ch !== panel && ch.tagName !== "STYLE"){
+                ch.dataset.ngoHidden = ch.hidden ? "was" : "1";
+                ch.hidden = true;
+              }
+            });
+            var sceneBox = root.parentElement;
+            if(sceneBox){
+              Array.prototype.forEach.call(sceneBox.children,function(ch){
+                if(ch !== root && ch.tagName !== "STYLE"){
+                  ch.dataset.ngoHidden = ch.hidden ? "was" : "1";
+                  ch.hidden = true;
+                }
+              });
+            }
+            try{ window.scrollTo(0,0); }catch(err){}
+          }
           var reduce = window.matchMedia
             && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           try{ panel.scrollIntoView({behavior:(reduce||isHelpPanel)?"auto":"smooth",
@@ -2053,6 +2076,23 @@ window.__tigerCounselHTML = function(lang, continent, mode){
         var closeRect = panel.dataset.helpPanel === "help"
           ? panel.getBoundingClientRect() : null;
         panel.hidden = true;
+        if(root.dataset.ngoScene){
+          delete root.dataset.ngoScene;
+          root.querySelectorAll("[data-ngo-hidden]").forEach(function(ch){
+            if(ch.dataset.ngoHidden === "1") ch.hidden = false;
+            delete ch.dataset.ngoHidden;
+          });
+          var sceneBox2 = root.parentElement;
+          if(sceneBox2){
+            Array.prototype.forEach.call(sceneBox2.children,function(ch){
+              if(ch.dataset && ch.dataset.ngoHidden){
+                if(ch.dataset.ngoHidden === "1") ch.hidden = false;
+                delete ch.dataset.ngoHidden;
+              }
+            });
+          }
+          try{ window.scrollTo(0,0); }catch(err){}
+        }
         var tg = root.querySelector('[data-help-toggle="'
           + panel.dataset.helpPanel + '"]');
         if(closeRect && tg && window.__tigerDeviceMorph)
@@ -2224,6 +2264,11 @@ window.__tigerCounselHTML = function(lang, continent, mode){
       + '<p style="margin:0;line-height:1.7">'+labelsObj.hint+'</p>'
       + (kind === "help" ? '' : continentGrid(labelsObj,kind)) + '</div>'
       + '<button type="button" class="ns-close" data-help-close>'+st.close+'</button>'
+      + (kind === "help"
+          ? '<a class="ns-close" href="#hub" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box">'
+            + ({ko:"다른 게임도 해볼까요?",ja:"ほかのゲームもやってみる？",en:"Shall we try another game?"}[lang]
+              || "Shall we try another game?") + '</a>'
+          : '')
       + '</div>';
   }
   /* Episode endings carry the NGO banner alone --
@@ -13705,7 +13750,12 @@ function renderExtraStory(scroll,silentNarration){
   });
   var other=document.getElementById("extraOther");
   if(other) other.addEventListener("click",function(){
-    if(extraStory.id==="baseball"){window.open("ngo.html?lang="+encodeURIComponent(lang),"_blank","noopener");}else{startExtraStory("baseball");}
+    if(extraStory.id==="baseball"){
+      stopSpeech();
+      panelEl.innerHTML = window.__tigerCounselHTML(lang,langContinent,true);
+      var ngoToggle = panelEl.querySelector('[data-help-toggle="help"]');
+      if(ngoToggle) ngoToggle.click();
+    }else{startExtraStory("baseball");}
   });
   var again=document.getElementById("extraAgain");
   if(again) again.addEventListener("click",function(){
