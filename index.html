@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-29s NGO choice Next scene opens continent search -->
-<meta name="build" content="2026-12-29s">
+<!-- build 2026-12-30a narration names and your friend -->
+<meta name="build" content="2026-12-30a">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -197,6 +197,15 @@ window.__tigerRateFor = function(l){
 return (l === "en" || l === "ko" || l === "ja") ? 1 : 1.12;
 };
 window.__hubOpeningUnit = unit;
+/* Friend auto-assignment: random every episode, excluding
+   "me" and the previous episode's friend; the same friend
+   stays for the whole episode. */
+window.__tigerAssignFriend = function(me, current, prev){
+  var all = ["kai","ruru","hana","yuki","xing","layla","saku"];
+  if(current && current !== me && all.indexOf(current) >= 0) return current;
+  var pool = all.filter(function(id){ return id !== me && id !== prev; });
+  return pool[Math.floor(Math.random() * pool.length)];
+};
 window.__hubLang = lang;
 window.__hubVoice = voice;
 try{
@@ -275,7 +284,7 @@ if(lang === "en") openingOffset = hubOpeningLengths.welcome[voice] || 0;
 openingLength = hubOpeningLengths.welcome[voice] || 0;
 }
 window.__hubOpeningSrc = "assets/audio/" +
-(returning ? lang : "en") + "-" + voice + ((lang === "en" || lang === "ko" || lang === "ja") ? "-hub-20261229o.mp3#" : "-hub-20261228b.mp3#") + unit;
+(returning ? lang : "en") + "-" + voice + (lang === "en" ? "-hub-20261230a.mp3#" : (lang === "ko" || lang === "ja") ? "-hub-20261229o.mp3#" : "-hub-20261228b.mp3#") + unit;
 window.__hubOpeningAudio = el;
 try{
 var openingAbort = null, openingOpts = {priority: "high",
@@ -987,7 +996,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29s</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-30a</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -3501,8 +3510,8 @@ return "assets/audio/welcome-" + voice + "-20261229d.mp3";
 if(unit === "style")
 return "assets/audio/style-all-20261222.mp3#style-" + lang + "-" + voice;
 if(unit === "ep2" && lang === "en")
-return "assets/audio/hub-ep2-en-" + voice + "-20261229s.mp3";
-return "assets/audio/" + lang + "-" + voice + ((lang === "en" || lang === "ko" || lang === "ja") ? "-hub-20261229o.mp3#" : "-hub-20261228b.mp3#") + unit;
+return "assets/audio/hub-ep2-en-" + voice + "-20261230a.mp3";
+return "assets/audio/" + lang + "-" + voice + (lang === "en" ? "-hub-20261230a.mp3#" : (lang === "ko" || lang === "ja") ? "-hub-20261229o.mp3#" : "-hub-20261228b.mp3#") + unit;
 }
 function parseClipSrc(src){
 var sm = /^assets\/audio\/style-all-20261222\.mp3#style-([a-z]{2,3})-(female|male)$/
@@ -5430,7 +5439,7 @@ if(id === "ep4") id = "ep1";
 var at = EP_LANG_CODES.indexOf(code);
 if(at < 0) at = EP_LANG_CODES.indexOf("en");
 var n = Math.floor(at / 10);
-if(id === "ep1") return "assets/ep1/assets/lang/chunk-" + n + "-20261218c.js";
+if(id === "ep1") return "assets/ep1/assets/lang/chunk-" + n + (n === 2 ? "-20261230a.js" : "-20261218c.js");
 return "assets/" + id + "/assets/lang-chunk-" + n +
 (id === "ep2" ? "-yuki-20261220.js" : "-20261218c.js");
 }
@@ -6940,7 +6949,7 @@ function episodeNarrationSrc(id){
    combo put the hub over the public share link's file count
    and the sync button stayed disabled. */
 return "assets/audio/episodes-" + state.lang + "-" +
-state.voice +(((state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus"); }
+state.voice +(state.lang==="en"?"-20261230a.opus":(state.lang==="ko"||state.lang==="ja")?"-20261229e.opus":"-20261228.opus"); }
 var EP_LANG_CODES = "ace,af,an,ar,as,ay,az,ba,be,bg,bho,bn,br,bs,ca,ceb,ckb,cs,cy,da,de,el,en,eo,es,et,eu,fa,fi,fr,ga,gl,gn,gu,ha,he,hi,hr,ht,hu,hy,id,ig,is,it,ja,jv,ka,kk,kmr,ko,kok,ky,la,lb,lmo,ln,lt,lv,mai,mg,mi,mk,ml,mn,mr,ms,mt,my,ne,nl,no,oc,om,pa,pag,pam,pl,prs,ps,pt,qu,ro,ru,sa,scn,sk,sl,sq,sr,st,su,sv,sw,ta,te,tg,th,tk,tl,tn,tr,ts,tt,uk,ur,uz,vi,wo,xh,yi,yue,zh,zu".split(",");
 function episodeLangChunkSrc(id){
 if(id === "epkai") id = "ep3";
@@ -9786,12 +9795,12 @@ var document=env.document, window=env.window, location=env.location, history=env
     var hand=window.__tigerHandoff||{};
     var lang=hand.lang||"en", voice=hand.voice||"female";
 
-    var sizes={"ja-female":[7158,16400,7138],"ja-male":[8379,17235,7422],"en-female":[9642,16306,7996],"en-male":[9962,16854,7858],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[9960,16970,8132],"ko-male":[10562,16434,7473],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
+    var sizes={"ja-female":[7158,16400,7138],"ja-male":[8379,17235,7422],"en-female":[14289,25278,11796],"en-male":[14664,25574,11416],"zh-female":[7027,9363,5251],"zh-male":[7253,9287,5301],"yue-female":[6745,8504,5133],"yue-male":[6155,8526,4185],"ko-female":[9960,16970,8132],"ko-male":[10562,16434,7473],"es-female":[6113,8580,4468],"es-male":[5496,8929,4241],"vi-female":[6176,7862,3870],"vi-male":[5792,6658,3641],"th-female":[6271,7847,4712],"th-male":[6341,8202,4568],"id-female":[6930,8434,4804],"id-male":[7040,8819,4646],"ar-female":[7786,8357,5324],"ar-male":[8243,8150,5438],"bn-female":[6759,10068,5645],"bn-male":[7113,10049,5115],"nl-female":[6591,8932,5485],"nl-male":[6616,9868,5008],"fr-female":[6225,7097,5806],"fr-male":[7147,7249,5807],"de-female":[7122,8497,5092],"de-male":[7081,9076,5579],"he-female":[7324,9548,5388],"he-male":[7719,9973,6100],"hi-female":[6364,8663,4384],"hi-male":[6281,8327,4284],"it-female":[7436,9220,5985],"it-male":[7757,9173,5212],"ms-female":[7658,9933,6866],"ms-male":[7219,10287,6204],"mr-female":[7543,9415,5638],"mr-male":[8611,9330,5300],"pl-female":[7273,9181,6278],"pl-male":[7803,8362,6577],"pt-female":[6769,9232,4708],"pt-male":[6530,9256,4251],"tl-female":[10053,10487,7119],"tl-male":[9959,11032,7224],"ta-female":[6583,8578,4962],"ta-male":[7292,8597,5098],"te-female":[6002,9633,4471],"te-male":[5938,9992,5400],"tr-female":[6272,7771,5575],"tr-male":[6435,7767,5697]};
     window.__tigerEp1EarlySizes=sizes;
     var combo=lang+"-"+voice, size=sizes[combo];
     if(!size||!window.fetch) return;
     
-    var file="assets/audio/episodes-"+combo+(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
+    var file="assets/audio/episodes-"+combo+((lang||state.lang)==="en"?"-20261230a.opus":((lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
     function range(offset,length){
       return fetch(file,{priority:"high",headers:{
         Range:"bytes="+offset+"-"+(offset+length-1)}})
@@ -9813,7 +9822,7 @@ window.langChunkSrc=function(code){
   var codes="ace,af,an,ar,as,ay,az,ba,be,bg,bho,bn,br,bs,ca,ceb,ckb,cs,cy,da,de,el,en,eo,es,et,eu,fa,fi,fr,ga,gl,gn,gu,ha,he,hi,hr,ht,hu,hy,id,ig,is,it,ja,jv,ka,kk,kmr,ko,kok,ky,la,lb,lmo,ln,lt,lv,mai,mg,mi,mk,ml,mn,mr,ms,mt,my,ne,nl,no,oc,om,pa,pag,pam,pl,prs,ps,pt,qu,ro,ru,sa,scn,sk,sl,sq,sr,st,su,sv,sw,ta,te,tg,th,tk,tl,tn,tr,ts,tt,uk,ur,uz,vi,wo,xh,yi,yue,zh,zu".split(",");
   var at=codes.indexOf(code);
   if(at<0) at=codes.indexOf("en");
-  return "assets/ep1/assets/lang/chunk-"+Math.floor(at/10)+"-20261218c.js";
+  var n=Math.floor(at/10); return "assets/ep1/assets/lang/chunk-"+n+(n===2?"-20261230a.js":"-20261218c.js");
 };
 (function(){
   try{
@@ -11077,6 +11086,9 @@ resetState();
 
 var SLOT_ORDER=["player","ruru","hina","yuki","kuro","layla","saku"];
 var selMe="player", selFriend="ruru";
+var assignedFriend=null, prevEpisodeFriend=(window.__tigerLastFriend||null);
+var SLOT_TO_NAME={player:"kai",ruru:"ruru",hina:"hana",yuki:"yuki",kuro:"xing",layla:"layla",saku:"saku"};
+var NAME_TO_SLOT={kai:"player",ruru:"ruru",hana:"hina",yuki:"yuki",xing:"kuro",layla:"layla",saku:"saku"};
 var pickStep="me", pickStepTimer=null;
 /* Picture style, picked on the hub or on this page and
    kept across pages: "today" is today's round island
@@ -11364,7 +11376,16 @@ var narrationClipIndex={};
 var GAME_TITLE_LENGTHS={"ja-female":10614,"ja-male":10821,"en-female":11796,"en-male":11416,"zh-female":5251,"zh-male":5301,"yue-female":5133,"yue-male":4185,"ko-female":11855,"ko-male":10829,"es-female":4468,"es-male":4241,"vi-female":3870,"vi-male":3641,"th-female":4712,"th-male":4568,"id-female":4804,"id-male":4646,"ar-female":5324,"ar-male":5438,"bn-female":5645,"bn-male":5115,"nl-female":5485,"nl-male":5008,"fr-female":5806,"fr-male":5807,"de-female":5092,"de-male":5579,"he-female":5388,"he-male":6100,"hi-female":4384,"hi-male":4284,"it-female":5985,"it-male":5212,"ms-female":6866,"ms-male":6204,"mr-female":5638,"mr-male":5300,"pl-female":6278,"pl-male":6577,"pt-female":4708,"pt-male":4251,"tl-female":7119,"tl-male":7224,"ta-female":4962,"ta-male":5098,"te-female":4471,"te-male":5400,"tr-female":5575,"tr-male":5697};
 function narrationClip(kind){
   var combo=lang+"-"+narrationGender;
-  var file="assets/audio/episodes-"+combo+(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
+  /* Rainy-road scenes (stages 1-2): the screen names the
+     chosen friend, so English narration is recorded per
+     friend and reads that exact name. */
+  if(lang==="en"&&/^(stage1|choice1-[13]|choice2-[123])$/.test(kind)){
+    var friendName=(typeof SLOT_FILE!=="undefined"&&SLOT_FILE[selFriend])||"ruru";
+    return {key:combo+"/"+kind+"-"+friendName,whole:true,
+      file:"assets/audio/rainy-en-"+narrationGender+"-"+friendName+"-"+kind+"-20261230.opus",
+      size:0,offset:0,length:0};
+  }
+  var file="assets/audio/episodes-"+combo+((lang||state.lang)==="en"?"-20261230a.opus":((lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
   var titleLength=GAME_TITLE_LENGTHS[combo]||0;
   if(kind==="game-title"){
     return {key:combo+"/game-title",file:file,
@@ -11418,6 +11439,12 @@ function earlyVoiceClip(kind){
   return (early.clips&&early.clips[kind])||null;
 }
 function fetchNarrationClipNow(clip,priority,kind){
+  if(clip.whole){
+    return fetch(clip.file,{priority:priority||"auto"}).then(function(r){
+      if(!r.ok) throw new Error("narration fetch "+r.status);
+      return r.arrayBuffer();
+    });
+  }
   var full=narrationBundleCache[clip.file];
   if(full) return full.then(function(buf){
     return buf.slice(clip.offset,clip.offset+clip.length);
@@ -12182,6 +12209,10 @@ function startRain(canvas,mode,pair){
 }
 function startPatting(video,answered,pair){
   var start=pair.seg*3.6, end=start+3.6;
+  video.addEventListener("seeked",function(){
+    if(video.currentTime>=start&&video.currentTime<end)
+      video.style.opacity="1";
+  });
   function seek(){
     try{video.currentTime=start+(answered?0.02:0.02);}catch(e){}
     if(answered&&!reducedMotion()){
@@ -12257,12 +12288,23 @@ function setStagePicture(i,choiceIdx){
        "me" -- the pair's own clip, arm short and natural,
        wheelchairs in front and never covered. Before a
        choice the first frame waits; after, it plays. */
-    sceneEl.innerHTML='<video class="stage-video"'
-      +' src="assets/patting-42-20261226.mp4" muted playsinline webkit-playsinline disablepictureinpicture'
-      +' poster="assets/patting-42-20261226-poster.webp"'
-      +' preload="auto" role="img" aria-label="'+ariaLabel+'"></video>';
-    startPatting(sceneEl.querySelector("video.stage-video"),
-      answered,comboPair());
+    /* No poster and hidden until seeked to this pair's own
+       segment: the shared poster / first frame showed a
+       different friend for a moment. */
+    sceneEl.innerHTML="";
+    var patVideo=document.createElement("video");
+    patVideo.className="stage-video";
+    patVideo.src="assets/patting-42-20261226.mp4";
+    patVideo.muted=true;patVideo.playsInline=true;
+    patVideo.setAttribute("webkit-playsinline","");
+    patVideo.disablePictureInPicture=true;
+    patVideo.preload="auto";
+    patVideo.setAttribute("role","img");
+    patVideo.setAttribute("aria-label",ariaLabel);
+    patVideo.style.opacity="0";
+    patVideo.style.background="#fff7e8";
+    sceneEl.appendChild(patVideo);
+    startPatting(patVideo,answered,comboPair());
     return;
   }
   var svg='<svg viewBox="0 0 800 520" role="img" aria-label="'
@@ -13978,7 +14020,9 @@ function renderStart(){
          Back can always re-choose any of the seven. */
       if(btn.dataset.role==="me"){
         selMe=btn.dataset.id;
-        selFriend={player:"saku",hina:"yuki",yuki:"layla",ruru:"hina",kuro:"ruru",layla:"player",saku:"kuro"}[selMe]||"ruru";
+        assignedFriend=window.__tigerAssignFriend(SLOT_TO_NAME[selMe],assignedFriend,prevEpisodeFriend);
+        selFriend=NAME_TO_SLOT[assignedFriend];
+        window.__tigerLastFriend=assignedFriend;
       }else{
         if(btn.dataset.id===selMe) selMe=selFriend;
         selFriend=btn.dataset.id;
@@ -14732,13 +14776,13 @@ var document=env.document, window=env.window, location=env.location, history=env
     var narrator = document.getElementById("narrator");
     var narr = {ja:1,en:1,zh:1,yue:1,ko:1,es:1,vi:1,th:1,id:1,ar:1,bn:1,nl:1,fr:1,de:1,he:1,hi:1,it:1,ms:1,mr:1,pl:1,pt:1,tl:1,ta:1,te:1,tr:1};
     if(!narr[lang]){ return; }
-    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
+    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +((lang||state.lang)==="en"?"-20261230a.opus":((lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
     var clip0Bases = {"ja-f":3330598,"ja-m":3547909,"en-f":3612786,"en-m":3590468,"zh-f":1722972,"zh-m":1704829,"yue-f":1662416,"yue-m":1630074,"ko-f":3464135,"ko-m":3301351,"es-f":1861737,"es-m":1835719,"vi-f":1674133,"vi-m":1651224,"th-f":1693770,"th-m":1700442,"id-f":1868686,"id-m":1862574,"ar-f":1912298,"ar-m":1883434,"bn-f":1812919,"bn-m":1814250,"nl-f":1777968,"nl-m":1771663,"fr-f":1840921,"fr-m":1839043,"de-f":1886136,"de-m":1893298,"he-f":1709201,"he-m":1706845,"hi-f":1918487,"hi-m":1872629,"it-f":1936079,"it-m":1927314,"ms-f":1979612,"ms-m":1985469,"mr-f":1847464,"mr-m":1911779,"pl-f":1778850,"pl-m":1771982,"pt-f":1948413,"pt-m":1933994,"tl-f":2198731,"tl-m":2221034,"ta-f":2029798,"ta-m":2014085,"te-f":1992860,"te-m":1986824,"tr-f":1764082,"tr-m":1770970};
     var clip0Lengths = {"ja-f":46169,"ja-m":45531,"en-f":43286,"en-m":40965,"zh-f":76634,"zh-m":75113,"yue-f":76778,"yue-m":83406,"ko-f":43705,"ko-m":43860,"es-f":83996,"es-m":84587,"vi-f":68455,"vi-m":70639,"th-f":71037,"th-m":69364,"id-f":95907,"id-m":95167,"ar-f":95212,"ar-m":93544,"bn-f":81587,"bn-m":78707,"nl-f":83243,"nl-m":85050,"fr-f":74933,"fr-m":75814,"de-f":84355,"de-m":84723,"he-f":74879,"he-m":79334,"hi-f":81972,"hi-m":79263,"it-f":87077,"it-m":87240,"ms-f":87055,"ms-m":87654,"mr-f":82126,"mr-m":80797,"pl-f":85257,"pl-m":82564,"pt-f":88145,"pt-m":85626,"tl-f":99797,"tl-m":100020,"ta-f":90233,"ta-m":92931,"te-f":83089,"te-m":84020,"tr-f":80206,"tr-m":79558};
     var clip0Length = clip0Lengths[lang + "-" + voice] || 0;
     var clip0Base = clip0Bases[lang + "-" + voice] || 0;
     if(lang === "en"){
-      var homeSrc = "assets/audio/ep2-home-en-" + (voice === "m" ? "male" : "female") + "-20261229s.mp3";
+      var homeSrc = "assets/audio/ep2-home-en-" + (voice === "m" ? "male" : "female") + "-20261230a.mp3";
       window.__tigerEarlyClip = {key: src + "#ep2-0", url: homeSrc};
       narrator.dataset.current = src + "#ep2-0";
       narrator.dataset.early = "waiting";
@@ -15789,7 +15833,7 @@ function stampCookie(){} function stampPickHandoff(){} function stampHandoffNow(
 function saveHubChoice(){try{window.__tigerSyncChoice(state.lang,state.voice==="f"?"female":"male",null,state.continent);}catch(e){}}
 function handoffValue(text,names){var m=new RegExp("[?&#](?:"+names+")=([^&#]+)").exec(String(text||""));return m?decodeURIComponent(m[1]):null;}
 function handoffLang(text){return handoffValue(text,"lang");}
-var state = { lang:(hubLang && I18N[hubLang]) ? hubLang : "en", voice:(hubVoice || window.__ep2Voice || "f"), char:null, me:"hana", friend:"yuki", pickStep:"me", scene:0, continent:(window.__tigerHandoff||{}).continent||"europe", choices:[], view:"home", choice:null, soundOn:!window.__tigerSoundOff, narration:"", langOpen:false, pickerContinent:null, pickerView:"list", pickerQuery:"", pickerTransition:false, pickerTransitionToken:0, viewTransitionToken:0, announceLang:false, suppressNarrationOnce:false, userPickedHere:false };
+var state = { lang:(hubLang && I18N[hubLang]) ? hubLang : "en", voice:(hubVoice || window.__ep2Voice || "f"), char:null, me:"hana", friend:"yuki", assignedFriend:null, prevFriend:(window.__tigerLastFriend||null), pickStep:"me", scene:0, continent:(window.__tigerHandoff||{}).continent||"europe", choices:[], view:"home", choice:null, soundOn:!window.__tigerSoundOff, narration:"", langOpen:false, pickerContinent:null, pickerView:"list", pickerQuery:"", pickerTransition:false, pickerTransitionToken:0, viewTransitionToken:0, announceLang:false, suppressNarrationOnce:false, userPickedHere:false };
 
 function syncLangToUrl(){try{window.__tigerSyncChoice(state.lang,state.voice==="f"?"female":"male",null,state.continent);}catch(e){}}
 
@@ -16105,7 +16149,7 @@ function hubLink(cls){
   return '<a class="hub-btn '+cls+'" href="'+hubHref()+'">'+paw+'<span>'+esc(OTHER_GAME[state.lang])+'</span></a>';
 }
 
-var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229o.mp3":"-hub-20261228b.mp3";
+var HUB_AUDIO_SUFFIX = state.lang==="en"?"-hub-20261230a.mp3":(state.lang==="ko"||state.lang==="ja")?"-hub-20261229o.mp3":"-hub-20261228b.mp3";
 var warmedHub = {};
 var warmHubTimer = null;
 function prefetchQuiet(){}
@@ -16197,7 +16241,7 @@ function narrationIndex(){
 function bundlePart(idx){
   return (idx === 0 || idx === 50) ? 0 : idx <= 12 ? 1 : idx <= 24 ? 2 : idx <= 36 ? 3 : 4;
 }
-function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus"); }
+function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +((lang||state.lang)==="en"?"-20261230a.opus":((lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus"); }
 var EPISODE_BASE = {"ja-f":3330598,"ja-m":3547909,"en-f":3612786,"en-m":3590468,"zh-f":1722972,"zh-m":1704829,"yue-f":1662416,"yue-m":1630074,"ko-f":3464135,"ko-m":3301351,"es-f":1861737,"es-m":1835719,"vi-f":1674133,"vi-m":1651224,"th-f":1693770,"th-m":1700442,"id-f":1868686,"id-m":1862574,"ar-f":1912298,"ar-m":1883434,"bn-f":1812919,"bn-m":1814250,"nl-f":1777968,"nl-m":1771663,"fr-f":1840921,"fr-m":1839043,"de-f":1886136,"de-m":1893298,"he-f":1709201,"he-m":1706845,"hi-f":1918487,"hi-m":1872629,"it-f":1936079,"it-m":1927314,"ms-f":1979612,"ms-m":1985469,"mr-f":1847464,"mr-m":1911779,"pl-f":1778850,"pl-m":1771982,"pt-f":1948413,"pt-m":1933994,"tl-f":2198731,"tl-m":2221034,"ta-f":2029798,"ta-m":2014085,"te-f":1992860,"te-m":1986824,"tr-f":1764082,"tr-m":1770970};
 function narrationSrc(idx){ return bundleSrc(bundlePart(idx)); }
 var clipCache = {};
@@ -16209,7 +16253,7 @@ function fetchClip(idx, lang, voice, priority){
   var key = clipKey(idx, lang, voice);
   if(clipCache[key]){ return clipCache[key]; }
   if(idx === 0 && lang === "en"){
-    clipCache[key] = Promise.resolve("assets/audio/ep2-home-en-" + (voice === "m" || voice === "male" ? "male" : "female") + "-20261229s.mp3");
+    clipCache[key] = Promise.resolve("assets/audio/ep2-home-en-" + (voice === "m" || voice === "male" ? "male" : "female") + "-20261230a.mp3");
     return clipCache[key];
   }
   var early = window.__tigerEarlyClip;
@@ -17007,7 +17051,9 @@ function showHome(focus){
          Back can always re-choose any of the seven. */
       if(role === "me"){
         state.me = id;
-        state.friend = {kai:"saku",hana:"yuki",yuki:"layla",ruru:"hana",xing:"ruru",layla:"kai",saku:"xing"}[id] || "yuki";
+        state.assignedFriend = window.__tigerAssignFriend(id, state.assignedFriend, state.prevFriend);
+        state.friend = state.assignedFriend;
+        window.__tigerLastFriend = state.friend;
       }else{
         if(id === state.me) state.me = state.friend;
         state.friend = id;
@@ -17744,7 +17790,7 @@ var document=env.document, window=env.window, location=env.location, history=env
     var narrator = document.getElementById("narrator");
     var narr = {ja:1,en:1,zh:1,yue:1,ko:1,es:1,vi:1,th:1,id:1,ar:1,bn:1,nl:1,fr:1,de:1,he:1,hi:1,it:1,ms:1,mr:1,pl:1,pt:1,tl:1,ta:1,te:1,tr:1};
     if(!narr[lang]){ return; }
-    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
+    var src = "assets/audio/episodes-" + lang + "-" + (voice === "m" ? "male" : "female") +((lang||state.lang)==="en"?"-20261230a.opus":((lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
     var clip0Bases = {"ja-f":6709943,"ja-m":7145376,"en-f":7338321,"en-m":7274023,"zh-f":2953827,"zh-m":2924772,"yue-f":3033398,"yue-m":3004484,"ko-f":6942291,"ko-m":6633496,"es-f":3269244,"es-m":3242304,"vi-f":2857183,"vi-m":2865725,"th-f":2896925,"th-m":2936549,"id-f":3311381,"id-m":3302097,"ar-f":3500152,"ar-m":3449457,"bn-f":3194561,"bn-m":3169745,"nl-f":3110287,"nl-m":3103180,"fr-f":3194344,"fr-m":3174097,"de-f":3265751,"de-m":3280783,"he-f":3026859,"he-m":3026906,"hi-f":3419353,"hi-m":3316743,"it-f":3359431,"it-m":3352268,"ms-f":3399602,"ms-m":3425670,"mr-f":3262853,"mr-m":3310965,"pl-f":3115786,"pl-m":3118606,"pt-f":3351275,"pt-m":3355374,"tl-f":3829591,"tl-m":3875297,"ta-f":3555193,"ta-m":3525151,"te-f":3511357,"te-m":3479848,"tr-f":3117340,"tr-m":3111747};
     var clip0Lengths = {"zh-f":48868,"zh-m":45216,"en-f":47972,"en-m":50625,"yue-f":52161,"yue-m":49033,"ja-f":48352,"ja-m":55137,"ko-f":48539,"ko-m":45025,"vi-f":45988,"vi-m":44992,"th-f":44776,"th-m":46178,"es-f":55157,"es-m":51208,"id-f":58956,"id-m":59805,"nl-f":52663,"nl-m":50919,"bn-f":58625,"bn-m":56385,"ar-f":67652,"ar-m":63960,"fr-f":53435,"fr-m":52433,"de-f":53439,"de-m":52784,"he-f":53144,"he-m":56012,"hi-f":57643,"hi-m":56166,"it-f":58324,"it-m":55221,"ms-f":56586,"ms-m":57624,"mr-f":61393,"mr-m":60244,"pl-f":51800,"pl-m":51318,"pt-f":55268,"pt-m":55034,"tl-f":66838,"tl-m":63340,"ta-f":57779,"ta-m":59311,"te-f":61771,"te-m":59979,"tr-f":54929,"tr-m":56952};
     var clip0Length = clip0Lengths[lang + "-" + voice] || 0;
@@ -18879,7 +18925,7 @@ function stampCookie(){} function stampPickHandoff(){} function stampHandoffNow(
 function saveHubChoice(){try{window.__tigerSyncChoice(state.lang,state.voice==="f"?"female":"male",null,state.continent);}catch(e){}}
 function handoffValue(text,names){var m=new RegExp("[?&#](?:"+names+")=([^&#]+)").exec(String(text||""));return m?decodeURIComponent(m[1]):null;}
 function handoffLang(text){return handoffValue(text,"lang");}
-var state = { lang:(hubLang && I18N[hubLang]) ? hubLang : "en", voice:(hubVoice || window.__ep3Voice || "f"), char:null, me:"kai", friend:"layla", pickStep:"me", scene:0, continent:(window.__tigerHandoff||{}).continent||"europe", choices:[], view:"home", choice:null, soundOn:!window.__tigerSoundOff, narration:"", langOpen:false, pickerContinent:null, pickerView:"list", pickerQuery:"", pickerTransition:false, pickerTransitionToken:0, viewTransitionToken:0, announceLang:false, suppressNarrationOnce:false, userPickedHere:false };
+var state = { lang:(hubLang && I18N[hubLang]) ? hubLang : "en", voice:(hubVoice || window.__ep3Voice || "f"), char:null, me:"kai", friend:"layla", assignedFriend:null, prevFriend:(window.__tigerLastFriend||null), pickStep:"me", scene:0, continent:(window.__tigerHandoff||{}).continent||"europe", choices:[], view:"home", choice:null, soundOn:!window.__tigerSoundOff, narration:"", langOpen:false, pickerContinent:null, pickerView:"list", pickerQuery:"", pickerTransition:false, pickerTransitionToken:0, viewTransitionToken:0, announceLang:false, suppressNarrationOnce:false, userPickedHere:false };
 
 function syncLangToUrl(){try{window.__tigerSyncChoice(state.lang,state.voice==="f"?"female":"male",null,state.continent);}catch(e){}}
 /* Episode 3 of this story (the Kai episode) lives in this
@@ -19205,7 +19251,7 @@ function hubLink(cls){
   return '<a class="hub-btn '+cls+'" href="'+hubHref()+'">'+paw+'<span>'+esc(OTHER_GAME[state.lang])+'</span></a>';
 }
 
-var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229o.mp3":"-hub-20261228b.mp3";
+var HUB_AUDIO_SUFFIX = state.lang==="en"?"-hub-20261230a.mp3":(state.lang==="ko"||state.lang==="ja")?"-hub-20261229o.mp3":"-hub-20261228b.mp3";
 var warmedHub = {};
 var warmHubTimer = null;
 function prefetchQuiet(){}
@@ -19300,7 +19346,7 @@ function narrationIndex(){
 function bundlePart(idx){
   return (idx === 0 || idx === 38) ? 0 : idx <= 12 ? 1 : idx <= 24 ? 2 : 3;
 }
-function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +(((lang||state.lang)==="en"||(lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus"); }
+function bundleSrc(part, lang, voice){ var v = voice || state.voice; return "assets/audio/episodes-" + (lang || state.lang) + "-" + (v === "m" || v === "male" ? "male" : "female") +((lang||state.lang)==="en"?"-20261230a.opus":((lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus"); }
 var EPISODE_BASE = {"ja-f":6709943,"ja-m":7145376,"en-f":7338321,"en-m":7274023,"zh-f":2953827,"zh-m":2924772,"yue-f":3033398,"yue-m":3004484,"ko-f":6942291,"ko-m":6633496,"es-f":3269244,"es-m":3242304,"vi-f":2857183,"vi-m":2865725,"th-f":2896925,"th-m":2936549,"id-f":3311381,"id-m":3302097,"ar-f":3500152,"ar-m":3449457,"bn-f":3194561,"bn-m":3169745,"nl-f":3110287,"nl-m":3103180,"fr-f":3194344,"fr-m":3174097,"de-f":3265751,"de-m":3280783,"he-f":3026859,"he-m":3026906,"hi-f":3419353,"hi-m":3316743,"it-f":3359431,"it-m":3352268,"ms-f":3399602,"ms-m":3425670,"mr-f":3262853,"mr-m":3310965,"pl-f":3115786,"pl-m":3118606,"pt-f":3351275,"pt-m":3355374,"tl-f":3829591,"tl-m":3875297,"ta-f":3555193,"ta-m":3525151,"te-f":3511357,"te-m":3479848,"tr-f":3117340,"tr-m":3111747};
 function narrationSrc(idx){ return bundleSrc(bundlePart(idx)); }
 var clipCache = {};
@@ -20330,7 +20376,9 @@ function showHome(focus){
          Back can always re-choose any of the seven. */
       if(role === "me"){
         state.me = id;
-        state.friend = {kai:"saku",hana:"yuki",yuki:"layla",ruru:"hana",xing:"ruru",layla:"kai",saku:"xing"}[id] || "yuki";
+        state.assignedFriend = window.__tigerAssignFriend(id, state.assignedFriend, state.prevFriend);
+        state.friend = state.assignedFriend;
+        window.__tigerLastFriend = state.friend;
       }else{
         if(id === state.me) state.me = state.friend;
         state.friend = id;
