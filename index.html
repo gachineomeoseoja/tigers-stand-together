@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-29m NGO choice Next scene opens continent search -->
-<meta name="build" content="2026-12-29m">
+<!-- build 2026-12-29n NGO choice Next scene opens continent search -->
+<meta name="build" content="2026-12-29n">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -987,7 +987,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29m</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29n</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -5913,7 +5913,6 @@ override.textContent =
 ".style-bar .style-label{font-weight:800;font-size:15px;color:#243447}" +
 ".style-bar button{min-height:46px;padding:9px 18px;border:2px solid #d7e6ef;border-radius:999px;background:#ffffff;color:#243447;font:inherit;font-size:15px;font-weight:800;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 8px rgba(31,84,120,.18)}" +
 ".style-bar button[aria-pressed='true']{background:#f2782c;border-color:#f2782c;color:#fff}" +
-".episode-root[data-style='matte'] .style-bar button[aria-pressed='true']{background:#1f8a76;border-color:#1f8a76}" +
 "@media(max-width:560px){.style-bar{gap:6px;padding:6px 8px}.style-bar .style-label{font-size:14px;white-space:nowrap}.style-bar button{padding:8px 14px;font-size:14px;white-space:nowrap}}" +
 /* Picker hidden for now, as on the hub: flat only. */
 ".style-bar{display:none!important}" +
@@ -5921,10 +5920,7 @@ override.textContent =
    bright island colours, sky-to-green island frame.
    Matte: warm matte treatment, grain and soft vignette,
    cream frame. The overlay never takes the touch. */
-".hero-img::after,.scene-img::after,.ending-img::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit}" +
 ".scene-img .book-page{z-index:2}" +
-".episode-root[data-style='today'] .hero-img::after,.episode-root[data-style='today'] .scene-img::after,.episode-root[data-style='today'] .ending-img::after{background:linear-gradient(180deg,rgba(120,205,245,.20),rgba(120,205,245,0) 26%,rgba(90,190,110,0) 72%,rgba(70,175,95,.28));box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),inset 0 -26px 34px -18px rgba(46,140,70,.55)}" +
-".episode-root[data-style='matte'] .hero-img::after,.episode-root[data-style='matte'] .scene-img::after,.episode-root[data-style='matte'] .ending-img::after{background:radial-gradient(ellipse at 50% 42%,rgba(255,244,214,0) 55%,rgba(120,84,40,.30) 100%),repeating-radial-gradient(circle at 30% 20%,rgba(255,250,235,.10) 0 2px,rgba(120,84,40,.06) 2px 4px);box-shadow:inset 0 0 0 3px rgba(255,248,228,.8),inset 0 0 44px rgba(120,84,40,.35)}" +
 /* Collaborator completed cuts: the finished file alone --
    no frame tint, gradient or sprite over it. These rules
    must live in this shadow-DOM override; the copy in the
@@ -5953,12 +5949,8 @@ override.textContent =
 "@keyframes dumplingHeart{0%{transform:translateY(30%) scale(.6);opacity:0}30%{opacity:.95}100%{transform:translateY(-150%) scale(1.05);opacity:0}}" +
 "@media (prefers-reduced-motion:reduce){.episode-root .scene-img img.completed-cut-img.dumpling-live,.dumpling-steam,.dumpling-sparkle,.dumpling-heart,.dumpling-fold,.dumpling-place,.dumpling-flour{animation:none}.dumpling-steam,.dumpling-sparkle,.dumpling-heart,.dumpling-fold,.dumpling-place,.dumpling-flour{display:none}}" +
 /* Drawn episode scenes follow the pick too. */
-".episode-root[data-style='today'] .scene-wrap svg{filter:saturate(1.18) contrast(1.04) brightness(1.03)}" +
-".episode-root[data-style='matte'] .scene-wrap svg{filter:saturate(.88) contrast(.97) brightness(1.02) sepia(.08)}" +
 /* Page colours per style, both variable spellings. */
 ".episode-root{color-scheme:only light}" +
-".episode-root[data-style='today']{--bg:#dff3ff;--bg1:#bfe9ff;--bg2:#eafaf0;--card:#ffffff;--ink:#243447;--muted:#2f4356;--sub:#33506b;--line:#d7e6ef;color:#243447;background-color:#dff3ff}" +
-".episode-root[data-style='matte']{--bg:#f7e8cf;--bg1:#f7e8cf;--bg2:#e2efe4;--card:#fffdf4;--ink:#26332e;--muted:#33473d;--sub:#33473d;--line:#dce8df;color:#26332e;background-color:#f7e8cf}" +
 ".episode-root h1,.episode-root h2,.episode-root h3{color:var(--ink)}" +
 ".episode-root .hero p,.episode-root .hero .wind,.episode-root .story,.episode-root .result-text,.episode-root .speech,.episode-root .feedback,.episode-root .choice .desc,.episode-root .desc{color:var(--ink)}" +
 /* Every word in every episode is centered -- story text,
@@ -20594,7 +20586,7 @@ function showScene(focus){
     : foodKind==="dumpling" ? "assets/cooking-xing-20261226.mp4"
     : foodKind==="kaiFood" ? "assets/cooking-kai-20261226.mp4"
     : foodKind==="laylaFood" ? (sakuRuruBread
-        ? "assets/cooking-saku-ruru-20261227.mp4"
+        ? null
         : "assets/cooking-layla-20261227.mp4")
     : null;
   var foodImg = cookingVideo;
@@ -20608,7 +20600,8 @@ function showScene(focus){
     : (state.scene===0 && state.commonFirst==="gaze"
       && state.me==="hana" && state.friend==="yuki")
     ? "assets/demo-hallway-before-hana-20261224.webp" : null);
-  var completedImg = demoImg || foodImg
+  var completedImg = demoImg || (sakuRuruBread && !demoImg
+      ? "assets/cooking-saku-ruru-bread-20261229.webp" : null) || foodImg
     || ((state.scene===0 && state.commonFirst==="gaze"
       && state.me==="kai")
       ? "assets/kai-classroom-before-full-20261224.webp" : null);
@@ -20695,7 +20688,7 @@ function showScene(focus){
       : nextKind === "kaiFood" ? "assets/cooking-kai-20261226.mp4"
       : nextKind === "laylaFood" ? (state.me === "saku"
           && state.friend === "ruru"
-          ? "assets/cooking-saku-ruru-20261227.mp4"
+          ? null
           : "assets/cooking-layla-20261227.mp4") : null;
     if(nextClip) window.__tigerPreloadVideo(nextClip,
       nextClip.replace(".mp4","-poster.webp"));
