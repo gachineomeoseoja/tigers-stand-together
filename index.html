@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-29o NGO choice Next scene opens continent search -->
-<meta name="build" content="2026-12-29o">
+<!-- build 2026-12-29p NGO choice Next scene opens continent search -->
+<meta name="build" content="2026-12-29p">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -533,10 +533,10 @@ html[data-style="matte"] .style-bar button[aria-pressed="true"]{background:#1f8a
    inside the island painter, which draws one still frame. */
 .find-island .find-grid{position:absolute;inset:0;margin:0;pointer-events:none}
 .find-island .find-grid button{position:absolute;transform:translate(-50%,-50%);width:auto;max-width:36%;min-height:44px;border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 2px 7px rgba(31,84,120,.35);padding:7px 14px;font-size:15px;line-height:1.15;pointer-events:auto}
-.find-island .find-grid button[data-find-continent="europe"]{left:50%;top:20%}
-.find-island .find-grid button[data-find-continent="americas"]{left:38%;top:52%}
-.find-island .find-grid button[data-find-continent="asia"]{left:62%;top:52%}
-.find-island .find-grid button[data-find-continent="africa"]{left:50%;top:72%}
+.find-island .find-grid button[data-find-continent="europe"]{left:50%;top:16%}
+.find-island .find-grid button[data-find-continent="americas"]{left:50%;top:38%}
+.find-island .find-grid button[data-find-continent="asia"]{left:50%;top:60%}
+.find-island .find-grid button[data-find-continent="africa"]{left:50%;top:82%}
 .find-island .find-grid button:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
 @media(max-width:480px){
 .find-island .find-grid{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:linear-gradient(180deg,#dff3ff,#eafaf0);pointer-events:auto}
@@ -938,7 +938,7 @@ var __choiceComplete=function(ev){
 };
 document.addEventListener("pointerup",__choiceComplete,true);
 document.addEventListener("click",__choiceComplete,true);
-window.__wxSnowFront=function(w,h){
+window.__wxSnowFront=function(w,h){return "";
   return '<svg class="wx-front" viewBox="0 0 '+w+' '+h
     +'" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
     +window.__wxSnow(w,h,true)+'</svg>';
@@ -987,7 +987,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29o</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29p</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -12223,13 +12223,7 @@ function setStagePicture(i,choiceIdx){
        the curious relief keyframe for both, then steps to
        the happy face (see __exprBrighten below). */
     var f=(TIGERS[id]||{}).flatFace||{cx:0,eyeY:-125,eyeDX:22,skin:"#f6a04e"};
-    var lids=[-1,1].map(function(sd){
-      return '<ellipse class="blink-lid" cx="'
-        +(cx+(f.cx+sd*f.eyeDX)*1.68).toFixed(1)
-        +'" cy="'+(440+(f.eyeY-1)*1.68).toFixed(1)
-        +'" rx="14.5" ry="13.8" fill="'+f.skin
-        +'" style="animation-delay:'+(cx<400?-1.3:-3.1)+'s"/>';
-    }).join("");
+    var lids="";
     return '<image class="expr-img" href="'+spriteSrc(id,expr)
       +'" data-mid="'+spriteSrc(id,"curious")
       +'" data-bright="'+spriteSrc(id,"happy")
@@ -15318,12 +15312,7 @@ function castOverlayHTML(first){
       : '<img src="' + src + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
     var face = FACE[id] || FACE.kai;
     var lidDelay = (role === "me" ? -1.3 : -3.1);
-    var lids = [-1,1].map(function(sd){
-      return '<span class="blink-lid" aria-hidden="true" style="'
-        + 'left:' + (face[0] + sd*face[3] - 5.5) + '%;'
-        + 'top:' + (face[1] - 4.5) + '%;width:11%;height:9%;'
-        + 'background:' + face[4] + ';animation-delay:' + lidDelay + 's"></span>';
-    }).join("");
+    var lids = "";
     return '<span class="cast-fig ' + role + '">'
       + '<span class="cast-img-wrap">' + imgHTML + lids + '</span>'
       + '</span>';
@@ -15334,12 +15323,6 @@ function castOverlayHTML(first){
     && state.view === "scene");
   return '<span class="cast-overlay' + (careful ? " careful-gaze" : "")
     + (office ? " office-door" : "") + '" aria-hidden="true">'
-    + (office ? '<span class="together-heart">&#9829;</span>' : "")
-    + (careful
-      ? '<svg class="gaze-line" viewBox="0 0 768 432" preserveAspectRatio="none" focusable="false">'
-        + '<path d="M578 172 Q384 96 192 172" fill="none" stroke="#7aa7c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>'
-        + '<ellipse cx="384" cy="104" rx="30" ry="17" fill="#ffffff" stroke="#7aa7c7" stroke-width="4"/>'
-        + '<circle cx="384" cy="104" r="8" fill="#40576a"/></svg>' : "")
     + fig("me", state.me, row[3]) + fig("friend", state.friend, row[4])
     + '</span>';
 }
@@ -16119,7 +16102,7 @@ function hubLink(cls){
   return '<a class="hub-btn '+cls+'" href="'+hubHref()+'">'+paw+'<span>'+esc(OTHER_GAME[state.lang])+'</span></a>';
 }
 
-var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229d.mp3":"-hub-20261228b.mp3";
+var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229o.mp3":"-hub-20261228b.mp3";
 var warmedHub = {};
 var warmHubTimer = null;
 function prefetchQuiet(){}
@@ -16591,8 +16574,7 @@ function playNarrationNow(){
     else { main(); }
   };
   
-  if(!earlyHere && !narrator.paused && narrator.volume > 0){ fadeOutThen(proceed); }
-  else { proceed(); }
+  proceed();
 }
 var ICON_REPLAY = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>';
 var ICON_SOUND_ON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
@@ -17106,7 +17088,7 @@ function showHome(focus){
   }, 1500);
 }
 
-function bookOverlay(){
+function bookOverlay(){return "";
   var n = BOOK_NOTATIONS[state.lang] || BOOK_NOTATIONS.en;
   return '<div class="book-page left" aria-hidden="true">'
     + '<span class="book-hanja">'+BOOK_HANJA.left+'</span>'
@@ -17246,7 +17228,7 @@ function pickleTransferGaze(after){
    with a kind, curious face; after a choice the friend
    stays beside them, brightened, when no finished pair
    cut exists for the two picked friends. */
-function gazeFriendHTML(after){
+function gazeFriendHTML(after){return "";
   if(!(state.scene===0 && state.commonFirst==="gaze")) return "";
   var id=state.friend, src;
   if(after)
@@ -17426,6 +17408,7 @@ function showScene(focus){
 
 function showResult(idx, focus){
   state.view = "result"; state.choice = idx;
+  app.querySelectorAll(".gaze-friend-fig,.dumpling-motion,.book-page,.wx-front,.blink-lid,.together-heart,.gaze-line").forEach(function(n){ n.remove(); });
   var gazeStack = app.querySelector(".gaze-cut-img");
   if(gazeStack){
     /* Whichever choice was picked, in every scene both
@@ -17444,10 +17427,6 @@ function showResult(idx, focus){
       if(gazeLineK) gazeLineK.remove();
       if(state.scene === 0 && idx === 2){
         castOvK.classList.add("together-kind");
-        var heartK = document.createElement("span");
-        heartK.className = "together-heart";
-        heartK.textContent = "\u2665";
-        castOvK.appendChild(heartK);
       }
     }
   } else {
@@ -17458,9 +17437,6 @@ function showResult(idx, focus){
       castOv.classList.add("together-kind");
       var gazeLine = castOv.querySelector(".gaze-line");
       if(gazeLine) gazeLine.remove();
-      var heart = document.createElement("span");
-      heart.className = "together-heart"; heart.textContent = "\u2665";
-      castOv.appendChild(heart);
     }
   }
   state.choices[state.scene] = idx;
@@ -17553,7 +17529,7 @@ function endingAllAlt(){
     : state.lang === "ja" ? "友だちみんなが笑っています"
     : "All the friends are smiling together";
 }
-function endingAllFriendsHTML(){
+function endingAllFriendsHTML(){return "";
   var spots = [[8,3,12.5],[22,5,12.5],[36,3,12.5],[50,5,12.5],[64,3,12.5],[78,5,12.5],[92,3,12.5]];
   return '<span class="ending-all" aria-hidden="true">'
     + ALL_FRIENDS.map(function(id, i){
@@ -17596,7 +17572,7 @@ function showEnding(focus){
     '<section class="ending fade">'
     + '<span class="stage-tag">'+esc(e.tag)+'</span>'
     + '<h2 data-focus>'+esc(e.title)+'</h2>'
-    + '<div class="ending-img" role="img" aria-label="'+esc(endingAllAlt())+'">'+flatSceneSVG("ending")+endingAllFriendsHTML()+'</div>'
+    + '<div class="ending-img" role="img" aria-label="'+esc(endingAllAlt())+'">'+'<video class="completed-cut-video" src="assets/rainbow-v3.mp4" poster="assets/rainbow-v3-poster.webp" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>'+'</div>'
     + chosenCardsHTML()
     + '<p class="final-line">'+esc(subText(e.final))+'</p>'
     + window.__tigerCounselHTML(state.lang, state.continent)
@@ -18359,12 +18335,7 @@ function castOverlayHTML(first){
       : '<img src="' + src + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
     var face = FACE[id] || FACE.kai;
     var lidDelay = (role === "me" ? -1.3 : -3.1);
-    var lids = [-1,1].map(function(sd){
-      return '<span class="blink-lid" aria-hidden="true" style="'
-        + 'left:' + (face[0] + sd*face[3] - 5.5) + '%;'
-        + 'top:' + (face[1] - 4.5) + '%;width:11%;height:9%;'
-        + 'background:' + face[4] + ';animation-delay:' + lidDelay + 's"></span>';
-    }).join("");
+    var lids = "";
     return '<span class="cast-fig ' + role + '">'
       + '<span class="cast-img-wrap">' + imgHTML + lids + '</span>'
       + '</span>';
@@ -18377,12 +18348,6 @@ function castOverlayHTML(first){
     && state.view === "scene");
   return '<span class="cast-overlay' + (careful ? " careful-gaze" : "")
     + (office ? " office-door" : "") + '" aria-hidden="true">'
-    + (office ? '<span class="together-heart">&#9829;</span>' : "")
-    + (careful
-      ? '<svg class="gaze-line" viewBox="0 0 768 432" preserveAspectRatio="none" focusable="false">'
-        + '<path d="M578 172 Q384 96 192 172" fill="none" stroke="#7aa7c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>'
-        + '<ellipse cx="384" cy="104" rx="30" ry="17" fill="#ffffff" stroke="#7aa7c7" stroke-width="4"/>'
-        + '<circle cx="384" cy="104" r="8" fill="#40576a"/></svg>' : "")
     + fig("me", state.me, row[3]) + fig("friend", state.friend, row[4])
     + '</span>';
 }
@@ -19238,7 +19203,7 @@ function hubLink(cls){
   return '<a class="hub-btn '+cls+'" href="'+hubHref()+'">'+paw+'<span>'+esc(OTHER_GAME[state.lang])+'</span></a>';
 }
 
-var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229d.mp3":"-hub-20261228b.mp3";
+var HUB_AUDIO_SUFFIX = (state.lang==="en"||state.lang==="ko"||state.lang==="ja")?"-hub-20261229o.mp3":"-hub-20261228b.mp3";
 var warmedHub = {};
 var warmHubTimer = null;
 function prefetchQuiet(){}
@@ -19706,8 +19671,7 @@ function playNarrationNow(){
     else { main(); }
   };
   
-  if(!earlyHere && !narrator.paused && narrator.volume > 0){ fadeOutThen(proceed); }
-  else { proceed(); }
+  proceed();
 }
 var ICON_REPLAY = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>';
 var ICON_SOUND_ON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
@@ -20088,7 +20052,7 @@ function pickleTransferGaze(after){
    with a kind, curious face; after a choice the friend
    stays beside them, brightened, when no finished pair
    cut exists for the two picked friends. */
-function gazeFriendHTML(after){
+function gazeFriendHTML(after){return "";
   if(!(state.scene===0 && state.commonFirst==="gaze")) return "";
   var id=state.friend, src;
   if(after)
@@ -20140,7 +20104,7 @@ function pickleCutNew(after,idx){
 function isDumplingCut(src){
   return !!src && src.indexOf("ruru_cooking_") >= 0;
 }
-function dumplingMotionHTML(){
+function dumplingMotionHTML(){return "";
   var spark = function(cls, color){
     return '<span class="dumpling-sparkle ' + cls + '">'
       + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -20444,7 +20408,7 @@ function showHome(focus){
   }, 1500);
 }
 
-function bookOverlay(){
+function bookOverlay(){return "";
   var n = BOOK_NOTATIONS[state.lang] || BOOK_NOTATIONS.en;
   return '<div class="book-page left" aria-hidden="true">'
     + '<span class="book-hanja">'+BOOK_HANJA.left+'</span>'
@@ -20611,7 +20575,7 @@ function showScene(focus){
     : foodKind==="dumpling" ? "assets/cooking-xing-20261226.mp4"
     : foodKind==="kaiFood" ? "assets/cooking-kai-20261226.mp4"
     : foodKind==="laylaFood" ? (sakuRuruBread
-        ? null
+        ? "assets/motion20261229/saku_baking.mp4"
         : "assets/cooking-layla-20261227.mp4")
     : null;
   var foodImg = cookingVideo;
@@ -20729,6 +20693,7 @@ function showScene(focus){
 
 function showResult(idx, focus){
   state.view = "result"; state.choice = idx;
+  app.querySelectorAll(".gaze-friend-fig,.dumpling-motion,.book-page,.wx-front,.blink-lid,.together-heart,.gaze-line").forEach(function(n){ n.remove(); });
   var gazeStack = app.querySelector(".gaze-cut-img");
   if(gazeStack){
     /* Whichever choice was picked, in every scene both
@@ -20747,10 +20712,6 @@ function showResult(idx, focus){
       if(gazeLineK) gazeLineK.remove();
       if(state.scene === 0 && idx === 2){
         castOvK.classList.add("together-kind");
-        var heartK = document.createElement("span");
-        heartK.className = "together-heart";
-        heartK.textContent = "\u2665";
-        castOvK.appendChild(heartK);
       }
     }
   } else {
@@ -20762,9 +20723,6 @@ function showResult(idx, focus){
       castOv.classList.add("together-kind");
       var gazeLine = castOv.querySelector(".gaze-line");
       if(gazeLine) gazeLine.remove();
-      var heart = document.createElement("span");
-      heart.className = "together-heart"; heart.textContent = "\u2665";
-      castOv.appendChild(heart);
     }
   }
   state.choices[state.scene] = idx;
@@ -20885,7 +20843,7 @@ function showEnding(focus){
     + '<span class="stage-tag">'+esc(e.tag)+'</span>'
     + '<h2 data-focus>'+esc(e.title)+'</h2>'
     + '<p class="lead">'+esc(subText(e.lead))+'</p>'
-    + '<div class="ending-img" role="img" aria-label="'+esc(subText(t.endingAlt))+'">'+busFlatSVG("ending")+castOverlayHTML()+'</div>'
+    + '<div class="ending-img" role="img" aria-label="'+esc(subText(t.endingAlt))+'">'+'<video class="completed-cut-video" src="assets/rainbow-v3.mp4" poster="assets/rainbow-v3-poster.webp" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>'+'</div>'
     + trio
     + '<p class="final-line">'+esc(subText(e.final))+'</p>'
     + window.__tigerCounselHTML(state.lang, state.continent)
