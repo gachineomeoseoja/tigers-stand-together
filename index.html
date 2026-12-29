@@ -987,7 +987,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29n</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29o</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -12014,8 +12014,27 @@ var SPRITE_NAME={player:"kai",ruru:"ruru",hina:"hana",yuki:"yuki",
 function spriteSrc(id,expr){
   return "assets/"+SPRITE_NAME[id]+"-"+expr+(SPRITE_NAME[id]==="xing"?"-crop-20261228":"-20261224")+".webp";
 }
+function rainyCutSrc(i,choiceIdx){
+  var pair=comboPair();
+  var helper=pair.helper==="layla"?"laila":pair.helper;
+  var friend=pair.recip==="layla"?"laila":pair.recip;
+  var scene;
+  if(choiceIdx!=null){
+    var stat=L().stages[i].choices[choiceIdx].stat;
+    scene=(i===0?"s1_after_":"s2_after_")+stat;
+  }else scene=i===0?"s1_noticing":"s2_approaching";
+  return "assets/rainy20261229/rainy_road_helper-"+helper
+    +"_friend-"+friend+"_"+scene+".webp";
+}
 function preloadStagePictures(i){
-  rainAtlas(comboPair().helper);
+  if(i===0||i===1){
+    [null,0,1,2].forEach(function(c){
+      var src=rainyCutSrc(i,c);
+      if(stagePicturePreloaded[src])return;
+      stagePicturePreloaded[src]=true;
+      var im=new Image();im.src=src;
+    });
+  }
   ["worried","curious","happy"].forEach(function(expr){
     [selMe,selFriend].forEach(function(id){
       var src=spriteSrc(id,expr);
@@ -12225,10 +12244,16 @@ function setStagePicture(i,choiceIdx){
        stage 2 asks, shares the umbrella, then the rain
        clears -- the rainbow is drawn in from the left, the
        sun peeks out and both faces brighten. */
-    sceneEl.innerHTML='<canvas class="stage-canvas" width="1344" height="756"'
-      +' role="img" aria-label="'+ariaLabel+'"></canvas>';
-    startRain(sceneEl.querySelector("canvas.stage-canvas"),
-      (i===1&&answered)?"clear":"rain",comboPair());
+    /* Pickle's finished rainy-road cut alone: the previous
+       picture is removed first, then one new picture is
+       put in its place. Nothing is drawn over it. */
+    sceneEl.innerHTML="";
+    var rainyImg=document.createElement("img");
+    rainyImg.className="stage-picture";
+    rainyImg.src=rainyCutSrc(i,choiceIdx);
+    rainyImg.alt=ariaLabel;
+    rainyImg.decoding="async";
+    sceneEl.appendChild(rainyImg);
     return;
   }
   if(i===2){
