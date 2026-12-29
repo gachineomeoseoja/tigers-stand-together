@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-30b only Me card rainbow -->
-<meta name="build" content="2026-12-30b">
+<!-- build 2026-12-30c only Me card rainbow -->
+<meta name="build" content="2026-12-30c">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -197,13 +197,17 @@ window.__tigerRateFor = function(l){
 return (l === "en" || l === "ko" || l === "ja") ? 1 : 1.12;
 };
 window.__hubOpeningUnit = unit;
-/* Friend auto-assignment: random every episode, excluding
-   "me" and the previous episode's friend; the same friend
-   stays for the whole episode. */
+/* Friend auto-assignment: every time "me" is picked, the
+   friend is drawn again at random, excluding "me", the
+   friend shown just before this pick, and the previous
+   episode's friend, so the friend always changes on a
+   pick. Nothing reassigns the friend after the episode
+   starts, so the same friend stays for the whole episode. */
 window.__tigerAssignFriend = function(me, current, prev){
   var all = ["kai","ruru","hana","yuki","xing","layla","saku"];
-  if(current && current !== me && all.indexOf(current) >= 0) return current;
-  var pool = all.filter(function(id){ return id !== me && id !== prev; });
+  var pool = all.filter(function(id){
+    return id !== me && id !== current && id !== prev;
+  });
   return pool[Math.floor(Math.random() * pool.length)];
 };
 window.__hubLang = lang;
@@ -996,7 +1000,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-30b</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-30c</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -3505,6 +3509,8 @@ return [offset, STYLE_CLIP_LENGTHS[key]];
 function audioSrcFor(lang, voice, unit){
 /* The welcome streams from its own small file (see the head
    script) so the first word starts with the screen. */
+if(lang === "en" && unit !== "style")
+return "assets/audio/unified-en-" + voice + "-" + unit + "-20261230b.opus";
 if(unit === "welcome")
 return "assets/audio/welcome-" + voice + "-20261229d.mp3";
 if(unit === "style")
@@ -5274,6 +5280,13 @@ if(p && p.catch) p.catch(function(){});
 }catch(e){}
 };
 if(extraBlobCache[cacheKey]){ play(extraBlobCache[cacheKey]); return true; }
+if(lang === "en"){
+var friendSuffix = /^(common-|kai-)/.test(key)
+  ? "-" + String(window.__tigerLastFriend || "Ruru").toLowerCase() : "";
+play("assets/audio/unified-en-" + (gender === "male" || gender === "m" ? "male" : "female")
+  + "-" + key + friendSuffix + "-20261230b.opus");
+return true;
+}
 fetch("assets/audio/extra-" + combo + "-20261229d.mp3",
   {headers: {Range: "bytes=" + offset + "-" + (offset + lengths[at] - 1)}})
 .then(function(r){ if(!r.ok) throw new Error("http " + r.status);
@@ -11142,7 +11155,13 @@ function subText(text){
      picking Layla as "me" makes the script say Layla, and
      picking her as the friend makes the helped friend
      Layla instead of Ruru. */
-  var slots=["player","ruru","hina","yuki","kuro","layla"], finals=[], out=text, i, j;
+  /* Only the "me" (player) and helped-friend (ruru) slots
+     follow the pick. Hana, Yuki, Xing and Layla keep their
+     own names and settings wherever they appear (Hana's
+     placard and poster, Yuki's records, Xing's flyers,
+     Layla watching over), so the words, the picture and
+     the recorded narration name the same children. */
+  var slots=["player","ruru"], finals=[], out=text, i, j;
   /* In some text-only languages the protagonist's name was
      machine-translated into a common word fragment (lowercase
      "kai" inside other words); substituting it would corrupt
@@ -11186,7 +11205,9 @@ function subText(text){
 function subWho(who){
   for(var i=0;i<SLOT_ORDER.length;i++){
     var slot=SLOT_ORDER[i];
-    if(who===S().names[slot]) return (slot==="player"||slot==="ruru")?charName(slotChar(slot)):friendsWord(lang);
+    if(who===S().names[slot])
+      return (slot==="player"||slot==="ruru")
+        ? charName(slotChar(slot)) : charName(slot);
   }
   return who;
 }
@@ -11381,13 +11402,21 @@ var narrationClipIndex={};
 var GAME_TITLE_LENGTHS={"ja-female":10614,"ja-male":10821,"en-female":11796,"en-male":11416,"zh-female":5251,"zh-male":5301,"yue-female":5133,"yue-male":4185,"ko-female":11855,"ko-male":10829,"es-female":4468,"es-male":4241,"vi-female":3870,"vi-male":3641,"th-female":4712,"th-male":4568,"id-female":4804,"id-male":4646,"ar-female":5324,"ar-male":5438,"bn-female":5645,"bn-male":5115,"nl-female":5485,"nl-male":5008,"fr-female":5806,"fr-male":5807,"de-female":5092,"de-male":5579,"he-female":5388,"he-male":6100,"hi-female":4384,"hi-male":4284,"it-female":5985,"it-male":5212,"ms-female":6866,"ms-male":6204,"mr-female":5638,"mr-male":5300,"pl-female":6278,"pl-male":6577,"pt-female":4708,"pt-male":4251,"tl-female":7119,"tl-male":7224,"ta-female":4962,"ta-male":5098,"te-female":4471,"te-male":5400,"tr-female":5575,"tr-male":5697};
 function narrationClip(kind){
   var combo=lang+"-"+narrationGender;
-  /* Rainy-road scenes (stages 1-2): the screen names the
-     chosen friend, so English narration is recorded per
-     friend and reads that exact name. */
-  if(lang==="en"&&/^(stage1|choice1-[13]|choice2-[123])$/.test(kind)){
-    var friendName=(typeof SLOT_FILE!=="undefined"&&SLOT_FILE[selFriend])||"ruru";
-    return {key:combo+"/"+kind+"-"+friendName,whole:true,
-      file:"assets/audio/rainy-en-"+narrationGender+"-"+friendName+"-"+kind+"-20261230.opus",
+  /* Every stage whose screen text names the chosen friend:
+     English narration is recorded per friend and reads that
+     exact name, so picture, name and narration change
+     together. The policy stage (stage 8) is the exception:
+     the Zainichi Korean neighbour who speaks there is
+     Hana, never Kai (Brazilian-Japanese) and never the
+     random friend, so its clips are Hana's. */
+  if(lang==="en"){
+    var variantKinds={"stage1":1,"choice1-1":1,"choice1-3":1,"choice2-1":1,"choice2-2":1,"choice2-3":1,"stage3":1,"choice3-1":1,"choice3-2":1,"choice3-3":1,"choice4-1":1,"choice4-2":1,"choice4-3":1,"choice5-3":1,"choice6-2":1,"choice7-1":1,"choice7-3":1,"extra-center-1":1,"extra-center-2":1,"extra-center-3":1,"stage4":1,"stage6":1};
+    var friendPart="";
+    if(kind==="stage8"||kind==="choice8-1") friendPart="hana-";
+    else if(variantKinds[kind])
+      friendPart=((typeof SLOT_FILE!=="undefined"&&SLOT_FILE[selFriend])||"ruru")+"-";
+    return {key:combo+"/"+kind+"-"+friendPart,whole:true,
+      file:"assets/audio/ep1-en-"+narrationGender+"-"+friendPart+kind+"-20261230b.opus",
       size:0,offset:0,length:0};
   }
   var file="assets/audio/episodes-"+combo+((lang||state.lang)==="en"?"-20261230a.opus":((lang||state.lang)==="ko"||(lang||state.lang)==="ja")?"-20261229e.opus":"-20261228.opus");
@@ -12070,7 +12099,7 @@ function preloadStagePictures(i){
     });
   }
   ["worried","curious","happy"].forEach(function(expr){
-    [selMe,selFriend].forEach(function(id){
+    [selMe,selFriend,"hina","yuki","kuro","layla"].forEach(function(id){
       var src=spriteSrc(id,expr);
       if(stagePicturePreloaded[src]) return;
       stagePicturePreloaded[src]=true;
@@ -12269,8 +12298,39 @@ function setStagePicture(i,choiceIdx){
       +'" y="104" width="336" height="336"'
       +' preserveAspectRatio="xMidYMid meet"/>'+lids;
   }
+  /* Who is pictured, stage by stage, so the picture names
+     the same children as the words: stages 1-3 and the
+     unanswered later stages show "me" and the random
+     friend; a choice that names a fixed friend (Hana's
+     placard/poster, Yuki's records/signatures, Layla
+     watching over, Xing/Yuki speaking on policy) pictures
+     that friend. The policy stage (i===6, stage 8) always
+     pictures Hana, the Zainichi Korean neighbour, with a
+     companion who is never Kai (Brazilian-Japanese): the
+     random friend first, then "me", then Yuki. */
+  function companionNotKai(partner,preferFriend){
+    var order=preferFriend
+      ? [selFriend,selMe,"yuki","kuro","ruru","layla","saku"]
+      : [selMe,selFriend,"yuki","kuro","ruru","layla","saku"];
+    for(var k=0;k<order.length;k++)
+      if(order[k]!==partner&&order[k]!=="player") return order[k];
+    return "yuki";
+  }
+  var picLeft=selMe, picRight=selFriend;
+  if(i===6){
+    picRight=answered?["hina","kuro","yuki"][choiceIdx]:"hina";
+    picLeft=companionNotKai(picRight,!answered);
+  }else if(answered&&i>=3){
+    var partner=(i===3?["hina","yuki","layla"]
+      :i===4?["yuki",selFriend,"hina"]
+      :[selFriend,"yuki",selFriend])[choiceIdx];
+    picRight=partner;
+    picLeft=(i===3&&choiceIdx===2)
+      ? (selFriend!==partner?selFriend:selMe)
+      : (selMe!==partner?selMe:selFriend);
+  }
   var ariaLabel=subText(s.title)+(answered?" · "+subText(s.choices[choiceIdx].label):"")
-    +' · '+charName(selMe)+' · '+charName(selFriend);
+    +' · '+charName(picLeft)+' · '+charName(picRight);
   if(i===0||i===1){
     /* Rain stages: stage 1 notices the friend in the rain;
        stage 2 asks, shares the umbrella, then the rain
@@ -12313,14 +12373,13 @@ function setStagePicture(i,choiceIdx){
     return;
   }
   var svg='<svg viewBox="0 0 800 520" role="img" aria-label="'
-    +subText(s.title)+(answered?" · "+subText(s.choices[choiceIdx].label):"")
-    +' · '+charName(selMe)+' · '+charName(selFriend)+'">'
+    +ariaLabel+'">'
     +'<rect width="800" height="520" fill="#fff7e8"/>'
     +'<circle cx="400" cy="268" r="232" fill="'+accent+'"/>'
     +'<rect y="440" width="800" height="80" fill="#f3e2c2"/>'
     +rainbow+hearts
-    +fig(selMe,answered?"curious":"worried",272)
-    +fig(selFriend,"curious",528)
+    +fig(picLeft,answered?"curious":"worried",272)
+    +fig(picRight,"curious",528)
     +'</svg>';
   sceneEl.innerHTML=svg;
   if(answered&&window.__exprBrighten)
@@ -14025,12 +14084,17 @@ function renderStart(){
          Back can always re-choose any of the seven. */
       if(btn.dataset.role==="me"){
         selMe=btn.dataset.id;
-        assignedFriend=window.__tigerAssignFriend(SLOT_TO_NAME[selMe],assignedFriend,prevEpisodeFriend);
+        if(!assignedFriend)
+          prevEpisodeFriend=window.__tigerLastFriend||prevEpisodeFriend;
+        assignedFriend=window.__tigerAssignFriend(
+          SLOT_TO_NAME[selMe],SLOT_TO_NAME[selFriend],prevEpisodeFriend);
         selFriend=NAME_TO_SLOT[assignedFriend];
         window.__tigerLastFriend=assignedFriend;
       }else{
         if(btn.dataset.id===selMe) selMe=selFriend;
         selFriend=btn.dataset.id;
+        assignedFriend=SLOT_TO_NAME[selFriend];
+        window.__tigerLastFriend=assignedFriend;
       }
       playPick();
 
@@ -14205,8 +14269,13 @@ function showExplanation(idx,animate){
   if(animate) burstHearts();
   renderPaws();renderStats(animate?c.stat:null);
   var fb=document.getElementById("feedback");
+  /* Policy stage, education choice: the speaker is Hana,
+     the Zainichi Korean neighbour, in every language --
+     never Kai and never the random friend. */
+  var whoName=(STAGE_NUMBERS[state.stage]===8&&idx===0)
+    ? charName("hina") : subWho(c.who);
   fb.innerHTML='<span class="card-name">'+T().helpCard+' · '+subText(c.card)+'</span>'
-    +'<p class="speech"><b>'+subWho(c.who)+'</b> '+subText(c.line)+'</p>'
+    +'<p class="speech"><b>'+whoName+'</b> '+subText(c.line)+'</p>'
     +'<p>'+subText(c.feedback)+'</p>';
   /* Stage 8, multilingual consultation choice: support
      organizations are not enumerated here any more. They
@@ -15409,10 +15478,19 @@ function castPickerHTML(role){
 }
 function pickSummaryHTML(){
   var row = castRow();
-  return '<button type="button" class="pick-again-banner" data-again="me"><b>'
-    + esc(castClean(row[3])) + ' · ' + esc(finalName(state.me))
-    + '</b></button> <button type="button" class="pick-again-banner" data-again="friend"><b>'
-    + esc(castClean(row[4])) + ' · ' + esc(finalName(state.friend)) + '</b></button>';
+  /* First introduction of the two pictured children: the
+     character description sits under each name, so Ruru
+     and Xing are introduced with their disability and
+     wheelchair use in the chosen language. */
+  function line(role, label, id){
+    var d = L().chars && L().chars[id] && L().chars[id].desc;
+    return '<button type="button" class="pick-again-banner pick-again-line" data-again="'
+      + role + '"><b>' + esc(castClean(label)) + ' · '
+      + esc(finalName(id)) + '</b>'
+      + (d ? ' — ' + esc(d) : '') + '</button>';
+  }
+  return line("me", row[3], state.me) + ' '
+    + line("friend", row[4], state.friend);
 }
 /* One pick screen, two steps in the same spot: me first,
    then friend. Back returns to me and asks, in narration,
@@ -16261,6 +16339,10 @@ function fetchClip(idx, lang, voice, priority){
     clipCache[key] = Promise.resolve("assets/audio/ep2-home-en-" + (voice === "m" || voice === "male" ? "male" : "female") + "-20261230a.mp3");
     return clipCache[key];
   }
+  if(lang === "en"){
+    clipCache[key] = Promise.resolve("assets/audio/ep2-en-" + (voice === "m" || voice === "male" ? "male" : "female") + "-" + idx + "-20261230b.opus");
+    return clipCache[key];
+  }
   var early = window.__tigerEarlyClip;
   if(idx === 0 && early && early.key === key && early.url){
     clipCache[key] = Promise.resolve(early.url);
@@ -17056,12 +17138,17 @@ function showHome(focus){
          Back can always re-choose any of the seven. */
       if(role === "me"){
         state.me = id;
-        state.assignedFriend = window.__tigerAssignFriend(id, state.assignedFriend, state.prevFriend);
+        if(!state.assignedFriend)
+          state.prevFriend = window.__tigerLastFriend || state.prevFriend;
+        state.assignedFriend = window.__tigerAssignFriend(
+          id, state.friend, state.prevFriend);
         state.friend = state.assignedFriend;
         window.__tigerLastFriend = state.friend;
       }else{
         if(id === state.me) state.me = state.friend;
         state.friend = id;
+        state.assignedFriend = id;
+        window.__tigerLastFriend = id;
       }
       if(window.__tigerStopSpeak) window.__tigerStopSpeak();
       updatePickUI();
@@ -18435,10 +18522,19 @@ function castPickerHTML(role){
 }
 function pickSummaryHTML(){
   var row = castRow();
-  return '<button type="button" class="pick-again-banner" data-again="me"><b>'
-    + esc(castClean(row[3])) + ' · ' + esc(finalName(state.me))
-    + '</b></button> <button type="button" class="pick-again-banner" data-again="friend"><b>'
-    + esc(castClean(row[4])) + ' · ' + esc(finalName(state.friend)) + '</b></button>';
+  /* First introduction of the two pictured children: the
+     character description sits under each name, so Ruru
+     and Xing are introduced with their disability and
+     wheelchair use in the chosen language. */
+  function line(role, label, id){
+    var d = L().chars && L().chars[id] && L().chars[id].desc;
+    return '<button type="button" class="pick-again-banner pick-again-line" data-again="'
+      + role + '"><b>' + esc(castClean(label)) + ' · '
+      + esc(finalName(id)) + '</b>'
+      + (d ? ' — ' + esc(d) : '') + '</button>';
+  }
+  return line("me", row[3], state.me) + ' '
+    + line("friend", row[4], state.friend);
 }
 /* One pick screen, two steps in the same spot: me first,
    then friend. Back returns to me and asks, in narration,
@@ -19362,6 +19458,10 @@ function fetchClip(idx, lang, voice, priority){
   lang = lang || state.lang; voice = voice || state.voice;
   var key = clipKey(idx, lang, voice);
   if(clipCache[key]){ return clipCache[key]; }
+  if(lang === "en"){
+    clipCache[key] = Promise.resolve("assets/audio/ep3-en-" + (voice === "m" || voice === "male" ? "male" : "female") + "-" + idx + "-20261230b.opus");
+    return clipCache[key];
+  }
   var early = window.__tigerEarlyClip;
   if(idx === 0 && early && early.key === key && early.url){
     clipCache[key] = Promise.resolve(early.url);
@@ -20381,12 +20481,17 @@ function showHome(focus){
          Back can always re-choose any of the seven. */
       if(role === "me"){
         state.me = id;
-        state.assignedFriend = window.__tigerAssignFriend(id, state.assignedFriend, state.prevFriend);
+        if(!state.assignedFriend)
+          state.prevFriend = window.__tigerLastFriend || state.prevFriend;
+        state.assignedFriend = window.__tigerAssignFriend(
+          id, state.friend, state.prevFriend);
         state.friend = state.assignedFriend;
         window.__tigerLastFriend = state.friend;
       }else{
         if(id === state.me) state.me = state.friend;
         state.friend = id;
+        state.assignedFriend = id;
+        window.__tigerLastFriend = id;
       }
       if(window.__tigerStopSpeak) window.__tigerStopSpeak();
       updatePickUI();
