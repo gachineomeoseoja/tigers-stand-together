@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-29l NGO choice Next scene opens continent search -->
-<meta name="build" content="2026-12-29l">
+<!-- build 2026-12-29m NGO choice Next scene opens continent search -->
+<meta name="build" content="2026-12-29m">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -987,7 +987,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29l</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-29m</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -5231,7 +5231,7 @@ if(el !== keep) audioManager.stopElement(el);
    back to a device voice. */
 var EXTRA_CLIP_KEYS = ["pick-different","pick-again","pick-friend","retry-ep1","retry-ep2","retry-ep3","common-gaze-scene","common-gaze-1","common-gaze-2","common-gaze-3","common-transfer-scene","common-transfer-1","common-transfer-2","common-transfer-3","kai-scene","kai-1","kai-2","kai-3"];
 var EXTRA_CLIP_LENGTHS = {"en-female":[19503,21615,13743,18927,20463,20079,322287,146799,103599,114543,297135,124719,108783,103023,435567,285807,298287,303279],"en-male":[20079,21807,14319,16623,17775,17199,290607,140847,104367,116655,306543,113775,104367,108591,420975,271599,299823,286383],"ko-female":[18927,19887,19503,15471,16815,15087,262383,120303,106863,109743,231855,118575,89583,98799,401967,270639,273711,271791],"ko-male":[17775,20079,17199,15471,16047,19119,248559,117999,95535,104751,234159,112431,78639,93999,382959,243759,271023,274671],"ja-female":[16623,19311,17391,16623,16623,16623,279279,137775,105327,116079,255855,113007,81135,107823,409839,246639,281199,255279],"ja-male":[19503,20271,18159,16431,18159,19311,292335,159279,108207,118383,260271,118767,93039,113391,429615,260463,286383,261231]};
-var extraPlayer = null, extraBlobCache = {};
+var extraPlayer = null, extraBlobCache = {}, extraSeq = 0;
 window.__tigerPlayExtra = function(key, lang, gender){
 try{
 if(lang !== "en" && lang !== "ko" && lang !== "ja") return false;
@@ -5253,6 +5253,7 @@ el.dataset.tigerRate = "1";
 el.defaultPlaybackRate = 1; el.playbackRate = 1;
 try{ el.pause(); }catch(e){}
 var cacheKey = combo + "#" + key;
+var seq = ++extraSeq;
 var play = function(url){
 try{
 el.src = url; el.currentTime = 0; el.volume = 1;
@@ -5267,6 +5268,7 @@ fetch("assets/audio/extra-" + combo + "-20261229d.mp3",
 .then(function(r){ if(!r.ok) throw new Error("http " + r.status);
   return r.arrayBuffer(); })
 .then(function(buf){
+if(seq !== extraSeq) return;
 if(buf.byteLength > lengths[at]) buf = buf.slice(offset, offset + lengths[at]);
 var url = URL.createObjectURL(new Blob([buf], {type: "audio/mpeg"}));
 extraBlobCache[cacheKey] = url;
@@ -5276,6 +5278,7 @@ return true;
 }catch(e){ return false; }
 };
 window.__tigerStopExtra = function(){
+extraSeq += 1;
 try{ if(extraPlayer) extraPlayer.pause(); }catch(e){}
 };
 var EXTRA_TEXT_KEYS = {"en":{"Shall we choose a different tiger?":"pick-different","Shall we choose the tigers again?":"pick-again","Now choose your friend.":"pick-friend","Shall we try another choice?":"retry-ep3"},"ko":{"다른 호랑이를 골라 볼까요?":"pick-different","호랑이들을 다시 골라 볼까요?":"pick-again","이제 친구를 골라 주세요.":"pick-friend","다른 선택도 해볼까요?":"retry-ep3"},"ja":{"べつのトラをえらんでみようか？":"pick-different","トラをもう一度えらんでみようか？":"pick-again","つぎは友だちをえらんでね。":"pick-friend","ほかの選択もしてみる？":"retry-ep1","別の選択もしてみますか？":"retry-ep3"}};
@@ -14118,6 +14121,7 @@ var choosePending=false;
 function choose(idx){
   if(explainedStage===state.stage||choosePending) return;
   choosePending=true;
+  if(window.__tigerStopSpeak)window.__tigerStopSpeak();
   currentRecorded=["choice"+STAGE_NUMBERS[state.stage]+"-"+(idx+1)];
   state.answers[state.stage]=idx;
   clearStarOverlays();
@@ -17380,7 +17384,11 @@ function showScene(focus){
     bindOnce(btn, function(){
       var idx = parseInt(btn.getAttribute("data-i"),10);
       var area = document.getElementById("choiceArea");
-      cardStarThen(area, btn, function(){ showResult(idx, true); });
+      cardStarThen(area, btn, function(){
+        state.suppressNarrationOnce = false;
+        if(window.__tigerStopSpeak) window.__tigerStopSpeak();
+        showResult(idx, true);
+      });
     });
   });
   if(focus !== false){ focusTitle(); }
@@ -20671,7 +20679,11 @@ function showScene(focus){
     bindOnce(btn, function(){
       var idx = parseInt(btn.getAttribute("data-i"),10);
       var area = document.getElementById("choiceArea");
-      cardStarThen(area, btn, function(){ showResult(idx, true); });
+      cardStarThen(area, btn, function(){
+        state.suppressNarrationOnce = false;
+        if(window.__tigerStopSpeak) window.__tigerStopSpeak();
+        showResult(idx, true);
+      });
     });
   });
   if(focus !== false){ focusTitle(); }
