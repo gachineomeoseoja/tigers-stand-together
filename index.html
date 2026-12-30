@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-30d only Me card rainbow -->
-<meta name="build" content="2026-12-30d">
+<!-- build 2026-12-30e only Me card rainbow -->
+<meta name="build" content="2026-12-30e">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -1004,7 +1004,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-30d</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-30e</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -12353,27 +12353,23 @@ function setStagePicture(i,choiceIdx){
     return;
   }
   if(i===2){
-    /* Bench stage: the chosen friend is patted/comforted by
-       "me" -- the pair's own clip, arm short and natural,
-       wheelchairs in front and never covered. Before a
-       choice the first frame waits; after, it plays. */
-    /* No poster and hidden until seeked to this pair's own
-       segment: the shared poster / first frame showed a
-       different friend for a moment. */
+    /* Pickle's finished Stage 3 Listening cuts (wc v2,
+       2026-12-30): whole picture file only, nothing drawn
+       over it. Before a choice the all-seven bench cut;
+       after, the chosen tiger's own choice cut. */
+    var s3Names=["wait","notfault","listen"];
+    var s3Hero=SLOT_FILE[selMe]||"kai";
+    if(s3Hero==="layla")s3Hero="laila";
+    var s3Name=answered
+      ? "s3_choice"+(choiceIdx+1)+"_"+s3Names[choiceIdx]+"_"+s3Hero
+      : "s3_before_all7";
     sceneEl.innerHTML="";
-    var patVideo=document.createElement("video");
-    patVideo.className="stage-video";
-    patVideo.src="assets/patting-42-20261226.mp4";
-    patVideo.muted=true;patVideo.playsInline=true;
-    patVideo.setAttribute("webkit-playsinline","");
-    patVideo.disablePictureInPicture=true;
-    patVideo.preload="auto";
-    patVideo.setAttribute("role","img");
-    patVideo.setAttribute("aria-label",ariaLabel);
-    patVideo.style.opacity="0";
-    patVideo.style.background="#fff7e8";
-    sceneEl.appendChild(patVideo);
-    startPatting(patVideo,answered,comboPair());
+    var s3Img=document.createElement("img");
+    s3Img.className="stage-picture";
+    s3Img.src="assets/pickle20261230/"+s3Name+".webp";
+    s3Img.alt=ariaLabel;
+    s3Img.decoding="async";
+    sceneEl.appendChild(s3Img);
     return;
   }
   if(i>=3){
@@ -13495,13 +13491,29 @@ function extraSceneSVG(){
   if(extraStory.id==="ngo"){
     /* Pickle's finished NGO cuts (2026-12-30), whole file
        only: listen first, search together (v2), adult walk. */
-    var ngoNames=["ngo_listen_first_borderless",
-      "ngo_search_together_borderless_v2",
-      "ngo_adult_walk_borderless"];
+    var ngoNames=["ngo_listen_first_borderless_v2",
+      "ngo_search_together_borderless_v3",
+      "ngo_adult_walk_borderless_v2"];
     var ngoChoice=bbAnswered?extraStory.answers[extraStory.step]:0;
     return '<img class="stage-picture" src="assets/pickle20261230/'
       +ngoNames[ngoChoice]+'.webp" alt="'
       +extraStoryText("ngo").aria+'" decoding="async">';
+  }
+  if(extraStory.id==="name"){
+    /* Pickle's finished Stage 4 desk cuts (wc v2,
+       2026-12-30) for the name story: whole picture file
+       only. Before a choice the all-seven desk cut; after,
+       the chosen tiger's namecard/practice/rest cut. */
+    var s4Names=["namecard","practice","rest"];
+    var s4Hero=SLOT_FILE[selMe]||"kai";
+    if(s4Hero==="layla")s4Hero="laila";
+    var s4Choice=bbAnswered?extraStory.answers[extraStory.step]:null;
+    var s4Name=s4Choice!=null
+      ? "s4_choice"+(s4Choice+1)+"_"+s4Names[s4Choice]+"_"+s4Hero
+      : "s4_before_all7";
+    return '<img class="stage-picture" src="assets/pickle20261230/'
+      +s4Name+'.webp" alt="'
+      +extraStoryText("name").aria+'" decoding="async">';
   }
   if(extraStory.id==="post"||extraStory.id==="name"){
     var gtext=extraStoryText(extraStory.id);
