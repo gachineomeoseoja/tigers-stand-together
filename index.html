@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-31b only Me card rainbow -->
-<meta name="build" content="2026-12-31b">
+<!-- build 2026-12-31c only Me card rainbow -->
+<meta name="build" content="2026-12-31c">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -1004,7 +1004,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-31b</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-31c</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -12390,7 +12390,7 @@ function setStagePicture(i,choiceIdx){
     sceneEl.innerHTML="";
     var s3Img=document.createElement("img");
     s3Img.className="stage-picture";
-    s3Img.src="assets/pickle20261230/"+s3Name+".webp";
+    s3Img.src="assets/pickle20261230/"+s3Name+".webp?v=20261231c";
     s3Img.alt=ariaLabel;
     s3Img.decoding="async";
     sceneEl.appendChild(s3Img);
@@ -12415,7 +12415,7 @@ function setStagePicture(i,choiceIdx){
     sceneEl.innerHTML="";
     var stageImg=document.createElement("img");
     stageImg.className="stage-picture";
-    stageImg.src="assets/pickle20261230/"+picName+".webp";
+    stageImg.src="assets/pickle20261230/"+picName+".webp?v=20261231c";
     stageImg.alt=ariaLabel;
     stageImg.decoding="async";
     sceneEl.appendChild(stageImg);
@@ -13520,7 +13520,7 @@ function extraSceneSVG(){
       "ngo_adult_walk_borderless_v2"];
     var ngoChoice=bbAnswered?extraStory.answers[extraStory.step]:0;
     return '<img class="stage-picture" src="assets/pickle20261230/'
-      +ngoNames[ngoChoice]+'.webp" alt="'
+      +ngoNames[ngoChoice]+'.webp?v=20261231c" alt="'
       +extraStoryText("ngo").aria+'" decoding="async">';
   }
   if(extraStory.id==="name"){
@@ -13536,7 +13536,7 @@ function extraSceneSVG(){
       ? "s4_choice"+(s4Choice+1)+"_"+s4Names[s4Choice]+"_"+s4Hero
       : "s4_before_all7";
     return '<img class="stage-picture" src="assets/pickle20261230/'
-      +s4Name+'.webp" alt="'
+      +s4Name+'.webp?v=20261231c" alt="'
       +extraStoryText("name").aria+'" decoding="async">';
   }
   if(extraStory.id==="post"||extraStory.id==="name"){
@@ -14175,10 +14175,7 @@ function renderStart(){
       }
       playPick();
 
-      if(!welcomeFinished){
-        playRecordedSequence(["game-title","title"].concat(["pick-"+btn.dataset.id]),{delay:260,welcome:true});
-      }
-      else playRecorded("pick-"+btn.dataset.id,{delay:260});
+      playRecorded("pick-"+btn.dataset.id,{delay:260});
       updatePickUI();
       if(btn.dataset.role==="me"){
         var stageEl=document.getElementById("pickStage");
@@ -14239,7 +14236,7 @@ function renderStart(){
     }
     langChosen=true;updateLangHighlight();
     playStart();
-    goStage(0,true,welcomeFinished?null:"title");
+    goStage(0,true,null);
   });
   preloadStagePictures(0);
 }
@@ -14254,7 +14251,7 @@ function goStage(i,scroll,prefixNarration){
   var s=L().stages[i];
   setStagePicture(i,restoreExplanation?state.answers[i]:null);
   hideBubble();
-  stageLabel.textContent=T().stageFmt.replace("{n}",i+1).replace("{total}",L().stages.length);
+  stageLabel.textContent=T().stageFmt.replace("{n}",STAGE_NUMBERS[i]).replace("{total}",STAGE_NUMBERS[STAGE_NUMBERS.length-1]);
   renderPaws();renderStats();
   var choices=s.choices.map(function(c,idx){
     return '<button class="choice" type="button" data-idx="'+idx+'">'
