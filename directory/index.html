@@ -58,6 +58,18 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .meta a,.foot a{color:#0b5a75}
 .foot{margin-top:28px;font-size:15px}
 [hidden]{display:none!important}
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.cont button{position:relative;min-height:132px;border:3px solid #fff;border-radius:22px;background:linear-gradient(#dff3ff 55%,#8ed99a 56%);overflow:hidden;padding:0;cursor:pointer}
+.cont button[aria-pressed=true]{border-color:var(--brown)}
+.cont .isl{position:absolute;left:8%;right:8%;bottom:26px;height:44px;background:#8ed99a;border-radius:50%;box-shadow:0 8px 0 #c98d54}
+.cont img{position:absolute;bottom:30px;width:58px;height:58px;object-fit:contain}
+.cont img.l{left:6%}.cont img.r{right:6%}
+.cont .lb{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;background:#fffdf8;border:2px solid var(--line);border-radius:999px;padding:2px 14px;font-weight:800;white-space:nowrap}
+.mode{display:flex;gap:8px;margin:8px 0}.mode button{flex:1;min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:800}
+.mode button[aria-pressed=true]{border:3px solid var(--brown)}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-3px)}}
+.cont img{animation:wave 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.cont img.r{animation-delay:1.1s}
 @media (min-width:560px){.grid.c{grid-template-columns:1fr 1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -69,7 +81,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <svg viewBox="0 0 358 232" preserveAspectRatio="xMidYMid slice"><g class="rb" fill="none" stroke-width="7"><path d="M92 104a87 87 0 0 1 174 0" stroke="#ff8b9b"/><path d="M99 104a80 80 0 0 1 160 0" stroke="#ffb06b"/><path d="M106 104a73 73 0 0 1 146 0" stroke="#ffe07a"/><path d="M113 104a66 66 0 0 1 132 0" stroke="#8fdca2"/><path d="M120 104a59 59 0 0 1 118 0" stroke="#8ccdf5"/><path d="M127 104a52 52 0 0 1 104 0" stroke="#b9a4f0"/></g><g class="cl" fill="#fff"><path d="M18 46q-6-14 10-15 5-15 20-9 12-10 22 4 14 0 12 14 2 8-10 8H26q-8 0-8-2z"/></g><g class="cl b" fill="#fff"><path d="M276 36q-6-13 9-14 5-13 18-8 11-9 20 4 13 0 11 12 1 8-9 8h-41q-8 0-8-2z"/></g><ellipse cx="179" cy="176" rx="186" ry="74" fill="#c98d54"/><ellipse cx="179" cy="166" rx="186" ry="74" fill="#8ed99a"/><g fill="#6cc581"><circle cx="18" cy="124" r="17"/><circle cx="36" cy="114" r="13"/><circle cx="340" cy="124" r="17"/><circle cx="322" cy="114" r="13"/></g></svg>
 </div>
 <h1 id="title"></h1><p class="sub" id="sub"></p>
-<section id="p1"><h2 id="s1"></h2><input id="cs" type="search" autocomplete="off"><div id="bigW"><h3 id="bigT"></h3><div class="grid" id="big"></div><h3 id="allT"></h3></div><div class="grid c" id="all"></div></section>
+<section id="p1"><h2 id="s1"></h2><div class="mode"><button type="button" id="mC" aria-pressed="true"></button><button type="button" id="mL" aria-pressed="false"></button></div><div class="cont" id="cont"></div><input id="cs" type="search" autocomplete="off"><div id="bigW"><h3 id="bigT"></h3><div class="grid" id="big"></div><h3 id="allT"></h3></div><div class="grid c" id="all"></div></section>
 <section id="p2" hidden><button class="wide" id="back" type="button"></button><h2 id="s2"></h2><div class="grid" id="cats"></div>
 <div id="tools" hidden><button class="wide key" id="me" type="button"></button><p id="meNote"></p><select class="pick" id="region"></select><div class="chips" id="types"></div></div>
 <input id="q" type="search" autocomplete="off" hidden><p id="msg" role="status" aria-live="polite"></p><div id="out"></div><button class="wide" id="more" type="button" hidden></button></section>
@@ -104,6 +116,18 @@ HRSA:["HRSA Data Warehouse","https://data.hrsa.gov/data/download","U.S. public d
 NPA:["警察庁 全国警察施設名称位置等","https://www.npa.go.jp/about/overview/index.html","CC BY / PDL1.0","2027-01-03","2024-04-01"],
 FIN:["FINESS (data.gouv.fr)","https://www.data.gouv.fr/datasets/finess-extraction-du-fichier-des-etablissements","Licence Ouverte","2027-01-03","2026-05-04"],
 EMB:["대한민국 외교부 · 각국 외교부","https://www.mofa.go.kr/"],UN:0,NGO:0,OFF:0};
+
+const CONT={asia:"AF AM AZ BD BH BN BT CN CY FJ FM GE IN IQ IR JP KG KI KR KW KZ LA LB MH MM MV NP NR OM PG PK PW SB SG SY TL TM TO TV TW UZ VU WS YE AU NZ ID TH VN PH MY KH LK".split(" "),
+europe:"FR GB DE ES PT IT NL BE CH AT SE NO DK FI IE PL CZ SK HU RO BG HR RS UA RU TR GR".split(" "),
+africa:"AO BF BI BJ BW CD CF CI CM DZ ET GA GH GM GN GQ KE KM LR LS LY MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW EG MA".split(" "),
+americas:"AG BB BS BZ CA CU DM GD HN HT JM NI SV TT US MX BR AR CL CO PE VE EC GT PA DO CR UY PY BO".split(" ")};
+const LANGC={asia:["ko","ja","zh","yue","vi","th","id","hi","tl","ar"],europe:["fr","de","ru"],americas:["en","es","pt"],africa:[]};
+const CN={ko:["아시아·오세아니아","유럽","아프리카","아메리카","나라 찾기","언어 찾기"],en:["Asia & Oceania","Europe","Africa","Americas","Find a country","Find a language"],ja:["アジア・オセアニア","ヨーロッパ","アフリカ","アメリカ","国を探す","言語を探す"],zh:["亚洲和大洋洲","欧洲","非洲","美洲","找国家","找语言"],yue:["亞洲同大洋洲","歐洲","非洲","美洲","搵國家","搵語言"],es:["Asia y Oceanía","Europa","África","América","Buscar país","Buscar idioma"],fr:["Asie et Océanie","Europe","Afrique","Amériques","Chercher un pays","Chercher une langue"],pt:["Ásia e Oceania","Europa","África","Américas","Buscar país","Buscar idioma"],de:["Asien & Ozeanien","Europa","Afrika","Amerika","Land suchen","Sprache suchen"],ru:["Азия и Океания","Европа","Африка","Америка","Найти страну","Найти язык"],ar:["آسيا وأوقيانوسيا","أوروبا","أفريقيا","الأمريكتان","ابحث عن بلد","ابحث عن لغة"],vi:["Châu Á & Châu Đại Dương","Châu Âu","Châu Phi","Châu Mỹ","Tìm quốc gia","Tìm ngôn ngữ"],th:["เอเชียและโอเชียเนีย","ยุโรป","แอฟริกา","อเมริกา","ค้นหาประเทศ","ค้นหาภาษา"],id:["Asia & Oseania","Eropa","Afrika","Amerika","Cari negara","Cari bahasa"],hi:["एशिया और ओशिनिया","यूरोप","अफ्रीका","अमेरिका","देश खोजें","भाषा खोजें"],tl:["Asya at Oceania","Europa","Aprika","Amerika","Maghanap ng bansa","Maghanap ng wika"]};
+const TIG={asia:["hana-happy-20261224","yuki-happy-20261224"],europe:["kai-happy-20261224","layla-flat-noflower-20261224"],africa:["saku-happy-20261224","xing-happy-20261224"],americas:["ruru-happy-20261224","kai-happy-20261224"]};
+let mode="c",cont="";
+function paintCont(){const n=CN[lang]||CN.en;$("mC").textContent=n[4];$("mL").textContent=n[5];
+ $("mC").setAttribute("aria-pressed",mode=="c");$("mL").setAttribute("aria-pressed",mode=="l");
+ $("cont").innerHTML=["asia","europe","africa","americas"].map((k,i)=>`<button type="button" data-cont="${k}" aria-pressed="${cont==k}"><span class="isl"></span><img class="l" src="${A}${TIG[k][0]}.webp" alt=""><img class="r" src="${A}${TIG[k][1]}.webp" alt=""><span class="lb">${n[i]}</span></button>`).join("")}
 let L={},lang="en",IDX,cc="",cat="",rows=[],cards=[],shown=0,type=0,pos=null,approx=false;
 const cache={},esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const get=p=>cache[p]||(cache[p]=fetch(p).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[p];throw e}));
@@ -122,13 +146,16 @@ async function setLang(l,save){
  $("lang").value=l;document.title=L.title+" · Tigers Stand Together";
  for(const k of["title","sub","s1","s2","back","me","meNote","more","hub","exit","cred"])$(k).textContent=L[k];
  $("bigT").textContent=L.big;$("allT").textContent=L.all;$("cs").placeholder=L.cs;$("cs").setAttribute("aria-label",L.cs);$("q").placeholder=L.name;$("q").setAttribute("aria-label",L.name);
- if(IDX){countries();if(cc){head();if(cat)paint()}}
+ paintCont();if(IDX){countries();if(cc){head();if(cat)paint()}}
 }
 function countries(){
  const q=norm($("cs").value.trim()),b=c=>`<button type="button" data-c="${c}">${flag(c)} ${esc(cname(c))}${IDX.regions[c]?`<span class="n">${nf(IDX.countries[c][2])} ${esc(L.found)}</span>`:""}</button>`;
  const all=Object.keys(IDX.countries).sort((a,b)=>cname(a).localeCompare(cname(b),IL[lang]||lang));
  $("bigW").hidden=!!q;$("big").innerHTML=["US","JP","FR","KR"].map(b).join("");
- const hit=q?all.filter(c=>norm([cname(c),DE.of(c),DK.of(c),c].join(" ")).includes(q)):all;
+ if(mode=="l"){const ls=(cont?LANGC[cont]:Object.keys(LN)).filter(k=>!q||norm(LN[k]+" "+k).includes(q));
+  $("bigW").hidden=true;$("all").innerHTML=ls.map(k=>`<button type="button" data-lang="${k}" lang="${k}">${LN[k]}</button>`).join("")||`<p>${esc(L.none)}</p>`;return}
+ const pool=cont?all.filter(c=>CONT[cont].includes(c)):all;
+ const hit=q?pool.filter(c=>norm([cname(c),DE.of(c),DK.of(c),c].join(" ")).includes(q)):pool;
  $("all").innerHTML=hit.map(b).join("")||`<p>${esc(L.none)}</p>`;
 }
 const CATS=["danger","call","near","online"];
@@ -177,7 +204,11 @@ function near(){const my=cc,fail=m=>{if(my!=cc)return;$("msg").textContent=m;$("
 $("lang").innerHTML=Object.keys(LN).map(k=>`<option value="${k}" lang="${k}">${LN[k]}</option>`).join("");
 $("lang").onchange=e=>setLang(e.target.value,1);
 $("cs").oninput=()=>IDX&&countries();
-$("p1").onclick=e=>{const b=e.target.closest("[data-c]");if(b)pickCountry(b.dataset.c)};
+$("p1").onclick=e=>{const cb=e.target.closest("[data-cont]");if(cb){cont=cont==cb.dataset.cont?"":cb.dataset.cont;paintCont();countries();return}
+ const lb=e.target.closest("[data-lang]");if(lb){setLang(lb.dataset.lang,1);return}
+ const b=e.target.closest("[data-c]");if(b)pickCountry(b.dataset.c)};
+$("mC").onclick=()=>{mode="c";paintCont();countries()};
+$("mL").onclick=()=>{mode="l";paintCont();countries()};
 $("cats").onclick=e=>{const b=e.target.closest("[data-k]");if(b){pickCat(b.dataset.k)}};
 $("types").onclick=e=>{const b=e.target.closest("[data-t]");if(b){type=+b.dataset.t;shown=30;chips();if(rows.length)paint()}};
 $("region").onchange=e=>loadRegion(e.target.value);$("me").onclick=near;$("q").oninput=()=>{shown=30;paint()};
