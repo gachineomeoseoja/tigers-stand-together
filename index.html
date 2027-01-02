@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2026-12-31c only Me card rainbow -->
-<meta name="build" content="2026-12-31c">
+<!-- build 2027-01-02a only Me card rainbow -->
+<meta name="build" content="2027-01-02a">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -162,9 +162,9 @@ if(returning && !lang) lang = refLang || cookieLang ||
 if(!voice) voice = refVoice || cookieVoice ||
 (storedVoice === "female" || storedVoice === "male" ?
 storedVoice : null);
-/* First visit always starts in English; the stored language only
-   comes back on an explicit return from an episode. */
-if(!returning) lang = "en";
+/* A chosen language stays chosen on reopening; only a
+   first-ever visit with nothing stored starts in English. */
+if(!lang && langs.indexOf(storedLang) >= 0) lang = storedLang;
 if(!lang) lang = "en";
 if(!voice) voice = "male";
 /* Storage writes can block on disk in some webviews and this
@@ -172,11 +172,11 @@ if(!voice) voice = "male";
    that actually changed. A first visit does not overwrite the
    stored language with English: picking a language (or playing)
    writes the choice then. */
-if(returning && localLang !== lang)
+if(localLang !== lang)
 localStorage.setItem("tiger-hub-lang-v2", lang);
 if(localVoice !== voice) localStorage.setItem("tiger-hub-voice", voice);
 try{
-if(returning && sessionStorage.getItem("tiger-hub-lang-v2") !== lang)
+if(sessionStorage.getItem("tiger-hub-lang-v2") !== lang)
 sessionStorage.setItem("tiger-hub-lang-v2", lang);
 if(sessionStorage.getItem("tiger-hub-voice") !== voice)
 sessionStorage.setItem("tiger-hub-voice", voice);
@@ -186,7 +186,7 @@ if(!returning) lang = "en";
 if(!lang) lang = refLang || cookieLang || "en";
 if(!voice) voice = refVoice || cookieVoice || "male";
 }
-var unit = returning ? "home" : "welcome";
+var unit = (returning || lang !== "en") ? "home" : "welcome";
 window.__hubReturning = returning;
 /* Playback speed by language, never by filename: the
    English/Korean/Japanese recordings carry the 1.12x
@@ -1004,7 +1004,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2026-12-31c</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2027-01-02a</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -1557,6 +1557,7 @@ window.__tigerCounselHTML = function(lang, continent, mode){
      counseling title, the country card or the
      community-center banner -- for screens like the NGO
      story that ask for that banner alone. */
+  var danuriCard = {c:"한국",n:lbl.danuri,url:"https://www.liveinkorea.kr/",tel:"1577-1366",email:""};
   var html = '<div class="help-line counsel-card" style="text-align:center">'
     + (bannerOnly ? ""
       : '<div style="font-weight:900;font-size:18px">' + lbl.title + '</div>'
@@ -3430,7 +3431,7 @@ window.__tigerSpeakText(x.title + ". " + x.desc, state.lang, state.voice);
 }
 function placeName(id){ var d=t(); return id==="epkai"?kaiEpText().place:(id==="ep1"||id==="ep4")?d.ep1Place:id==="ep3"?(d.ep3Place||""):d.ep2Place; }
 window.__tigerTogetherTitle = {"ko": "함께 서는 호랑이들", "en": "Tigers Stand Together", "ja": "一緒に立つ虎たち", "zh": "站在一起的老虎们", "yue": "團結一齊嘅老虎", "es": "Tigres que se apoyan", "vi": "Những chú hổ đoàn kết", "th": "เสือที่ยืนเคียงข้างกัน", "id": "Harimau yang Saling Mendukung", "ar": "النمور الذين يقفون معًا", "bn": "একসঙ্গে দাঁড়ানো বাঘেরা", "nl": "Tijgers die samen staan", "fr": "Les tigres qui se soutiennent", "de": "Tiger, die zusammenstehen", "he": "הנמרים העומדים יחד", "hi": "साथ खड़े बाघ", "it": "Le tigri che si sostengono", "ms": "Harimau yang Saling Menyokong", "mr": "एकत्र उभे असलेले वाघ", "pl": "Tygrysy, które trzymają się razem", "pt": "Os tigres que se apoiam", "tl": "Mga Tigreng Magkakasamang Tumitindig", "ta": "ஒன்றாக நிற்கும் புலிகள்", "te": "కలిసి నిలబడే పులులు", "tr": "Birlikte Duran Kaplanlar"};
-window.__tigerAdventureTitle = {"ko": "모험을 떠나보자", "en": "Let's go on an adventure", "ja": "冒険に出かけよう", "zh": "一起去冒险吧", "yue": "一齊去冒險啦", "es": "¡Vamos de aventura!", "vi": "Cùng đi phiêu lưu nhé", "th": "ไปผจญภัยกันเถอะ", "id": "Ayo berpetualang", "ar": "هيا ننطلق في مغامرة", "bn": "অভিযানে চলো", "nl": "Laten we op avontuur gaan", "fr": "Partons à l'aventure", "de": "Lass uns ein Abenteuer erleben", "he": "בואו נצא להרפתקה", "hi": "रोमांच पर चलें", "it": "Partiamo per un'avventura", "ms": "Jom mengembara", "mr": "साहसाला जाऊया", "pl": "Wyruszmy na przygodę", "pt": "Vamos viver uma aventura", "tl": "Tara, mag-adventure", "ta": "சாகசப் பயணம் போகலாம்", "te": "సాహస యాత్రకు వెళదాం", "tr": "Maceraya çıkalım"};
+window.__tigerAdventureTitle = {"ace": "Jak ta petualangan", "af": "Kom ons gaan op avontuur", "sq": "Le të shkojmë në aventurë", "an": "¡Vamos d'aventura!", "hy": "Գնանք արկածի", "as": "অভিযানলৈ যাওঁ", "ay": "Mä aventura sarantañäni", "az": "Macəraya gedək", "ba": "Мажараға барайыҡ", "eu": "Goazen abenturara", "be": "Пайшлі ў прыгоду", "bho": "रोमांच पर चलीं", "bs": "Idemo u avanturu", "br": "Deomp d'an avantur", "bg": "Да тръгнем на приключение", "my": "စွန့်စားခန်းသွားကြစို့", "ca": "Anem d'aventura", "ceb": "Mangadto ta sa pakigbisog", "hr": "Idemo u avanturu", "cs": "Vydejme se na dobrodružství", "da": "Lad os tage på eventyr", "prs": "بیایید به ماجراجویی برویم", "eo": "Ni iru aventuri", "et": "Lähme seiklema", "fi": "Lähdetään seikkailuun", "gl": "Imos de aventura", "ka": "წავიდეთ თავგადასავალში", "el": "Ας πάμε για περιπέτεια", "gn": "Jaha ñande aventurape", "gu": "ચાલો સાહસ પર જઈએ", "ht": "Ann ale nan avanti", "ha": "Mu tafi kasada", "hu": "Induljunk kalandra", "is": "Förum í ævintýri", "ig": "Ka anyị gaa njem", "ga": "Téimis ar eachtra", "jv": "Ayo lunga petualangan", "pam": "Tara, mag-adventure", "kk": "Шытырманға барайық", "kok": "साहसाक वचुया", "ckb": "با بچین بۆ سەرکێشی", "kmr": "Em herin serpêhatiyê", "ky": "Укмуштуу окуяга баралы", "la": "Eamus ad casum", "lv": "Dosimies piedzīvojumā", "ln": "Tokende na aventure", "lt": "Leiskimės į nuotykį", "lmo": "Andemm in aventura", "lb": "Loosst eis op Aventure goen", "mk": "Ајде во авантура", "mg": "Andao hanao fitsangatsanganana", "ml": "സാഹസിക യാത്ര പോകാം", "mt": "Ejja mmorru avventura", "mi": "Me haere tātou ki te mōrearea", "mn": "Адал явдалд гарцгаая", "ne": "साहसिक यात्रामा जाऔं", "oc": "Anem a l'aventura", "om": "Gara imalaa haa deemnu", "pag": "Onla tayod adventure", "ps": "راځئ ماجراجويي ته لاړ شو", "fa": "بیایید به ماجراجویی برویم", "pa": "ਚਲੋ ਸਾਹਸ ਤੇ ਚੱਲੀਏ", "qu": "Aventura man purisunchik", "ro": "Să mergem într-o aventură", "ru": "Отправимся в приключение", "sa": "साहसयात्रां गच्छाम", "sr": "Хајде у авантуру", "st": "A re yeng leetong", "scn": "Jemu in avventura", "sk": "Vydajme sa na dobrodružstvo", "sl": "Pojdimo na pustolovščino", "su": "Hayu urang indit petualangan", "sw": "Twende kwenye safari ya kusisimua", "sv": "Låt oss ge oss ut på äventyr", "tg": "Биёед ба саёҳати ҷолиб равем", "tt": "Маҗарага барыйк", "ts": "A hi yeni eka riendzo", "tn": "A re yeng mo loetong", "tk": "Başdan geçirmä gidelin", "uk": "Рушаймо у пригоду", "ur": "چلیں مہم جوئی پر", "uz": "Sarguzashtga boraylik", "cy": "Gadewch i ni fynd ar antur", "wo": "Nu dem ci aventure", "xh": "Masambe siye kuhambo", "yi": "לאָמיר גיין אויף אַן אַוואַנטורע", "zu": "Asihambe siye ohambeni", "mai": "चलू रोमांच पर", "no": "La oss dra på eventyr", "ko": "모험을 떠나보자", "en": "Let's go on an adventure", "ja": "冒険に出かけよう", "zh": "一起去冒险吧", "yue": "一齊去冒險啦", "es": "¡Vamos de aventura!", "vi": "Cùng đi phiêu lưu nhé", "th": "ไปผจญภัยกันเถอะ", "id": "Ayo berpetualang", "ar": "هيا ننطلق في مغامرة", "bn": "অভিযানে চলো", "nl": "Laten we op avontuur gaan", "fr": "Partons à l'aventure", "de": "Lass uns ein Abenteuer erleben", "he": "בואו נצא להרפתקה", "hi": "रोमांच पर चलें", "it": "Partiamo per un'avventura", "ms": "Jom mengembara", "mr": "साहसाला जाऊया", "pl": "Wyruszmy na przygodę", "pt": "Vamos viver uma aventura", "tl": "Tara, mag-adventure", "ta": "சாகசப் பயணம் போகலாம்", "te": "సాహస యాత్రకు వెళదాం", "tr": "Maceraya çıkalım"};
 window.__tigerAdventureDesc = {"ko": "야구장에서 다 같이 응원하거나, 주민센터에 일본어 강좌를 들으러 가거나, NGO에 함께 도움을 청하는 이야기를 골라 보세요.", "en": "Choose a story: cheer together at the baseball stadium, go to the community center for a Japanese class, or ask an NGO for help together.", "ja": "野球場でみんなで応援するお話か、住民センターへ日本語講座を受けに行くお話か、NGOに一緒に助けを求めるお話を選んでね。"};
 function episodeTitle(id){
 var d=t();
@@ -3445,7 +3446,7 @@ function episodeShortTitle(id){
 var title=episodeTitle(id), i=title.indexOf("·");
 return i>=0 ? title.slice(i+1).trim() : title;
 }
-var CHOOSE_GAME = {en:"Let's choose a game",ko:"게임을 골라보세요",ja:"ゲームを選ぼう",zh:"我们来选一个游戏吧",yue:"我哋揀一個遊戲啦",es:"Elijamos un juego",vi:"Mình chọn một trò chơi nhé",th:"มาเลือกเกมกันเถอะ",id:"Ayo pilih permainan",ar:"لنختر لعبة",bn:"চলো একটা খেলা বেছে নিই",nl:"Laten we een spel kiezen",fr:"Choisissons un jeu",de:"Lass uns ein Spiel aussuchen",he:"בואו נבחר משחק",hi:"चलो एक खेल चुनते हैं",it:"Scegliamo un gioco",ms:"Jom pilih permainan",mr:"चला एक खेळ निवडूया",pl:"Wybierzmy grę",pt:"Vamos escolher um jogo",tl:"Pumili tayo ng laro",ta:"ஒரு விளையாட்டைத் தேர்வு செய்வோம்",te:"ఒక ఆటను ఎంచుకుందాం",tr:"Bir oyun seçelim",af:"Kom ons kies 'n speletjie",sq:"Le të zgjedhim një lojë",hy:"Եկեք խաղ ընտրենք",az:"Gəlin bir oyun seçək",eu:"Aukeratu dezagun joko bat",be:"Давайце выберам гульню",bg:"Нека изберем игра",my:"ဂိမ်းတစ်ခုရွေးကြစို့",ca:"Triem un joc",ceb:"Magpili ta og dula",hr:"Odaberimo igru",cs:"Vyberme si hru",da:"Lad os vælge et spil",eo:"Ni elektu ludon",et:"Valime mängu",fi:"Valitaan peli",gl:"Escollamos un xogo",el:"Ας διαλέξουμε ένα παιχνίδι",gu:"ચાલો એક રમત પસંદ કરીએ",ht:"Ann chwazi yon jwèt",ha:"Mu zaɓi wasa",hu:"Válasszunk egy játékot",is:"Veljum leik",ga:"Roghnaímis cluiche",jv:"Ayo milih dolanan",kk:"Ойын таңдайық",kmr:"Ka em lîstikekê hilbijêrin",ky:"Оюн тандайлы",la:"Ludum eligamus",lv:"Izvēlēsimies spēli",lt:"Pasirinkime žaidimą",mk:"Да избереме игра",ml:"ഒരു ഗെയിം തിരഞ്ഞെടുക്കാം",mi:"Me kōwhiri tētahi kēmu",mn:"Тоглоом сонгоё",ne:"खेल छानौं",fa:"بیایید یک بازی انتخاب کنیم",prs:"بیایید یک بازی انتخاب کنیم",pa:"ਆਓ ਇੱਕ ਖੇਡ ਚੁਣੀਏ",ps:"راځئ یوه لوبه وټاکو",ckb:"با یارییەک هەڵبژێرین",ro:"Să alegem un joc",ru:"Давайте выберем игру",sr:"Хајде да изаберемо игру",sk:"Vyberme si hru",sl:"Izberimo igro",su:"Hayu milih kaulinan",sw:"Tuchague mchezo",sv:"Låt oss välja ett spel",tg:"Биёед бозӣ интихоб кунем",tt:"Уен сайлыйк",uk:"Давайте оберемо гру",ur:"آئیے ایک کھیل چنیں",uz:"Keling, o'yin tanlaymiz",cy:"Dewiswn gêm",yi:"לאָמיר אויסקלייַבן אַ שפּיל",zu:"Ake sikhethe umdlalo",no:"La oss velge et spill",ka:"ავირჩიოთ თამაში"};
+var CHOOSE_GAME = {ace:"Pileh saboh peumain",an:"Triemos un chuego",as:"এটা খেল বাছি লওঁ",ay:"Mä anatañ ajllt'añäni",ba:"Уйын һайлайыҡ",bho:"एगो खेल चुनीं",bs:"Odaberimo igru",br:"Dibabomp ur c'hoari",gn:"Ñaiporavo peteĩ ñembosarái",ig:"Ka anyị họrọ egwuregwu",pam:"Mamili tamung metung a pamyalung",kok:"एक खेळ वेंचुया",ln:"Topona lisano",lmo:"Scegliemm on gioeugh",lb:"Loosst eis e Spill wielen",mg:"Andao hisafidy lalao",mt:"Ejja nagħżlu logħba",oc:"Causissèm un jòc",om:"Tapha tokko filannaa",pag:"Mamili tayo na sakey ya galaw",qu:"Huk pukllayta akllasunchik",sa:"एकं क्रीडां चिनवाम",st:"A re kgetheng papadi",scn:"Scigghiemu nu jocu",ts:"A hi hlawuleni ntlangu",tn:"A re tlhopheng motshameko",tk:"Oýun saýlalyň",wo:"Nu tànn ab po",xh:"Masikhethe umdlalo",mai:"एकटा खेल चुनू",en:"Let's choose a game",ko:"게임을 골라보세요",ja:"ゲームを選ぼう",zh:"我们来选一个游戏吧",yue:"我哋揀一個遊戲啦",es:"Elijamos un juego",vi:"Mình chọn một trò chơi nhé",th:"มาเลือกเกมกันเถอะ",id:"Ayo pilih permainan",ar:"لنختر لعبة",bn:"চলো একটা খেলা বেছে নিই",nl:"Laten we een spel kiezen",fr:"Choisissons un jeu",de:"Lass uns ein Spiel aussuchen",he:"בואו נבחר משחק",hi:"चलो एक खेल चुनते हैं",it:"Scegliamo un gioco",ms:"Jom pilih permainan",mr:"चला एक खेळ निवडूया",pl:"Wybierzmy grę",pt:"Vamos escolher um jogo",tl:"Pumili tayo ng laro",ta:"ஒரு விளையாட்டைத் தேர்வு செய்வோம்",te:"ఒక ఆటను ఎంచుకుందాం",tr:"Bir oyun seçelim",af:"Kom ons kies 'n speletjie",sq:"Le të zgjedhim një lojë",hy:"Եկեք խաղ ընտրենք",az:"Gəlin bir oyun seçək",eu:"Aukeratu dezagun joko bat",be:"Давайце выберам гульню",bg:"Нека изберем игра",my:"ဂိမ်းတစ်ခုရွေးကြစို့",ca:"Triem un joc",ceb:"Magpili ta og dula",hr:"Odaberimo igru",cs:"Vyberme si hru",da:"Lad os vælge et spil",eo:"Ni elektu ludon",et:"Valime mängu",fi:"Valitaan peli",gl:"Escollamos un xogo",el:"Ας διαλέξουμε ένα παιχνίδι",gu:"ચાલો એક રમત પસંદ કરીએ",ht:"Ann chwazi yon jwèt",ha:"Mu zaɓi wasa",hu:"Válasszunk egy játékot",is:"Veljum leik",ga:"Roghnaímis cluiche",jv:"Ayo milih dolanan",kk:"Ойын таңдайық",kmr:"Ka em lîstikekê hilbijêrin",ky:"Оюн тандайлы",la:"Ludum eligamus",lv:"Izvēlēsimies spēli",lt:"Pasirinkime žaidimą",mk:"Да избереме игра",ml:"ഒരു ഗെയിം തിരഞ്ഞെടുക്കാം",mi:"Me kōwhiri tētahi kēmu",mn:"Тоглоом сонгоё",ne:"खेल छानौं",fa:"بیایید یک بازی انتخاب کنیم",prs:"بیایید یک بازی انتخاب کنیم",pa:"ਆਓ ਇੱਕ ਖੇਡ ਚੁਣੀਏ",ps:"راځئ یوه لوبه وټاکو",ckb:"با یارییەک هەڵبژێرین",ro:"Să alegem un joc",ru:"Давайте выберем игру",sr:"Хајде да изаберемо игру",sk:"Vyberme si hru",sl:"Izberimo igro",su:"Hayu milih kaulinan",sw:"Tuchague mchezo",sv:"Låt oss välja ett spel",tg:"Биёед бозӣ интихоб кунем",tt:"Уен сайлыйк",uk:"Давайте оберемо гру",ur:"آئیے ایک کھیل چنیں",uz:"Keling, o'yin tanlaymiz",cy:"Dewiswn gêm",yi:"לאָמיר אויסקלייַבן אַ שפּיל",zu:"Ake sikhethe umdlalo",no:"La oss velge et spill",ka:"ავირჩიოთ თამაში"};
 function chooseGameTitle(){ return CHOOSE_GAME[state.lang] || CHOOSE_GAME.en; }
 /* The intro's first sentence told children to tap a place on
    the map; with the banners below the map that is no longer
