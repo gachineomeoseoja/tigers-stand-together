@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dff3ff">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- build 2027-01-02a only Me card rainbow -->
-<meta name="build" content="2027-01-02a">
+<!-- build 2027-01-02b only Me card rainbow -->
+<meta name="build" content="2027-01-02b">
 <meta name="description" content="A children's choice-story game with seven tiger friends, in many languages, with stories about standing together and finding nearby support organizations.">
 <link rel="icon" href="data:,">
 <script>
@@ -71,7 +71,9 @@ return m ? decodeURIComponent(m[1]) : null;
 var cAt = +cookieOf("tiger-hub-left-at-v2") || 0;
 var cAge = cAt ? Date.now() - cAt : -1;
 cookieFresh = cAge >= 0 && cAge < 10 * 60 * 1000;
-if(cookieFresh){
+{ /* Language cookie is long-lived now: a picked language
+     stays picked on reopening even where storage is
+     partitioned or cleared between visits. */
 var cl = cookieOf("tiger-hub-lang-v2");
 if(cl && langs.indexOf(cl) >= 0) cookieLang = cl;
 var cv = cookieOf("tiger-hub-voice");
@@ -165,6 +167,7 @@ storedVoice : null);
 /* A chosen language stays chosen on reopening; only a
    first-ever visit with nothing stored starts in English. */
 if(!lang && langs.indexOf(storedLang) >= 0) lang = storedLang;
+if(!lang && cookieLang) lang = cookieLang;
 if(!lang) lang = "en";
 if(!voice) voice = "male";
 /* Storage writes can block on disk in some webviews and this
@@ -1004,7 +1007,7 @@ document.addEventListener("play",function(e){
 <h2 id="chooseTitle">Let's choose a game</h2>
 <div class="game-choices" id="gameChoices"><button type="button" class="game-choice" data-id="ep2" aria-label="The Day Our Wind Changes"><span class="choice-text"><span class="choice-title">The Day Our Wind Changes</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep3" aria-label="A New Start, Together"><span class="choice-text"><span class="choice-title">A New Start, Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep1" aria-label="Tigers Stand Together"><span class="choice-text"><span class="choice-title">Tigers Stand Together</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button><button type="button" class="game-choice" data-id="ep4" aria-label="Let's go on an adventure"><span class="choice-text"><span class="choice-title">Let's go on an adventure</span></span><svg viewBox="-22 -18 44 36" fill="#c3d3df" aria-hidden="true"><ellipse cx="0" cy="7" rx="10" ry="8"/><ellipse cx="-13" cy="-3" rx="4.5" ry="6" transform="rotate(-18 -13 -3)"/><ellipse cx="-4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="4.5" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="13" cy="-3" rx="4.5" ry="6" transform="rotate(18 13 -3)"/></svg></button></div>
 </section>
-<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2027-01-02a</p>
+<p class="build-version" aria-label="Build version" style="margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:#8aa5ba">2027-01-02b</p>
 </main>
 <style>
 /* Below-the-fold and card styles, kept out of the head so the
@@ -3172,7 +3175,7 @@ return m ? decodeURIComponent(m[1]) : null;
 var cAt = +cookieOf("tiger-hub-left-at-v2") || 0;
 var cAge = cAt ? Date.now() - cAt : -1;
 cookieFresh = cAge >= 0 && cAge < 10 * 60 * 1000;
-if(cookieFresh){
+{
 var cl = cookieOf("tiger-hub-lang-v2");
 if(cl && DATA.t[cl]) cookieLang = cl;
 var cv = cookieOf("tiger-hub-voice");
@@ -3237,9 +3240,9 @@ var headStarted = !!window.__hubOpeningAudio;
 var state = {
 /* First visit: English, whatever was stored. Only an explicit
    return from an episode restores the chosen language. */
-lang: returning ? ((headStarted && headLang) || urlLang || headLang ||
-refLang || cookieLang ||
-(DATA.t[storedLang] ? storedLang : "en")) : "en",
+lang: (headStarted && headLang) || urlLang || headLang ||
+refLang || (DATA.t[storedLang] ? storedLang : null) ||
+cookieLang || "en",
 sound: store.get("tiger-hub-sound") !== "off",
 voice: (headStarted && headVoice) || urlVoice || headVoice ||
 refVoice || cookieVoice || storedVoice || "male",
@@ -3248,7 +3251,7 @@ openId: null, episode: null, lastAudio: null, busy: false, langOpen: false,
 pickerContinent: null, pickerView: "list", pickerQuery: "",
 langContinent: "europe",
 pickerTransition: false, pickerTransitionToken: 0, cardScrollY: 0,
-langChosen: returning,
+langChosen: returning || !!(storedLang || cookieLang || headLang),
 /* First visit: English welcome. Return from an episode: the hub
    guide in the chosen language and voice, exactly once. */
 opening: openingUnit === "welcome" || openingUnit === "home",
@@ -3280,7 +3283,7 @@ return "#"+id+"?lang="+encodeURIComponent(state.lang)+"&voice="+state.voice;
    of either page still starts in English. The partitioned
    copy covers a cross-site frame, where a plain cookie is
    refused; where it is refused too, the plain copy stands. */
-function stampCookie(name,value){try{document.cookie=name+"="+encodeURIComponent(value)+"; max-age=600; path=/; SameSite=Lax";}catch(e){}}
+function stampCookie(name,value){try{document.cookie=name+"="+encodeURIComponent(value)+"; max-age=31536000; path=/; SameSite=Lax";}catch(e){}}
 /* Stamp from the moment a language (or voice) is picked, not
    only on the Play tap: on the mobile public links the shell
    can start leaving on the Play touch itself, before that
@@ -5035,7 +5038,7 @@ var d = t(), card = document.getElementById("card"), html = "";
 html += '<div class="card-body">';
 html += '<div class="style-bar" role="group" aria-label="Change image style"><span class="style-label">Change image style</span><button type="button" data-style-btn="today" aria-pressed="true">Flat</button><button type="button" data-style-btn="matte" aria-pressed="false">3D matte</button></div>';
 html += '<h2 id="cardTitle">' + esc(episodeShortTitle(id)) + '</h2>';
-html += '<p class="desc">' + esc(id === "epkai" ? kaiEpText().desc : id === "ep4" ? (window.__tigerAdventureDesc[state.lang] || window.__tigerAdventureDesc.en) : id === "ep1" ? d.ep1Desc : id === "ep3" ? (d.ep3Desc || "") : d.ep2Desc) + '</p>';
+html += '<p class="desc">' + esc(id === "epkai" ? kaiEpText().desc : id === "ep4" ? (window.__tigerAdventureDesc[state.lang] || d.ep1Desc) : id === "ep1" ? d.ep1Desc : id === "ep3" ? (d.ep3Desc || "") : d.ep2Desc) + '</p>';
 html += '<div class="card-actions">';
 /* The episode opens full-screen inside this page (see
    openEpisode): leaving for a separate page is what kept
@@ -6411,7 +6414,7 @@ var earlyPlace = root.getElementById("earlyPlace");
 var earlyTitle = root.getElementById("earlyTitle");
 if(earlyPlace) earlyPlace.textContent = episodeShortTitle(id);
 if(earlyTitle) earlyTitle.textContent = id === "ep4"
-  ? (window.__tigerAdventureDesc[state.lang] || window.__tigerAdventureDesc.en)
+  ? (window.__tigerAdventureDesc[state.lang] || t().ep1Desc)
   : (t().ep1Desc || "");
 }
 clearStarOverlays();
@@ -6587,18 +6590,31 @@ var FIND_JAPAN = [
 ];
 function findLbl(){
   var base = FIND_LBL[state.lang] || FIND_LBL.en;
-  var ui = window.__tigerHelpLabels(state.lang);
+  var ui = null;
+  try{ ui = window.__tigerHelpLabels(state.lang); }catch(e){}
   if(!ui) return base;
-  return Object.assign({}, base, {banner:FIND_BANNER[state.lang] || ui.find, hint:ui.hint,
+  var out = Object.assign({}, base);
+  var cand = {banner:FIND_BANNER[state.lang] || ui.find, hint:ui.hint,
     asia:ui.asia, europe:ui.europe, africa:ui.africa,
     americas:ui.americas, back:ui.back,
     backCountry:ui.backCountry, close:ui.close,
-    nationwide:"{x}", local:ui.local});
+    nationwide:"{x}", local:ui.local};
+  /* An empty translated field must never blank the panel:
+     keep the base wording for any missing label. */
+  Object.keys(cand).forEach(function(k){
+    if(cand[k]) out[k] = cand[k]; });
+  if(!out.safeQ) out.safeQ = FIND_LBL.en.safeQ;
+  if(!out.safeYes) out.safeYes = FIND_LBL.en.safeYes;
+  if(!out.safeNo) out.safeNo = FIND_LBL.en.safeNo;
+  if(!out.hint) out.hint = FIND_LBL.en.hint;
+  return out;
 }
 function findText(obj){ return obj[state.lang] || obj.en; }
 function findHelp(){
-  if(window.__tigerCounselHTML)
-    window.__tigerCounselHTML(state.lang, state.langContinent);
+  try{
+    if(window.__tigerCounselHTML)
+      window.__tigerCounselHTML(state.lang, state.langContinent);
+  }catch(e){}
   return window.__tigerHelp || null;
 }
 var FIND_OPEN_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
@@ -6651,7 +6667,7 @@ function renderFindStep(){
       + '<canvas class="practice-island help-island-canvas" width="1200" height="720" aria-hidden="true"></canvas>'
       + '<div class="find-grid">'
       + ["asia","europe","africa","americas"].filter(function(id){
-          return !H || H.lineCountries.some(function(c){
+          return !H || !H.lineCountries || H.lineCountries.some(function(c){
             return c.cont === id; }); }).map(function(id){
           return '<button type="button" data-find-continent="' + id + '">'
             + esc(L[id]) + '</button>';
